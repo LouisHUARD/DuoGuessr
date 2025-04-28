@@ -1,0 +1,11 @@
+# Binaires
+.class
+
+# Fichiers
+.jar
+.tar.gz
+.zip
+
+# Divers
+/doc/*
+.vscode/
