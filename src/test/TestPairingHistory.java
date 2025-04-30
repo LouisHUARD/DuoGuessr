@@ -7,9 +7,19 @@ import java.util.HashMap;
 
 import org.junit.jupiter.api.*;
 
-import main.Adolescent;
-import main.Criterion;
+import main.PairingHistory;
+
 
 public class TestPairingHistory {
-    public 
+    PairingHistory pairingHistory;
+
+    @BeforeEach
+    public void initialized() {
+        pairingHistory = new PairingHistory();
+    }
+
+    @Test
+    public void testImportPairing() {
+        
+    }
 }
