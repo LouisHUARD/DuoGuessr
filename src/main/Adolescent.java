@@ -99,40 +99,85 @@ public class Adolescent {
     }
 
     //Méthodes (à trier selon utilité)
-    public boolean isCoherent(){ //Objectif : 1- Vérifier que toutes les valeurs de critères sont cohérentes 2- Que not()
+    public boolean isCoherent(){ //Objectif : 1- Vérifier que toutes les valeurs de critères sont cohérentes 2- Que not())
         boolean coherency=false;
         boolean dogOwned;
         boolean dogAllergy;
-
-        if (logicalValues()&&(!(dogAllergy&&dogOwned))){
-            coherency=true;
+        if (logicalValues()){
+            dogAllergy=ToolBox.stringToBoolean(this.getCriteria().get(Criterion.GUEST_ANIMAL_ALLERGY));
+            dogOwned=ToolBox.stringToBoolean(this.getCriteria().get(Criterion.HOST_HAS_ANIMAL)); //TO DO: essayer de raccourcir
+            if(!(dogAllergy&&dogOwned)){
+                coherency=true;
+            }
         }
-
         return coherency;
     }
 
-    private boolean logicalValues(){
+    private boolean logicalValues(){//Vérifie la cohérence de la valeur : 1) "yes" ou "no" pour les booléens 2) un des valeurs connues pour les critères à réponses limitées
         boolean logical=true; 
+        String value;
         for (Criterion c: this.criteria.keySet()){
-            String value=criteria.get(c);
+            value=criteria.get(c);
             if (c.getType()=='B'){
-                if(!((value.equalsIgnoreCase("yes"))||(value.get(c).equalsIgnoreCase("no")))){
-                    logical=false;
-                }
-            } else if (){
-
+                // if(!((value.equals("yes"))||(value.equals("no")))){
+                //     logical=false;
+                // }
+                if(!(ToolBox.isAmong(value,"yes","no"))){logical=false;}
+            } else if (c==Criterion.GENDER){
+                // if (!((value.equals("male"))||(value.equals("female"))||(value.equals("other")))){
+                //     logical=false;
+                // }
+                if(!(ToolBox.isAmong(value, "male","female","other"))){logical=false;}
+            }else if (c==Criterion.PAIR_GENDER){ //Null empêche de fusionner avec la partie supérieure
+                // if (!((value.equals("male"))||(value.equals("female"))||(value.equals("other"))||(value.equals("null")))){
+                //     logical=false;
+                // }
+                if(!(ToolBox.isAmong(value, "male","female","other","null"))){logical=false;}
+            }else if (c==Criterion.HISTORY){
+                // if(!((value.equals("other"))||(value.equals("same"))||(value.equals("null")))){
+                //     logical=false;
+                // }
+                if(!(ToolBox.isAmong(value, "other","same","null"))){logical=false;}
+            }else if((c==Criterion.GUEST_FOOD)||(c==Criterion.HOST_FOOD)){
+                if(!(ToolBox.isAmong(value, "nonuts","vegetarian","nonuts,vegetarians","vegetarian,nonuts"))){logical=false;}
             }
         }
         return logical;
     }
-    
 
-    private boolean stringToBoolean(String value){ //Mal placée // Assume que le stringEstValide
-        boolean resultat;
-        if(value.equals("yes"))||(value.get(c).equals("no")){
-            
-        }
-        return resultat;
+    public double compatibilityScore(Adolescent other){
+        double[][] matriceCout=ToolBox.matriceCout;
+        double cS=0.0;
+        //Calcul genre
+        cS+=this.genderCriteria(matriceCout[0], other);
+        //Calcul age
+        cS+=this.ageCriteria(matriceCout[1], other);
+        //Calcul hobby
+        cS+=this.hobbyCriteria(matriceCout[2], other);
+        return cS;
     }
+
+    private double genderCriteria(double[] genderCost, Adolescent other){
+        double gS=0.0;
+
+        return gS;
+    }
+
+    private double ageCriteria(double[] ageCost, Adolescent other){
+        double aS=0.0;
+
+        return aS;
+    }
+
+    private double hobbyCriteria(double[] hobbyCost, Adolescent other){
+        double hS=0.0;
+
+        return hS;
+    }
+
+    private boolean isFrench(){
+        return this.getBIRTHCOUNTRY().equals("FRANCE");
+    }
+    
 
 }
