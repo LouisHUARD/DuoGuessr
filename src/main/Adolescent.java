@@ -145,33 +145,56 @@ public class Adolescent {
         return logical;
     }
 
-    public double compatibilityScore(Adolescent other){
-        double[][] matriceCout=ToolBox.matriceCout;
-        double cS=0.0;
+    public double compatibilityScore(Adolescent host, Adolescent guest){ //Utilisation de static pour améliorer la compréhension et permettre un caclcul qu'on parte de l'host ou du guest
+        double[][] matriceCout=ToolBox.poidsCritères;
+        double cS=ToolBox.poidsCritères[0][0];
         //Calcul genre
-        cS+=this.genderCriteria(matriceCout[0], other);
+        cS+=this.genderCriteria(matriceCout[1],host);
         //Calcul age
-        cS+=this.ageCriteria(matriceCout[1], other);
+        cS+=this.ageCriteria(matriceCout[2],host);
         //Calcul hobby
-        cS+=this.hobbyCriteria(matriceCout[2], other);
+        cS+=this.hobbyCriteria(matriceCout[3],host);
         return cS;
     }
 
-    private double genderCriteria(double[] genderCost, Adolescent other){
-        double gS=0.0;
+    private double genderCriteria(double[] genderCost, Adolescent host){
+        double gS=genderCost[0];
 
+        String[] guestWishes=this.getGenderCriteria(); //0 est le GENDER, 1 est le PAIR_GENDER
+        String[] hostWishes=host.getGenderCriteria();
+
+        if(!(guestWishes[1].equals("null"))&&(guestWishes[1].equals(hostWishes[0]))){//Si le guest a une préférence est qu'elle est remplie (on assume une normalisation des entrées)
+            gS+=genderCost[1];
+        }
+        if(!(hostWishes[1].equals("null"))&&(genderCriteria[0][1].equals(genderCriteria[1][0]))){ //Si l'hôte a une préférence et qu'elle est remplie
+            gS+=genderCost[1];
+        }
+        
         return gS;
     }
 
-    private double ageCriteria(double[] ageCost, Adolescent other){
-        double aS=0.0;
+    private String[] getGenderCriteria(){ //0 le genre du concerné, 1 le genre souhaité par le concerné
+        String[] genderCriteria=new String[2];
+        genderCriteria[0]=this.getCriteria().get(Criterion.GENDER);
+        genderCriteria[1]=this.getCriteria().get(Criterion.PAIR_GENDER);
+        return genderCriteria;
+    }
 
+    private static double ageCriteria(double[] ageCost, Adolescent host, Adolescent guest){
+        double aS;
+        long limit=(long) ageCost[0];
+        if(ToolBox.dateRange(host.getBIRTHDATE(), guest.getBIRTHDATE(), limit)){
+            aS=ageCost[2];
+        }else{
+            aS=ageCost[1];
+        }
         return aS;
     }
 
-    private double hobbyCriteria(double[] hobbyCost, Adolescent other){
-        double hS=0.0;
 
+    private static double hobbyCriteria(double[] hobbyCost, Adolescent other){
+        double hS=0.0;
+        //
         return hS;
     }
 
