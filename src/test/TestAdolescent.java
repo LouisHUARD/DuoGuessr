@@ -32,7 +32,37 @@ public class TestAdolescent {
     }
 
     @Test
-    public void testInitialization() {
-        assertEquals("Hanouna", guest.getLastname());
+    public void testIsCoherent() {
+        assert
+    }
+
+    @Test
+    public void testIsLogical() {
+
+    }
+
+    @Test
+    public void testCompabilityScore() {
+
+    }
+
+    @Test
+    public void testGenderCriteria() {
+
+    }
+
+    @Test
+    public void testAgeCriteria() {
+
+    }
+
+    @Test
+    public void testHobbyCriteria() {
+
+    }
+
+    @Test
+    public void testEquals() {
+
     }
 }
