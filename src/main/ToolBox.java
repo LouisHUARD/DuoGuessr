@@ -7,7 +7,7 @@ public class ToolBox {
 
 
     //Visibilité par défault pour être utilisées dans le paquet
-    public static boolean isAmong(String entry, String ... args ){
+    static boolean isAmong(String entry, String ... args ){
         for (String tested: args){
             if (tested.equals(entry)){
                 return true; //Solution à deux returns, déplaisant !
@@ -16,7 +16,7 @@ public class ToolBox {
         return false;
     }
 
-    public static Boolean stringToBoolean(String value){ //Convertit string en Boolean pour éviter d'avoir false si le string est incorrecte 
+    static Boolean stringToBoolean(String value){ //Convertit string en Boolean pour éviter d'avoir false si le string est incorrecte 
         Boolean resultat=null;
         if(ToolBox.isAmong(value, "yes","no")){
              if(value.equals("yes")){
