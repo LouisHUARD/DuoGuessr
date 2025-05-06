@@ -6,7 +6,7 @@ import java.time.temporal.ChronoUnit;
 public class ToolBox {
 
     //Permet de mofiier facilement le poids associé au respect ou non des critères.
-    public static double[][] poidsCritères=new double[][]{{5.0},{0.0,-2.0,-1.0},{18.0,0.0,-1.0},{-0.5}};
+    public static double[][] poidsCritères=new double[][]{{5.0},{0.0,-1.0},{18.0,0.0,-1.0},{-0.5}};
     //Explication:
     //Ligne 0 => Cout initial
     //Ligne 1 => Gestion du genre : si aucun satisfait, si hôte satisfait, si guest satisfait

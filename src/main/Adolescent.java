@@ -1,8 +1,9 @@
 package main;
 
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.HashMap;
-
+import java.util.List;
 
 public class Adolescent {
     private String lastname;
@@ -62,35 +63,35 @@ public class Adolescent {
             return true;
         if (obj == null)
             return false;
-        if (getClass() != obj.getClass())
+        if (this.getClass() != obj.getClass())
             return false;
         Adolescent other = (Adolescent) obj;
-        if (lastname == null) {
+        if (this.lastname == null) {
             if (other.lastname != null)
                 return false;
         } else if (!lastname.equals(other.lastname))
             return false;
-        if (forename == null) {
+        if (this.forename == null) {
             if (other.forename != null)
                 return false;
         } else if (!forename.equals(other.forename))
             return false;
-        if (gender == null) {
+        if (this.gender == null) {
             if (other.gender != null)
                 return false;
         } else if (!gender.equals(other.gender))
             return false;
-        if (BIRTHDATE == null) {
+        if (this.BIRTHDATE == null) {
             if (other.BIRTHDATE != null)
                 return false;
         } else if (!BIRTHDATE.equals(other.BIRTHDATE))
             return false;
-        if (BIRTHCOUNTRY == null) {
+        if (this.BIRTHCOUNTRY == null) {
             if (other.BIRTHCOUNTRY != null)
                 return false;
         } else if (!BIRTHCOUNTRY.equals(other.BIRTHCOUNTRY))
             return false;
-        if (criteria == null) {
+        if (this.criteria == null) {
             if (other.criteria != null)
                 return false;
         } else if (!criteria.equals(other.criteria))
@@ -103,7 +104,10 @@ public class Adolescent {
         boolean coherency=false;
         boolean dogOwned;
         boolean dogAllergy;
-        if (logicalValues()){
+
+
+
+        if (logicalCriteria()){
             dogAllergy=ToolBox.stringToBoolean(this.getCriteria().get(Criterion.GUEST_ANIMAL_ALLERGY));
             dogOwned=ToolBox.stringToBoolean(this.getCriteria().get(Criterion.HOST_HAS_ANIMAL)); //TO DO: essayer de raccourcir
             if(!(dogAllergy&&dogOwned)){
@@ -113,34 +117,50 @@ public class Adolescent {
         return coherency;
     }
 
-    private boolean logicalValues(){//Vérifie la cohérence de la valeur : 1) "yes" ou "no" pour les booléens 2) un des valeurs connues pour les critères à réponses limitées
-        boolean logical=true; 
+    public boolean 
+
+    public boolean logicalCriteria(){//Vérifie la cohérence de la valeur : 1) "yes" ou "no" pour les booléens 2) un des valeurs connues pour les critères à réponses limitées
+        //private 
+        boolean logical=true;
         String value;
         for (Criterion c: this.criteria.keySet()){
             value=criteria.get(c);
-            if (c.getType()=='B'){
-                // if(!((value.equals("yes"))||(value.equals("no")))){
-                //     logical=false;
-                // }
-                if(!(ToolBox.isAmong(value,"yes","no"))){logical=false;}
-            } else if (c==Criterion.GENDER){
-                // if (!((value.equals("male"))||(value.equals("female"))||(value.equals("other")))){
-                //     logical=false;
-                // }
-                if(!(ToolBox.isAmong(value, "male","female","other"))){logical=false;}
-            }else if (c==Criterion.PAIR_GENDER){ //Null empêche de fusionner avec la partie supérieure
-                // if (!((value.equals("male"))||(value.equals("female"))||(value.equals("other"))||(value.equals("null")))){
-                //     logical=false;
-                // }
-                if(!(ToolBox.isAmong(value, "male","female","other","null"))){logical=false;}
-            }else if (c==Criterion.HISTORY){
-                // if(!((value.equals("other"))||(value.equals("same"))||(value.equals("null")))){
-                //     logical=false;
-                // }
-                if(!(ToolBox.isAmong(value, "other","same","null"))){logical=false;}
-            }else if((c==Criterion.GUEST_FOOD)||(c==Criterion.HOST_FOOD)){
-                if(!(ToolBox.isAmong(value, "nonuts","vegetarian","nonuts,vegetarians","vegetarian,nonuts"))){logical=false;}
+            //TO DO : Choix => Supprimer valeurs de la Hashmap ou l'entrée
+            if(!this.logicalCriterion(c, value)){
+                this.criteria.put(c, ""); //Choix : Nullifier le critère, le rend équivalent à non rempli !
+                logical=false; //Répété inutilement TO DO : Fix
             }
+        }
+        return logical;
+    }
+
+    //private //TO DO : A deplacer lors de l'écriture de l'import
+    public boolean logicalCriterion(Criterion c, String value){
+        boolean logical=true;
+        if (c.getType()=='B'){
+            // if(!((value.equals("yes"))||(value.equals("no")))){
+            //     logical=false;
+            // }
+            if(!(ToolBox.isAmong(value,"yes","no"))){logical=false;}
+        } else if (c==Criterion.GENDER){
+            // if (!((value.equals("male"))||(value.equals("female"))||(value.equals("other")))){
+            //     logical=false;
+            // }
+            if(!(ToolBox.isAmong(value, "male","female","other"))){logical=false;}
+        }else if (c==Criterion.PAIR_GENDER){ //Null empêche de fusionner avec la partie supérieure
+            // if (!((value.equals("male"))||(value.equals("female"))||(value.equals("other"))||(value.equals("null")))){
+            //     logical=false;
+            // }
+            if(!(ToolBox.isAmong(value, "male","female","other",""))){logical=false;}
+        }else if (c==Criterion.HISTORY){
+            // if(!((value.equals("other"))||(value.equals("same"))||(value.equals("null")))){
+            //     logical=false;
+            // }
+            if(!(ToolBox.isAmong(value, "other","same",""))){logical=false;}
+        }else if((c==Criterion.GUEST_FOOD)||(c==Criterion.HOST_FOOD)){
+            if(!(ToolBox.isAmong(value, "nonuts","vegetarian","nonuts,vegetarians","vegetarian,nonuts"))){logical=false;}
+        }else if((c==Criterion.BIRTHCOUNTRY)){
+
         }
         return logical;
     }
@@ -157,33 +177,33 @@ public class Adolescent {
         return cS;
     }
 
-    private double genderCriteria(double[] genderCost, Adolescent host){
+    public double genderCriteria(double[] genderCost, Adolescent host){ //private
         double gS=genderCost[0];
 
         String[] guestWishes=this.getGenderCriteria(); //0 est le GENDER, 1 est le PAIR_GENDER
         String[] hostWishes=host.getGenderCriteria();
 
-        if(!(guestWishes[1].equals("null"))&&(guestWishes[1].equals(hostWishes[0]))){//Si le guest a une préférence est qu'elle est remplie (on assume une normalisation des entrées)
+        if((guestWishes[1].equals("null"))||(guestWishes[1].equals(hostWishes[0]))){//Si le guest n'a pas de préférence ou qu'elle est remplie (on assume une normalisation des entrées)
             gS+=genderCost[1];
         }
-        if(!(hostWishes[1].equals("null"))&&(genderCriteria[0][1].equals(genderCriteria[1][0]))){ //Si l'hôte a une préférence et qu'elle est remplie
+        if((hostWishes[1].equals("null"))||(hostWishes[1].equals(guestWishes[0]))){ //Si l'hôte n'a pas de  préférence ou qu'elle est remplie
             gS+=genderCost[1];
         }
         
         return gS;
     }
 
-    private String[] getGenderCriteria(){ //0 le genre du concerné, 1 le genre souhaité par le concerné
+    public String[] getGenderCriteria(){ //0 le genre du concerné, 1 le genre souhaité par le concerné //private
         String[] genderCriteria=new String[2];
         genderCriteria[0]=this.getCriteria().get(Criterion.GENDER);
         genderCriteria[1]=this.getCriteria().get(Criterion.PAIR_GENDER);
         return genderCriteria;
     }
 
-    private static double ageCriteria(double[] ageCost, Adolescent host, Adolescent guest){
+    public  double ageCriteria(double[] ageCost, Adolescent host){ //private
         double aS;
         long limit=(long) ageCost[0];
-        if(ToolBox.dateRange(host.getBIRTHDATE(), guest.getBIRTHDATE(), limit)){
+        if(ToolBox.dateRange(host.getBIRTHDATE(), this.getBIRTHDATE(), limit)){
             aS=ageCost[2];
         }else{
             aS=ageCost[1];
@@ -192,14 +212,31 @@ public class Adolescent {
     }
 
 
-    private static double hobbyCriteria(double[] hobbyCost, Adolescent other){
+    public double hobbyCriteria(double[] hobbyCost, Adolescent host){ //private
         double hS=0.0;
         //
+        List<String> guestHobby= Arrays.asList(this.criteria.get(Criterion.HOBBIES).split(","));
+        List<String> hosttHobby= Arrays.asList(host.criteria.get(Criterion.HOBBIES).split(","));
+
+
+        // int commonHobbys=0;
+        
+        for(String hobby: guestHobby){ //Pose le problème de la casse => void convertToLowerCase(String[] tab) ?
+            if (hosttHobby.contains(hobby)){
+                hS+=hobbyCost[0];
+                // commonHobbys++;   
+            }
+        }
+        
+        if(((this.isFrench())||(host.isFrench()))&&(hS==0.0)){
+            hS+=100;
+        }
+        
         return hS;
     }
 
-    private boolean isFrench(){
-        return this.getBIRTHCOUNTRY().equals("FRANCE");
+    public boolean isFrench(){ //private
+        return this.getBIRTHCOUNTRY().equals("FR");
     }
     
 
