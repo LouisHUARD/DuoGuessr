@@ -7,6 +7,8 @@ public class ToolBox {
 
     //Permet de mofiier facilement le poids associé au respect ou non des critères.
     public static double[][] poidsCritères=new double[][]{{5.0},{0.0,-1.0},{18.0,0.0,-1.0},{-0.5}};
+
+    public static String[] countryList=new String[]{"FR","ES","IT","GE"};
     //Explication:
     //Ligne 0 => Cout initial
     //Ligne 1 => Gestion du genre : si aucun satisfait, si hôte satisfait, si guest satisfait
@@ -18,10 +20,11 @@ public class ToolBox {
         for (String tested: args){
             if (tested.equalsIgnoreCase(entry)){
                 return true; //Solution à deux returns, déplaisant !
-            }//TO DO : Séparer en deux fonctions car parfois inutile de vérifier la case (Ex:Tous ceux cochés de bouton)
+            }
         }
         return false;
     }
+
 
     public static Boolean stringToBoolean(String value){ //Convertit string en Boolean pour éviter d'avoir false si le string est incorrecte 
         Boolean resultat=null;

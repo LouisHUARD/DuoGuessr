@@ -13,6 +13,8 @@ public class Adolescent {
     private final String BIRTHCOUNTRY;
     private HashMap<Criterion, String> criteria;
 
+    private Adolescent lastPaired;
+
     public Adolescent(String lastname, String forename, String gender, LocalDate BIRTHDATE, String BIRTHCOUNTRY, HashMap<Criterion, String> criteria){
         this.lastname=lastname;
         this.forename=forename;
@@ -20,6 +22,7 @@ public class Adolescent {
         this.BIRTHDATE=BIRTHDATE;
         this.BIRTHCOUNTRY=BIRTHCOUNTRY;
         this.criteria=criteria;
+        this.lastPaired=null;
     }
 
     //Accesseurs
@@ -54,6 +57,10 @@ public class Adolescent {
     }
     public void setCriteria(HashMap<Criterion, String> criteria) {
         this.criteria = criteria;
+    }
+
+    public void setLastPaired(Adolescent lastPaired) {
+        this.lastPaired = lastPaired;
     }
 
     //Equals (Généré, à vérifier/retoucher)
@@ -96,28 +103,35 @@ public class Adolescent {
                 return false;
         } else if (!criteria.equals(other.criteria))
             return false;
+        // if (this.lastPaired == null) { //Pas utilisable car boucle infini de equals
+        //     if (other.lastPaired != null)
+        //             return false;
+        // } else if (!this.lastPaired.equals(other.lastPaired))
+        //     return false;
         return true;
     }
 
     //Méthodes (à trier selon utilité)
     public boolean isCoherent(){ //Objectif : 1- Vérifier que toutes les valeurs de critères sont cohérentes 2- Que not())
         boolean coherency=false;
-        boolean dogOwned;
-        boolean dogAllergy;
-
-
 
         if (logicalCriteria()){
-            dogAllergy=ToolBox.stringToBoolean(this.getCriteria().get(Criterion.GUEST_ANIMAL_ALLERGY));
-            dogOwned=ToolBox.stringToBoolean(this.getCriteria().get(Criterion.HOST_HAS_ANIMAL)); //TO DO: essayer de raccourcir
-            if(!(dogAllergy&&dogOwned)){
-                coherency=true;
+            if(!(this.hasAnimal()&&this.isAllergic())){
+                if(ToolBox.isAmong(this.BIRTHCOUNTRY, ToolBox.countryList)){
+                    coherency=true;
+                }
             }
         }
         return coherency;
     }
 
-    public boolean 
+    //TO DO : Mettre ces 3 là en private
+    public boolean hasAnimal(){
+        return ToolBox.stringToBoolean(this.getCriteria().get(Criterion.HOST_HAS_ANIMAL));
+    }
+    public boolean isAllergic(){
+        return ToolBox.stringToBoolean(this.getCriteria().get(Criterion.GUEST_ANIMAL_ALLERGY));
+    }
 
     public boolean logicalCriteria(){//Vérifie la cohérence de la valeur : 1) "yes" ou "no" pour les booléens 2) un des valeurs connues pour les critères à réponses limitées
         //private 
@@ -159,8 +173,6 @@ public class Adolescent {
             if(!(ToolBox.isAmong(value, "other","same",""))){logical=false;}
         }else if((c==Criterion.GUEST_FOOD)||(c==Criterion.HOST_FOOD)){
             if(!(ToolBox.isAmong(value, "nonuts","vegetarian","nonuts,vegetarians","vegetarian,nonuts"))){logical=false;}
-        }else if((c==Criterion.BIRTHCOUNTRY)){
-
         }
         return logical;
     }
@@ -183,10 +195,10 @@ public class Adolescent {
         String[] guestWishes=this.getGenderCriteria(); //0 est le GENDER, 1 est le PAIR_GENDER
         String[] hostWishes=host.getGenderCriteria();
 
-        if((guestWishes[1].equals("null"))||(guestWishes[1].equals(hostWishes[0]))){//Si le guest n'a pas de préférence ou qu'elle est remplie (on assume une normalisation des entrées)
+        if((guestWishes[1].equals(""))||(guestWishes[1].equals(hostWishes[0]))){//Si le guest n'a pas de préférence ou qu'elle est remplie (on assume une normalisation des entrées)
             gS+=genderCost[1];
         }
-        if((hostWishes[1].equals("null"))||(hostWishes[1].equals(guestWishes[0]))){ //Si l'hôte n'a pas de  préférence ou qu'elle est remplie
+        if((hostWishes[1].equals(""))||(hostWishes[1].equals(guestWishes[0]))){ //Si l'hôte n'a pas de  préférence ou qu'elle est remplie
             gS+=genderCost[1];
         }
         
