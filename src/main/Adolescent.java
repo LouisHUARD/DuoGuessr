@@ -5,16 +5,70 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 
+// FAIRE / VERIFIER LA JAVADOC POUR ISCOHERENT() ET LOGICALVALUES()
+// FAIRE / VERIFIER LA JAVADOC POUR ISCOHERENT() ET LOGICALVALUES()
+// FAIRE / VERIFIER LA JAVADOC POUR ISCOHERENT() ET LOGICALVALUES()
+// FAIRE / VERIFIER LA JAVADOC POUR ISCOHERENT() ET LOGICALVALUES()
+// FAIRE / VERIFIER LA JAVADOC POUR ISCOHERENT() ET LOGICALVALUES()
+
+/**
+ * Représente l'identité d'un adolescent, donc un son nom, prénom, Genre... Et ses critères dans le contexte d'un échange linguistique avec un autre adolescent pour former une pair hôte-invité.
+ * 
+ * @author Louis Huard
+ * @author Malori Alvarez
+ * @author Ulysse Petillon
+ * 
+ * @version 1.0
+ * 
+ * @since 2025-04-09
+ * 
+ */
 public class Adolescent {
+    /**
+     * Le nom de l'adolescent.
+     */
     private String lastname;
+
+    /**
+     * Le prénom de l'adolescent.
+     */
     private String forename;
+
+    /**
+     * Le genre de l'adolescent.
+     */
     private String gender;
+
+    /**
+     * La date de naissance de l'adolescent.
+     */
     private final LocalDate BIRTHDATE;
+
+    /**
+     * Le pays de naissance de l'adolescent.
+     */
     private final String BIRTHCOUNTRY;
+
+    /**
+     * Les critères de l'adolescent dans le contexte d'échange linguistique.
+     */
     private HashMap<Criterion, String> criteria;
 
+    /**
+     * L'historique de l'adolescent, la dernière paire hôte-visiteur l'incluant.
+     */
     private Adolescent lastPaired;
 
+    /**
+     * Crée un adolescent avec ses informations personnelles et ses critères. 
+     * 
+     * @param lastname Le nom de l'dolescent.
+     * @param forename Le prénom de l'adolescent.
+     * @param gender Le genre de l'adolescent.
+     * @param BIRTHDATE La date de naissance de l'adolescent.
+     * @param BIRTHCOUNTRY Le pays de naissance de l'adolescent.
+     * @param criteria Les critères de l'adolescent pour l'échange linguistique.
+     */
     public Adolescent(String lastname, String forename, String gender, LocalDate BIRTHDATE, String BIRTHCOUNTRY, HashMap<Criterion, String> criteria){
         this.lastname=lastname;
         this.forename=forename;
@@ -26,44 +80,116 @@ public class Adolescent {
     }
 
     //Accesseurs
+    
+    /**
+     * Retourne le nom de l'adolescent.
+     *
+     * @return Le nom de l'adolescent.
+     */
     public String getLastname() {
         return lastname;
     }
+
+    /**
+     * Retourne le prénom de l'adolescent.
+     *
+     * @return Le prénom de l'adolescent.
+     */
     public String getForename() {
         return forename;
     }
+
+    /**
+     * Retourne le genre de l'adolescent.
+     *
+     * @return Le genre de l'adolescent.
+     */
     public String getGender() {
         return gender;
     }
+
+    /**
+     * Retourne la date de naissance de l'adolescent.
+     *
+     * @return La date de naissance de l'adolescent.
+     */
     public LocalDate getBIRTHDATE() {
         return BIRTHDATE;
     }
+
+    /**
+     * Retourne le pays de naissance de l'adolescent.
+     *
+     * @return Le pays de naissance de l'adolescent.
+     */
     public String getBIRTHCOUNTRY() {
         return BIRTHCOUNTRY;
     }
+
+    /**
+     * Retourne les critères de l'adolescent pour l'échange linguistique.
+     *
+     * @return Une map contenant les critères et leurs valeurs associées.
+     */
     public HashMap<Criterion, String> getCriteria() {
         return criteria;
     }
 
-    //Mutateurs
+    // Mutateurs
+
+    /**
+     * Modifie le nom de l'adolescent.
+     *
+     * @param lastname Le nouveau nom de l'adolescent.
+     */
     public void setLastname(String lastname) {
         this.lastname = lastname;
     }
+
+    /**
+     * Modifie le prénom de l'adolescent.
+     *
+     * @param forename Le nouveau prénom de l'adolescent.
+     */
     public void setForename(String forename) {
         this.forename = forename;
     }
+
+    /**
+     * Modifie le genre de l'adolescent.
+     *
+     * @param gender Le nouveau genre de l'adolescent.
+     */
     public void setGender(String gender) {
         this.gender = gender;
     }
+
+    /**
+     * Modifie les critères de l'adolescent pour l'échange linguistique.
+     *
+     * @param criteria La nouvelle map des critères et leurs valeurs associées.
+     */
     public void setCriteria(HashMap<Criterion, String> criteria) {
         this.criteria = criteria;
     }
 
+    /**
+     * Modifie l'historique de l'adolescent en enregistrant le dernier adolescent avec lequel il a été pairé.
+     *
+     * @param lastPaired Le dernier adolescent pairé dans un échange.
+     */
     public void setLastPaired(Adolescent lastPaired) {
         this.lastPaired = lastPaired;
     }
 
     //Equals (Généré, à vérifier/retoucher)
+
+    /**
+     *  Vérifie l'égalité entre deux adolescent.
+     * 
+     * @param obj L'adolescent comparé.
+     * @return True si les deux adolescent sont égaux, False sinon.
+     */
     @Override
     public boolean equals(Object obj) {
         if (this == obj)
@@ -111,7 +237,14 @@ public class Adolescent {
         return true;
     }
 
+
     //Méthodes (à trier selon utilité)
+
+    /**
+     * Vérifie la cohérence d'un adolescent, e.g si toutes les valeurs entrées soit parmis celles attendues, quand c'est possible.
+     * 
+     * @return True si l'adolescent est coherent avec les réponses attendues, False sinon.
+     */
     public boolean isCoherent(){ //Objectif : 1- Vérifier que toutes les valeurs de critères sont cohérentes 2- Que not())
         boolean coherency=false;
 
@@ -126,12 +259,23 @@ public class Adolescent {
     }
 
     //TO DO : Mettre ces 3 là en private
+    /**
+     * Vérifie si un hôte possède ou non un animal chez lui ou si un invité souhaite que l'hôte en possède un ou non.
+     * 
+     * @return True si l'hôte possède un animal ou si l'invité souhaite que l'hôte en possède un, False sinon.
+     */
     public boolean hasAnimal(){
         return ToolBox.stringToBoolean(this.getCriteria().get(Criterion.HOST_HAS_ANIMAL));
     }
+
+    /**
+     * Vérifie si un hôte peut gérer un invité avec des allergies aux chiens ou si un invité souahite un hôte pouvant le gérer.  
+     * @return True si l'hôte peut ou si l'invité le souhaite, False sinon.
+     */
     public boolean isAllergic(){
         return ToolBox.stringToBoolean(this.getCriteria().get(Criterion.GUEST_ANIMAL_ALLERGY));
     }
+
 
     public boolean logicalCriteria(){//Vérifie la cohérence de la valeur : 1) "yes" ou "no" pour les booléens 2) un des valeurs connues pour les critères à réponses limitées
         //private 
@@ -177,6 +321,13 @@ public class Adolescent {
         return logical;
     }
 
+    /**
+     * Sert à calculer le score de compatibilité d'un pair hôte-invité.
+     * 
+     * @param host L'adolescent hôte.
+     * @param guest L'adolescent invité.
+     * @return Le score attribuer à la pair en fonction des critères de chacuns, sous forme de double.
+     */
     public double compatibilityScore(Adolescent host, Adolescent guest){ //Utilisation de static pour améliorer la compréhension et permettre un caclcul qu'on parte de l'host ou du guest
         double[][] matriceCout=ToolBox.poidsCritères;
         double cS=ToolBox.poidsCritères[0][0];

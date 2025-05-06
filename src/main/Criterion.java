@@ -1,23 +1,76 @@
 package main;
 
+/**
+ * Représente les critères utilisés pour l'échange linguistique entre adolescents.
+ * Chaque critère est associé à un type, indiquant s'il s'agit d'une préférence booléenne (B) ou textuelle (T).
+ *
+ * @author Louis Huard
+ * @author Malori Alvarez
+ * @author Ulysse Petillon
+ * @version 1.0
+ * @since 2025-04-29
+ */
 public enum Criterion {
-    //Instances
-    GUEST_ANIMAL_ALLERGY('B'),HOST_HAS_ANIMAL('B'),GUEST_FOOD('T'), 
-    HOST_FOOD('T'), HOBBIES('T'), GENDER('T'), PAIR_GENDER('T'), 
-    HISTORY('T');
+    /**
+     * Indique si l'invité a une allergie aux animaux (booléen).
+     */
+    GUEST_ANIMAL_ALLERGY('B'),
     
-    //Attribut(s)
+    /**
+     * Indique si l'hôte possède un animal (booléen).
+     */
+    HOST_HAS_ANIMAL('B'),
+    
+    /**
+     * Représente les préférences alimentaires de l'invité (textuel).
+     */
+    GUEST_FOOD('T'),
+    
+    /**
+     * Représente les préférences alimentaires de l'hôte (textuel).
+     */
+    HOST_FOOD('T'),
+    
+    /**
+     * Représente les hobbies de l'adolescent (textuel).
+     */
+    HOBBIES('T'),
+    
+    /**
+     * Représente le genre de l'adolescent (textuel).
+     */
+    GENDER('T'),
+    
+    /**
+     * Représente la préférence de genre pour le pair (textuel).
+     */
+    PAIR_GENDER('T'),
+    
+    /**
+     * Représente l'historique des échanges de l'adolescent (textuel).
+     */
+    HISTORY('T');
+
+    /**
+     * Le type du critère, où 'B' indique un booléen et 'T' un textuel.
+     */
     private char TYPE;
 
-    //Constructeur
-    Criterion(char TYPE){
-        this.TYPE=TYPE;
+    /**
+     * Construit un critère avec son type associé.
+     *
+     * @param TYPE Le type du critère ('B' pour booléen, 'T' pour textuel).
+     */
+    Criterion(char TYPE) {
+        this.TYPE = TYPE;
     }
 
-    //Acesseur
+    /**
+     * Retourne le type du critère.
+     *
+     * @return Le type du critère ('B' pour booléen, 'T' pour textuel).
+     */
     public char getTYPE() {
         return TYPE;
     }
-
-
 }
