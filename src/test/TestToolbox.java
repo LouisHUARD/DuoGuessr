@@ -19,6 +19,7 @@ public class TestToolbox {
         // a completer
         assertTrue(ToolBox.isAmong("politics","chess", "football", "politics"));
         assertFalse(ToolBox.isAmong("cooking", "drinking", "football", "video games", "nothing"));
-        assertFalse(ToolBox.isAmong("Pirates", "pirates", "theologie", "gaming", "football"));
+        assertTrue(ToolBox.isAmong("Pirates", "pirates", "theologie", "gaming", "football"));
+        assertFalse(ToolBox.isAmong("", "", "", ""));
     }
 }
