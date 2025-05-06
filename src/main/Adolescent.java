@@ -13,6 +13,8 @@ public class Adolescent {
     private final String BIRTHCOUNTRY;
     private HashMap<Criterion, String> criteria;
 
+    private Adolescent lastPaired;
+
     public Adolescent(String lastname, String forename, String gender, LocalDate BIRTHDATE, String BIRTHCOUNTRY, HashMap<Criterion, String> criteria){
         this.lastname=lastname;
         this.forename=forename;
@@ -20,6 +22,7 @@ public class Adolescent {
         this.BIRTHDATE=BIRTHDATE;
         this.BIRTHCOUNTRY=BIRTHCOUNTRY;
         this.criteria=criteria;
+        this.lastPaired=null;
     }
 
     //Accesseurs
@@ -54,6 +57,10 @@ public class Adolescent {
     }
     public void setCriteria(HashMap<Criterion, String> criteria) {
         this.criteria = criteria;
+    }
+
+    public void setLastPaired(Adolescent lastPaired) {
+        this.lastPaired = lastPaired;
     }
 
     //Equals (Généré, à vérifier/retoucher)
@@ -96,6 +103,11 @@ public class Adolescent {
                 return false;
         } else if (!criteria.equals(other.criteria))
             return false;
+        // if (this.lastPaired == null) { //Pas utilisable car boucle infini de equals
+        //     if (other.lastPaired != null)
+        //             return false;
+        // } else if (!this.lastPaired.equals(other.lastPaired))
+        //     return false;
         return true;
     }
 
@@ -183,10 +195,10 @@ public class Adolescent {
         String[] guestWishes=this.getGenderCriteria(); //0 est le GENDER, 1 est le PAIR_GENDER
         String[] hostWishes=host.getGenderCriteria();
 
-        if((guestWishes[1].equals("null"))||(guestWishes[1].equals(hostWishes[0]))){//Si le guest n'a pas de préférence ou qu'elle est remplie (on assume une normalisation des entrées)
+        if((guestWishes[1].equals(""))||(guestWishes[1].equals(hostWishes[0]))){//Si le guest n'a pas de préférence ou qu'elle est remplie (on assume une normalisation des entrées)
             gS+=genderCost[1];
         }
-        if((hostWishes[1].equals("null"))||(hostWishes[1].equals(guestWishes[0]))){ //Si l'hôte n'a pas de  préférence ou qu'elle est remplie
+        if((hostWishes[1].equals(""))||(hostWishes[1].equals(guestWishes[0]))){ //Si l'hôte n'a pas de  préférence ou qu'elle est remplie
             gS+=genderCost[1];
         }
         

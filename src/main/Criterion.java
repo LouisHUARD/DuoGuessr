@@ -7,16 +7,16 @@ public enum Criterion {
     HISTORY('T');
     
     //Attribut(s)
-    private char type;
+    private char TYPE;
 
     //Constructeur
-    Criterion(char type){
-        this.type=type;
+    Criterion(char TYPE){
+        this.TYPE=TYPE;
     }
 
     //Acesseur
-    public char getType() {
-        return type;
+    public char getTYPE() {
+        return TYPE;
     }
 
 
