@@ -102,22 +102,24 @@ public class Adolescent {
     //Méthodes (à trier selon utilité)
     public boolean isCoherent(){ //Objectif : 1- Vérifier que toutes les valeurs de critères sont cohérentes 2- Que not())
         boolean coherency=false;
-        boolean dogOwned;
-        boolean dogAllergy;
-
-
 
         if (logicalCriteria()){
-            dogAllergy=ToolBox.stringToBoolean(this.getCriteria().get(Criterion.GUEST_ANIMAL_ALLERGY));
-            dogOwned=ToolBox.stringToBoolean(this.getCriteria().get(Criterion.HOST_HAS_ANIMAL)); //TO DO: essayer de raccourcir
-            if(!(dogAllergy&&dogOwned)){
-                coherency=true;
+            if(!(this.hasAnimal()&&this.isAllergic())){
+                if(ToolBox.isAmong(this.BIRTHCOUNTRY, ToolBox.countryList)){
+                    coherency=true;
+                }
             }
         }
         return coherency;
     }
 
-    public boolean 
+    //TO DO : Mettre ces 3 là en private
+    public boolean hasAnimal(){
+        return ToolBox.stringToBoolean(this.getCriteria().get(Criterion.HOST_HAS_ANIMAL));
+    }
+    public boolean isAllergic(){
+        return ToolBox.stringToBoolean(this.getCriteria().get(Criterion.GUEST_ANIMAL_ALLERGY));
+    }
 
     public boolean logicalCriteria(){//Vérifie la cohérence de la valeur : 1) "yes" ou "no" pour les booléens 2) un des valeurs connues pour les critères à réponses limitées
         //private 
@@ -159,8 +161,6 @@ public class Adolescent {
             if(!(ToolBox.isAmong(value, "other","same",""))){logical=false;}
         }else if((c==Criterion.GUEST_FOOD)||(c==Criterion.HOST_FOOD)){
             if(!(ToolBox.isAmong(value, "nonuts","vegetarian","nonuts,vegetarians","vegetarian,nonuts"))){logical=false;}
-        }else if((c==Criterion.BIRTHCOUNTRY)){
-
         }
         return logical;
     }
