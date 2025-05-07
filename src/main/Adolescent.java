@@ -4,13 +4,6 @@ import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
-
-// FAIRE / VERIFIER LA JAVADOC POUR ISCOHERENT() ET LOGICALVALUES()
-// FAIRE / VERIFIER LA JAVADOC POUR ISCOHERENT() ET LOGICALVALUES()
-// FAIRE / VERIFIER LA JAVADOC POUR ISCOHERENT() ET LOGICALVALUES()
-// FAIRE / VERIFIER LA JAVADOC POUR ISCOHERENT() ET LOGICALVALUES()
-// FAIRE / VERIFIER LA JAVADOC POUR ISCOHERENT() ET LOGICALVALUES()
-
 /**
  * Représente l'identité d'un adolescent, donc un son nom, prénom, Genre... Et ses critères dans le contexte d'un échange linguistique avec un autre adolescent pour former une pair hôte-invité.
  * 
@@ -238,10 +231,10 @@ public class Adolescent {
     }
 
 
-    //Méthodes (à trier selon utilité)
+    //Méthodes
 
     /**
-     * Vérifie la cohérence d'un adolescent, e.g si toutes les valeurs entrées soit parmis celles attendues, quand c'est possible.
+     * Vérifie la cohérence d'un adolescent, e.g si les valeurs entré correspondent à celles attendues ET si il n'y a pas de problèmes, par exemple que l'adolescent souhaite un chien chez l'hôte alors qu'il y est alergique.
      * 
      * @return True si l'adolescent est coherent avec les réponses attendues, False sinon.
      */
@@ -278,7 +271,11 @@ public class Adolescent {
         return ToolBox.stringToBoolean(this.getCriteria().get(Criterion.GUEST_ANIMAL_ALLERGY));
     }
 
-
+    /**
+    // Vérifie la cohérence d'un adolescent, e.g si toutes les valeurs entrées soit cohérent selon le type (boolean) ou cohérent selon le genre de valeurs attendues , quand c'est possible.
+     * 
+     * @return True si l'adolescent est cohérent, False sinon
+     */
     public boolean logicalCriteria(){//Vérifie la cohérence de la valeur : 1) "yes" ou "no" pour les booléens 2) un des valeurs connues pour les critères à réponses limitées
         //private 
         boolean logical=true;
@@ -295,6 +292,7 @@ public class Adolescent {
     }
 
     //private //TO DO : A deplacer lors de l'écriture de l'import
+    //  Vérifie la cohérence d'un seul critère.
     public boolean logicalCriterion(Criterion c, String value){
         boolean logical=true;
         if (c.getTYPE()=='B'){
@@ -358,6 +356,7 @@ public class Adolescent {
         return gS;
     }
 
+    // Récupère le genre et le genre souhaité d'un adolescent.
     public String[] getGenderCriteria(){ //0 le genre du concerné, 1 le genre souhaité par le concerné //private
         String[] genderCriteria=new String[2];
         genderCriteria[0]=this.getCriteria().get(Criterion.GENDER);
@@ -365,6 +364,7 @@ public class Adolescent {
         return genderCriteria;
     }
 
+    // Récupère l'age d'un adolescent.
     public  double ageCriteria(double[] ageCost, Adolescent host){ //private
         double aS;
         long limit=(long) ageCost[0];
@@ -376,7 +376,7 @@ public class Adolescent {
         return aS;
     }
 
-
+    // Récupère les hobbys d'un adolescent
     public double hobbyCriteria(double[] hobbyCost, Adolescent host){ //private
         double hS=0.0;
         //
@@ -400,6 +400,7 @@ public class Adolescent {
         return hS;
     }
 
+    // True si un adolescent est français, False sinon.
     public boolean isFrench(){ //private
         return this.getBIRTHCOUNTRY().equals("FR");
     }
