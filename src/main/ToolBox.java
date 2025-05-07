@@ -36,7 +36,7 @@ public class ToolBox {
      * @param args La liste de chaînes à comparer.
      * @return true si la chaîne est présente dans la liste, false sinon.
      */
-    static boolean isAmong(String entry, String... args) {
+    public static boolean isAmong(String entry, String... args) {
         for (String tested : args) {
             if (tested.equalsIgnoreCase(entry)) {
                 return true;

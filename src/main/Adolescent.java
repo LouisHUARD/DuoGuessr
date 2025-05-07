@@ -245,13 +245,15 @@ public class Adolescent {
      * 
      * @return True si l'adolescent est coherent avec les réponses attendues, False sinon.
      */
-    public boolean isCoherent(){ //Objectif : 1- Vérifier que toutes les valeurs de critères sont cohérentes 2- Que not())
+    public boolean isCoherent(){ 
         boolean coherency=false;
 
         if (logicalCriteria()){
             if(!(this.hasAnimal()&&this.isAllergic())){
                 if(ToolBox.isAmong(this.BIRTHCOUNTRY, ToolBox.countryList)){
-                    coherency=true;
+                    if(this.gender.equals(this.criteria.get(Criterion.GENDER))){
+                        coherency=true;
+                    }
                 }
             }
         }
@@ -295,7 +297,7 @@ public class Adolescent {
     //private //TO DO : A deplacer lors de l'écriture de l'import
     public boolean logicalCriterion(Criterion c, String value){
         boolean logical=true;
-        if (c.getType()=='B'){
+        if (c.getTYPE()=='B'){
             // if(!((value.equals("yes"))||(value.equals("no")))){
             //     logical=false;
             // }
@@ -328,7 +330,7 @@ public class Adolescent {
      * @param guest L'adolescent invité.
      * @return Le score attribuer à la pair en fonction des critères de chacuns, sous forme de double.
      */
-    public double compatibilityScore(Adolescent host, Adolescent guest){ //Utilisation de static pour améliorer la compréhension et permettre un caclcul qu'on parte de l'host ou du guest
+    public double compatibilityScore(Adolescent host){ //Utilisation de static pour améliorer la compréhension et permettre un caclcul qu'on parte de l'host ou du guest
         double[][] matriceCout=ToolBox.poidsCritères;
         double cS=ToolBox.poidsCritères[0][0];
         //Calcul genre

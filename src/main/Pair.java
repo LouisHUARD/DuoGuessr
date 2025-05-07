@@ -1,11 +1,11 @@
 package main;
 
 public class Pair {
-    private int score;
+    private double score;
     private Adolescent guest;
     private Adolescent host;
  
-    public Pair(int score, Adolescent guest, Adolescent host){
+    public Pair(double score, Adolescent guest, Adolescent host){
         this.score=score;
         this.guest=guest;
         this.guest.setLastPaired(host);
@@ -13,5 +13,22 @@ public class Pair {
         this.host.setLastPaired(guest);
     }
     
+    public Pair(Adolescent guest, Adolescent host){
+        this(guest.compatibilityScore(host), guest, host);
+    }
+
+    public Adolescent getHost() {
+        return host;
+    }
+    public Adolescent getGuest() {
+        return guest;
+    }
+    public double getScore() {
+        return score;
+    }
+
+    // public static double[][] createCostMatrix(){
+
+    // }
 
 }

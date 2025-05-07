@@ -20,6 +20,6 @@ public class TestToolbox {
         assertTrue(ToolBox.isAmong("politics","chess", "football", "politics"));
         assertFalse(ToolBox.isAmong("cooking", "drinking", "football", "video games", "nothing"));
         assertTrue(ToolBox.isAmong("Pirates", "pirates", "theologie", "gaming", "football"));
-        assertFalse(ToolBox.isAmong("", "", "", ""));
+        assertFalse(ToolBox.isAmong("", "other", "male", "female"));
     }
 }
