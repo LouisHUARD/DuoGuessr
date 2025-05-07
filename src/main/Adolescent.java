@@ -242,9 +242,13 @@ public class Adolescent {
         boolean coherency=false;
 
         if (logicalCriteria()){
+            System.out.println("1");
             if(!(this.hasAnimal()&&this.isAllergic())){
+                System.out.println("2");
                 if(ToolBox.isAmong(this.BIRTHCOUNTRY, ToolBox.countryList)){
-                    if(this.gender.equals(this.criteria.get(Criterion.GENDER))){
+                    System.out.println("3");
+                    if(this.gender.equalsIgnoreCase(this.criteria.get(Criterion.GENDER))){
+                    System.out.println("4");
                         coherency=true;
                     }
                 }
@@ -316,7 +320,7 @@ public class Adolescent {
             // }
             if(!(ToolBox.isAmong(value, "other","same",""))){logical=false;}
         }else if((c==Criterion.GUEST_FOOD)||(c==Criterion.HOST_FOOD)){
-            if(!(ToolBox.isAmong(value, "nonuts","vegetarian","nonuts,vegetarians","vegetarian,nonuts"))){logical=false;}
+            if(!(ToolBox.isAmong(value, "nonuts","vegetarian","nonuts,vegetarians","vegetarian,nonuts",""))){logical=false;}
         }
         return logical;
     }
@@ -380,15 +384,20 @@ public class Adolescent {
     public double hobbyCriteria(double[] hobbyCost, Adolescent host){ //private
         double hS=0.0;
         //
-        List<String> guestHobby= Arrays.asList(this.criteria.get(Criterion.HOBBIES).split(","));
-        List<String> hosttHobby= Arrays.asList(host.criteria.get(Criterion.HOBBIES).split(","));
+
+        List<String> guestHobby= Arrays.asList(this.criteria.get(Criterion.HOBBIES).replaceAll(" ", "").split(","));
+        List<String> hostHobby= Arrays.asList(host.criteria.get(Criterion.HOBBIES).replaceAll(" ", "").split(","));
+        System.out.println(guestHobby);
+        System.out.println(hostHobby);
 
 
         // int commonHobbys=0;
         
         for(String hobby: guestHobby){ //Pose le problème de la casse => void convertToLowerCase(String[] tab) ?
-            if (hosttHobby.contains(hobby)){
+            if (hostHobby.contains(hobby)){
+                System.out.println(hobby);
                 hS+=hobbyCost[0];
+                System.out.println(hS);
                 // commonHobbys++;   
             }
         }

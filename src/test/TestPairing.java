@@ -1,7 +1,9 @@
 package test;
 
-import static org.junit.Assert.*;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import main.Pairing;
 
 public class TestPairing {
     Pairing pairing;
@@ -9,7 +11,6 @@ public class TestPairing {
     @BeforeEach
     public void initialization() {
         // à completer
-        pairing = new Pairing();
     }
 
     @Test
