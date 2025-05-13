@@ -15,4 +15,5 @@ public class Pairing {
         this.hostCountry=hostCountry;
         this.pairs=pairs;
     }
+    
 }

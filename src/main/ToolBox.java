@@ -17,12 +17,13 @@ public class ToolBox {
     // Tableau des poids associés au respect ou non des critères pour le calcul des coûts.
     // Structure :
     // 
-    //   Ligne 0 : Coût initial.
+    //   Ligne 0 : Coût initial, cout du rédhibitoire.
     //   Ligne 1 : Gestion du genre (aucun satisfait, hôte satisfait, invité satisfait).
     //   Ligne 2 : Gestion de l'âge (différence d'âge à vérifier, non satisfait, satisfait).
     //   Ligne 3 : Réduction du coût par hobby en commun.
+    //   Ligne 4 : Réduction du coût par historique
      
-    public static double[][] poidsCritères = new double[][]{{5.0}, {0.0, -1.0}, {18.0, 0.0, -1.0}, {-0.5}};
+    public static double[][] poidsCritères = new double[][]{{5.0, 150.0}, {0.0, -1.0}, {18.0, 0.0, -1.0}, {-0.5}, {-1.0}};
 
     /**
      * Liste des pays autorisés pour l'échange linguistique.
