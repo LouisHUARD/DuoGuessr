@@ -3,7 +3,7 @@ package main;
 import java.time.LocalDate;
 import java.util.HashMap;
 
-public class Main {
+public class MainTest {
     
     public static void main(String[] args){
 
