@@ -103,7 +103,7 @@ public class Main {
         ArrayList<Adolescent> hosts=new ArrayList<>();
 
         HashMap<Criterion, String> criteriaA=new HashMap<>();
-        criteriaA.put(Criterion.GUEST_ANIMAL_ALLERGY, "");
+        criteriaA.put(Criterion.GUEST_ANIMAL_ALLERGY, "no");
         criteriaA.put(Criterion.HOST_HAS_ANIMAL, "no");
         criteriaA.put(Criterion.GUEST_FOOD, "");
         criteriaA.put(Criterion.HOST_FOOD, "vegetarian");
@@ -115,7 +115,7 @@ public class Main {
         hosts.add(A);
 
         HashMap<Criterion, String> criteriaB=new HashMap<>();
-        criteriaB.put(Criterion.GUEST_ANIMAL_ALLERGY, "");
+        criteriaB.put(Criterion.GUEST_ANIMAL_ALLERGY, "no");
         criteriaB.put(Criterion.HOST_HAS_ANIMAL, "yes");
         criteriaB.put(Criterion.GUEST_FOOD, "");
         criteriaB.put(Criterion.HOST_FOOD, "nonuts");
@@ -127,7 +127,7 @@ public class Main {
         hosts.add(B);
 
         HashMap<Criterion, String> criteriaC=new HashMap<>();
-        criteriaC.put(Criterion.GUEST_ANIMAL_ALLERGY, "");
+        criteriaC.put(Criterion.GUEST_ANIMAL_ALLERGY, "no");
         criteriaC.put(Criterion.HOST_HAS_ANIMAL, "no");
         criteriaC.put(Criterion.GUEST_FOOD, "");
         criteriaC.put(Criterion.HOST_FOOD, "");
@@ -139,7 +139,7 @@ public class Main {
         hosts.add(C);
 
         HashMap<Criterion, String> criteriaD=new HashMap<>();
-        criteriaD.put(Criterion.GUEST_ANIMAL_ALLERGY, "");
+        criteriaD.put(Criterion.GUEST_ANIMAL_ALLERGY, "no");
         criteriaD.put(Criterion.HOST_HAS_ANIMAL, "yes");
         criteriaD.put(Criterion.GUEST_FOOD, "");
         criteriaD.put(Criterion.HOST_FOOD, "");
@@ -152,7 +152,7 @@ public class Main {
 
         HashMap<Criterion, String> criteriaW=new HashMap<>();
         criteriaW.put(Criterion.GUEST_ANIMAL_ALLERGY, "no");
-        criteriaW.put(Criterion.HOST_HAS_ANIMAL, "");
+        criteriaW.put(Criterion.HOST_HAS_ANIMAL, "no");
         criteriaW.put(Criterion.GUEST_FOOD, "");
         criteriaW.put(Criterion.HOST_FOOD, "");
         criteriaW.put(Criterion.HOBBIES, "sci,lit");
@@ -164,7 +164,7 @@ public class Main {
 
         HashMap<Criterion, String> criteriaX=new HashMap<>();
         criteriaX.put(Criterion.GUEST_ANIMAL_ALLERGY, "no");
-        criteriaX.put(Criterion.HOST_HAS_ANIMAL, "");
+        criteriaX.put(Criterion.HOST_HAS_ANIMAL, "no");
         criteriaX.put(Criterion.GUEST_FOOD, "vegetarian");
         criteriaX.put(Criterion.HOST_FOOD, "");
         criteriaX.put(Criterion.HOBBIES, "mus, rae");
@@ -176,7 +176,7 @@ public class Main {
 
         HashMap<Criterion, String> criteriaY=new HashMap<>();
         criteriaY.put(Criterion.GUEST_ANIMAL_ALLERGY, "no");
-        criteriaY.put(Criterion.HOST_HAS_ANIMAL, "");
+        criteriaY.put(Criterion.HOST_HAS_ANIMAL, "no");
         criteriaY.put(Criterion.GUEST_FOOD, "");
         criteriaY.put(Criterion.HOST_FOOD, "");
         criteriaY.put(Criterion.HOBBIES, "sci,pol");
@@ -189,7 +189,7 @@ public class Main {
         
         HashMap<Criterion, String> criteriaZ=new HashMap<>();
         criteriaZ.put(Criterion.GUEST_ANIMAL_ALLERGY, "yes");
-        criteriaZ.put(Criterion.HOST_HAS_ANIMAL, "");
+        criteriaZ.put(Criterion.HOST_HAS_ANIMAL, "no");
         criteriaZ.put(Criterion.GUEST_FOOD, "");
         criteriaZ.put(Criterion.HOST_FOOD, "");
         criteriaZ.put(Criterion.HOBBIES, "rae");

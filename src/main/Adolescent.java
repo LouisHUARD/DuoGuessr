@@ -298,17 +298,25 @@ public class Adolescent {
         for (Criterion c: this.criteria.keySet()){
             value=criteria.get(c);
             try{
-                logical=this.logicalCriterion(c, value);
+                this.logicalCriterion(c, value);
             }
             catch(ExceptionCritere e){
                 System.out.println(e.getMessage());
-                this.criteria.put(c, "");//Choix : Nullifier le critère, le rend équivalent à non rempli !
+                logical=false;
+                if(c.getTYPE()=='t'){
+                    return false;
+                }else if(c==Criterion.GENDER){
+                    this.criteria.put(c,"other");
+                }else{
+                    this.criteria.put(c, "");//Choix : Nullifier le critère, le rend équivalent à non rempli !
+                }
             }
         }
         return logical; //Plus vraiment d'interet car forcément true TODO ?
+        //TODO : A deplacer lors de l'écriture de l'import
     }
 
-    //private //TO DO : A deplacer lors de l'écriture de l'import
+    //private 
     //  Vérifie la cohérence d'un seul critère.
     // public boolean logicalCriterion(Criterion c, String value){
     //     boolean logical=true;
@@ -340,22 +348,33 @@ public class Adolescent {
 
     //Ecriture de logicalCriterion avec des Exception
     public boolean logicalCriterion(Criterion c, String value) throws ExceptionCritere{
+        boolean logical=true;
         if (c.getTYPE()=='B'){
-            if(!(ToolBox.isAmong(value,"yes","no",""))){throw new ExceptionCritere("Booléen incorrect");} //TODO VIRER LE "" !!!!
+            if(!(ToolBox.isAmong(value,"yes","no"))){
+                throw new ExceptionCritere("Booléen incorrect : Adolescent à retirer");
+            }
         
         } else if (c==Criterion.GENDER){
-            if(!(ToolBox.isAmong(value, "male","female","other"))){throw new ExceptionCritere("Critère GENDER incorrect");}
+            if(!(ToolBox.isAmong(value, "male","female","other"))){
+                throw new ExceptionCritere("Critère GENDER incorrect");
+            }
         
         }else if (c==Criterion.PAIR_GENDER){ //Null empêche de fusionner avec la partie supérieure
-            if(!(ToolBox.isAmong(value, "male","female","other",""))){throw new ExceptionCritere("Critère PAIR GENDER incorrect");}
+            if(!(ToolBox.isAmong(value, "male","female","other",""))){
+                throw new ExceptionCritere("Critère PAIR GENDER incorrect")
+                ;}
         
         }else if (c==Criterion.HISTORY){
-            if(!(ToolBox.isAmong(value, "other","same",""))){throw new ExceptionCritere("Critère HISTORY incorrect");}
+            if(!(ToolBox.isAmong(value, "other","same",""))){
+                throw new ExceptionCritere("Critère HISTORY incorrect");
+            }
         
         }else if((c==Criterion.GUEST_FOOD)||(c==Criterion.HOST_FOOD)){
-            if(!(ToolBox.isAmong(value, "nonuts","vegetarian","nonuts,vegetarians","vegetarian,nonuts",""))){throw new ExceptionCritere("Critère GUEST_FOOD ou HOST_FOOD incorrect");}
+            if(!(ToolBox.isAmong(value, "nonuts","vegetarian","nonuts,vegetarians","vegetarian,nonuts",""))){
+                throw new ExceptionCritere("Critère GUEST_FOOD ou HOST_FOOD incorrect");
+            }
         }
-        return true;
+        return logical;
     }
 
 

@@ -4,7 +4,6 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
-import java.time.LocalDate;
 import java.util.HashMap;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -53,8 +52,7 @@ public class TestAdolescent {
  criteriaAdo1.put(Criterion.PAIR_GENDER, "Male");
  criteriaAdo1.put(Criterion.HISTORY, "");
  
- ado1 = new Adolescent("Hayao", "Miyazaki", "female", LocalDate.of(2006, 10, 12), "ES", criteriaAdo1);
- 
+ ado1 = new Adolescent("Hayao", "Miyazaki", "female",  "2006-10-12", "ES", criteriaAdo1);
  
  
  
@@ -67,7 +65,8 @@ public class TestAdolescent {
  criteriaAdo2.put(Criterion.HISTORY, "");
  //passe les test (normalement)
  
- ado2 = new Adolescent("Trump", "Donald", "male", LocalDate.of(2001, 9, 10), "IT", criteriaAdo2);
+ ado2 = new Adolescent("Trump", "Donald", "male", "2001-09-10", "IT", criteriaAdo2);
+ 
  
  
  
@@ -80,8 +79,7 @@ public class TestAdolescent {
  criteriaAdo2Bis.put(Criterion.HISTORY, "");
  //passe les test (normalement)
  
- ado2Bis = new Adolescent("Trump", "Donald", "male", LocalDate.of(2001, 9, 10), "IT", criteriaAdo2Bis);
- 
+ado2Bis = new Adolescent("Trump", "Donald", "male", "2001-09-10", "IT", criteriaAdo2Bis);
  
  
  HashMap<Criterion, String> criteriaAdo3 = new HashMap<Criterion, String>();
@@ -92,7 +90,7 @@ public class TestAdolescent {
  criteriaAdo3.put(Criterion.PAIR_GENDER, "Male");
  criteriaAdo3.put(Criterion.HISTORY, "");
  //passe les test (normalement)
- ado3 = new Adolescent("Gilbert", "France", "other", LocalDate.of(2006, 10, 13), "FR", criteriaAdo3);
+ ado3 = new Adolescent("Gilbert", "France", "other", "2006-10-13", "FR", criteriaAdo3);
  
  HashMap<Criterion, String> criteriaFrenchie = new HashMap<Criterion, String>();
  criteriaFrenchie.put(Criterion.GUEST_ANIMAL_ALLERGY, "no");
@@ -102,7 +100,7 @@ public class TestAdolescent {
  criteriaFrenchie.put(Criterion.PAIR_GENDER, "FEMALE");
  criteriaFrenchie.put(Criterion.HISTORY, "");
  //0 Hobby en commun avec ado1, 1 avec ado3,2 avec
- frenchie = new Adolescent("Buonaparte", "Napoleon", "male", LocalDate.of(1769, 8, 15), "FR", criteriaFrenchie);
+ frenchie = new Adolescent("Buonaparte", "Napoleon", "male", "1769-08-15", "FR", criteriaFrenchie);
  
 
  
@@ -120,10 +118,10 @@ public class TestAdolescent {
  @Test
  public void testIsLogical() {
  //Test des critères à valeurs prédéfinies (ergo. String)
- illogicalAdo=new Adolescent("", "", "male", LocalDate.of(2007, 8, 24), "FR", criteriaWrong);
+ illogicalAdo=new Adolescent("", "", "male", "2007-08-24", "FR", criteriaWrong);
  assertTrue(illogicalAdo.logicalCriteria());
 
- criteriaWrong.put(Criterion.GENDER, "");
+ criteriaWrong.put(Criterion.GENDER, "truck");
  assertFalse(illogicalAdo.logicalCriteria());
  criteriaWrong.put(Criterion.GENDER, "male");
  criteriaWrong.put(Criterion.GUEST_FOOD, "hungry");
@@ -149,20 +147,20 @@ public class TestAdolescent {
  public void testIsCoherent() {
  //Test des critères + de l'attribut gender
  criteriaWrong.put(Criterion.GENDER,"truck");
- genderCriteriaWrong = new Adolescent("Griffin", "Peter", "male", LocalDate.of(2005, 1, 31), "GE", criteriaWrong);
+ genderCriteriaWrong = new Adolescent("Griffin", "Peter", "male","2005-01-31", "GE", criteriaWrong);
  assertFalse(genderCriteriaWrong.isCoherent());
  criteriaWrong.put(Criterion.GENDER,"female");
  assertFalse(genderCriteriaWrong.isCoherent());
  criteriaWrong.put(Criterion.GENDER,"male");
  assertTrue(genderCriteriaWrong.isCoherent());
  //Pays
- countryWrong = new Adolescent("Hanouna", "Cyril", "male", LocalDate.of(2007, 8, 24), "FRE", criteriaWrong);
+ countryWrong = new Adolescent("Hanouna", "Cyril", "male", "2007-08-24", "FRE", criteriaWrong);
  assertFalse(countryWrong.isCoherent());
 
  //Animal
  criteriaWrong.put(Criterion.GUEST_ANIMAL_ALLERGY, "yes");
  criteriaWrong.put(Criterion.HOST_HAS_ANIMAL, "yes");
- animalYetAllergic = new Adolescent("Hanouna", "Cyril", "male", LocalDate.of(2007, 8, 24), "FR", criteriaWrong);
+ animalYetAllergic = new Adolescent("Hanouna", "Cyril", "male", "2007-08-24", "FR", criteriaWrong);
  assertFalse(animalYetAllergic.isCoherent());
 
  //Les coherents
