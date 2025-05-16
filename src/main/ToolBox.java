@@ -23,7 +23,7 @@ public class ToolBox {
     //   Ligne 3 : Réduction du coût par hobby en commun.
     //   Ligne 4 : Réduction du coût par historique
      
-    public static double[][] poidsCritères = new double[][]{{5.0, 150.0}, {0.0, -1.0}, {18.0, 0.0, -1.0}, {-0.5}, {-1.0}};
+    public static double[][] poidsCritères = new double[][]{{5.0, 5.0}, {0.0, -1.0}, {18.0, 0.0, -1.0}, {-0.5}, {-1.0}};
 
     /**
      * Liste des pays autorisés pour l'échange linguistique.

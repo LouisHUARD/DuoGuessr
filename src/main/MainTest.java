@@ -7,32 +7,32 @@ public class MainTest {
     
     public static void main(String[] args){
 
-    double[][] matriceCout=ToolBox.poidsCritères;
+    // double[][] matriceCout=ToolBox.poidsCritères;
 
-    HashMap<Criterion, String> criteriaAdo2 = new HashMap<Criterion, String>();
-    criteriaAdo2.put(Criterion.GUEST_ANIMAL_ALLERGY, "yes");
-    criteriaAdo2.put(Criterion.HOST_HAS_ANIMAL, "yes");
-    criteriaAdo2.put(Criterion.HOBBIES, "guns, church, Elon Musk");
-    criteriaAdo2.put(Criterion.GENDER, "Male");
-    criteriaAdo2.put(Criterion.PAIR_GENDER, "Female");
-    criteriaAdo2.put(Criterion.HISTORY, "");
-    //passe les test (normalement)
+    // HashMap<Criterion, String> criteriaAdo2 = new HashMap<Criterion, String>();
+    // criteriaAdo2.put(Criterion.GUEST_ANIMAL_ALLERGY, "yes");
+    // criteriaAdo2.put(Criterion.HOST_HAS_ANIMAL, "yes");
+    // criteriaAdo2.put(Criterion.HOBBIES, "guns, church, Elon Musk");
+    // criteriaAdo2.put(Criterion.GENDER, "Male");
+    // criteriaAdo2.put(Criterion.PAIR_GENDER, "Female");
+    // criteriaAdo2.put(Criterion.HISTORY, "");
+    // //passe les test (normalement)
     
-    Adolescent ado2 = new Adolescent("Trump", "Donald", "other", LocalDate.of(2001, 9, 10), "IT", criteriaAdo2);
+    // // Adolescent ado2 = new Adolescent("Trump", "Donald", "other", LocalDate.of(2001, 9, 10), "IT", criteriaAdo2);
     
-    HashMap<Criterion, String> criteriaAdo3 = new HashMap<Criterion, String>();
-    criteriaAdo3.put(Criterion.GUEST_ANIMAL_ALLERGY, "no");
-    criteriaAdo3.put(Criterion.HOST_HAS_ANIMAL, "yes");
-    criteriaAdo3.put(Criterion.HOBBIES, "party, culture, skydiving");
-    criteriaAdo3.put(Criterion.GENDER, "Other");
-    criteriaAdo3.put(Criterion.PAIR_GENDER, "Male");
-    criteriaAdo3.put(Criterion.HISTORY, "");
-    //passe les test (normalement)
-    Adolescent ado3 = new Adolescent("Gilbert", "France", "other", LocalDate.of(2006, 10, 13), "FR", criteriaAdo3);
+    // HashMap<Criterion, String> criteriaAdo3 = new HashMap<Criterion, String>();
+    // criteriaAdo3.put(Criterion.GUEST_ANIMAL_ALLERGY, "no");
+    // criteriaAdo3.put(Criterion.HOST_HAS_ANIMAL, "yes");
+    // criteriaAdo3.put(Criterion.HOBBIES, "party, culture, skydiving");
+    // criteriaAdo3.put(Criterion.GENDER, "Other");
+    // criteriaAdo3.put(Criterion.PAIR_GENDER, "Male");
+    // criteriaAdo3.put(Criterion.HISTORY, "");
+    // //passe les test (normalement)
+    // // Adolescent ado3 = new Adolescent("Gilbert", "France", "other", LocalDate.of(2006, 10, 13), "FR", criteriaAdo3);
 
-    System.out.println(ado2.genderCriteria(matriceCout[1], ado3));    
-    System.out.println(ado2.ageCriteria(matriceCout[2], ado3));
-    System.out.println(ado2.hobbyCriteria(matriceCout[3], ado3));
+    // System.out.println(ado2.genderCriteria(matriceCout[1], ado3));    
+    // System.out.println(ado2.ageCriteria(matriceCout[2], ado3));
+    // System.out.println(ado2.hobbyCriteria(matriceCout[3], ado3));
 
 
     // HashMap<Criterion, String> criteriaFrenchie = new HashMap<Criterion, String>();

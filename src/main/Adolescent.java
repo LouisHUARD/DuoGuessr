@@ -253,13 +253,9 @@ public class Adolescent {
         boolean coherency=false;
 
         if (logicalCriteria()){
-            System.out.println("1");
             if(!(this.hasAnimal()&&this.isAllergic())){
-                System.out.println("2");
                 if(ToolBox.isAmong(this.BIRTHCOUNTRY, ToolBox.countryList)){
-                    System.out.println("3");
                     if(this.gender.equalsIgnoreCase(this.criteria.get(Criterion.GENDER))){
-                    System.out.println("4");
                         coherency=true;
                     }
                 }
@@ -314,6 +310,7 @@ public class Adolescent {
         }
         return logical; //Plus vraiment d'interet car forcément true TODO ?
         //TODO : A deplacer lors de l'écriture de l'import
+        //TODO : Exception critiques
     }
 
     //private 
@@ -390,18 +387,25 @@ public class Adolescent {
     public double compatibilityScore(Adolescent host){ //Utilisation de static pour améliorer la compréhension et permettre un caclcul qu'on parte de l'host ou du guest
         double[][] matriceCout=ToolBox.poidsCritères;
         double cS=ToolBox.poidsCritères[0][0];
+        // System.out.println("Valeur de départ"+cS);
         //Calcul genre
         cS+=this.genderCriteria(matriceCout[1],host);
+        // System.out.println("Genre :"+this.genderCriteria(matriceCout[1],host));
         //Calcul age
         cS+=this.ageCriteria(matriceCout[2], host);
+        // System.out.println("Age :"+this.ageCriteria(matriceCout[2], host));
         //Calcul hobby
         cS+=this.hobbyCriteria(matriceCout[3], host);
+        // System.out.println("Hobby :"+this.hobbyCriteria(matriceCout[3], host));
         //Calcul animal
         cS+=this.animalCriteria(host);
+        // System.out.println("Animal :"+this.animalCriteria(host));
         //Calcul nourriture
         cS+=this.foodCriteria(host);
+        // System.out.println("Nourriture :"+this.foodCriteria(host));
         //Calcul history
-        cS+=this.historyCriteria(matriceCout[4], host);
+        // cS+=this.historyCriteria(matriceCout[4], host);
+        // System.out.println("History : "+this.historyCriteria(matriceCout[4], host));
 
         return cS;
     }
@@ -451,17 +455,17 @@ public class Adolescent {
 
         List<String> guestHobby= Arrays.asList(this.criteria.get(Criterion.HOBBIES).replaceAll(" ", "").split(","));
         List<String> hostHobby= Arrays.asList(host.criteria.get(Criterion.HOBBIES).replaceAll(" ", "").split(","));
-        System.out.println(guestHobby);
-        System.out.println(hostHobby);
+        // System.out.println(guestHobby);
+        // System.out.println(hostHobby);
 
 
         // int commonHobbys=0;
         
         for(String hobby: guestHobby){ //Pose le problème de la casse => void convertToLowerCase(String[] tab) ?
             if (hostHobby.contains(hobby)){
-                System.out.println(hobby);
+                // System.out.println(hobby);
                 hS+=hobbyCost[0];
-                System.out.println(hS);
+                // System.out.println(hS);
                 // commonHobbys++;   
             }
         }
