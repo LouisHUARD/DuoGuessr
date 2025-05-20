@@ -260,12 +260,12 @@ public class Adolescent implements Comparable<Adolescent>{
             if(!(this.hasAnimal()&&this.isAllergic())){
                 if(ToolBox.isAmong(this.BIRTHCOUNTRY, ToolBox.countryList)){
                     if(this.gender.equalsIgnoreCase(this.criteria.get(Criterion.GENDER))){
-                        if(!(this.criteria.get(Criterion.HISTORY).equals(""))&&(this.lastPaired!=null)){
+                        if(!((this.criteria.get(Criterion.HISTORY).equals(""))&&(this.lastPaired!=null))){
                             coherency=true;
                         }else{System.out.println("History mal remplie");}
                     }else{System.out.println("Gender et GENDER incohérents");}
                 }else {System.out.println("Mauvais pays");}
-            }
+            }else{System.out.println("Allergie incohérente");}
         }
         return coherency;
     }//TODO : Ajouter un système d'exception CoherencyException.java
@@ -314,7 +314,7 @@ public class Adolescent implements Comparable<Adolescent>{
                 }
             }
         }
-        return logical; //True si c'est bon ou corrigé / False si c'est impossible à corriger
+        return logical; //True si c'est bon ou corrigé / False si c'est impossible à corriger ET DONC l'adolescent est viré à l'import
         //TODO : A deplacer lors de l'écriture de l'import
         //TODO : Exception critiques
     }
@@ -411,7 +411,7 @@ public class Adolescent implements Comparable<Adolescent>{
             cS+=this.foodCriteria(host);
             // System.out.println("Nourriture :"+this.foodCriteria(host));
             //Calcul history
-            cS+=this.historyCriteria(matriceCout[4], host);
+            cS+=this.historyCriteria(host);
             // System.out.println("History : "+this.historyCriteria(matriceCout[4], host));
         }else{ 
             cS=((ToolBox.poidsCritères[0][1])*100);
@@ -521,6 +521,7 @@ public class Adolescent implements Comparable<Adolescent>{
     public double foodCriteria(Adolescent host){
         double fS=0.0;
         List<String> guestFood= Arrays.asList(this.criteria.get(Criterion.GUEST_FOOD).replaceAll(" ", "").split(","));
+
         List<String> hostFood= Arrays.asList(host.criteria.get(Criterion.HOST_FOOD).replaceAll(" ", "").split(","));
 
         for (String guestDiet: guestFood){
@@ -531,11 +532,14 @@ public class Adolescent implements Comparable<Adolescent>{
         return fS;
     }
 
-    public double historyCriteria(double[] historyCost, Adolescent host){
+    public double historyCriteria(Adolescent host){
         double hisS=0.0;
         String guestHistory=this.getHistory();
         String hostHistory=host.getHistory();
-        
+        System.out.println("guestHistory = "+guestHistory);
+        System.out.println("hostHistory = "+hostHistory);
+
+
         Adolescent guestLastPaired=this.getLastPaired();
         Adolescent hostLastPaired=host.getLastPaired();
 

@@ -55,7 +55,7 @@ public class Main {
         return scoreMatrix;
     }
 
-    public ArrayList<Pair> removeBFFs(List<Adolescent> guests, List<Adolescent> hosts){
+    public ArrayList<Pair> removeBFFs(ArrayList<Adolescent> guests, ArrayList<Adolescent> hosts){
         ArrayList<Pair> initialPairs=new ArrayList<>();
         //TODO : Trouver une alternative
         ArrayList<Adolescent> guestsToBeRemoved=new ArrayList<>();

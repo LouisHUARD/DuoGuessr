@@ -211,6 +211,112 @@ ado2Bis = new Adolescent("Trump", "Donald", "male", "2001-09-10", "IT", criteria
 // Ado3 : 2 hobbies en commun avec frenchie
 
 
+ 
+@Test
+public void testAnimalCriteria(){
+//Frenchie a un animal
+Adolescent dogMeat=new Adolescent("null", "null", "male", null, "FR", criteriaWrong);
+dogMeat.getCriteria().put(Criterion.GUEST_ANIMAL_ALLERGY, "no");
+assertEquals(0, dogMeat.animalCriteria(frenchie), 0.0001);
+
+Adolescent dogHater=new Adolescent("null", "null", "male", null, "FR", criteriaWrong);
+dogHater.getCriteria().put(Criterion.GUEST_ANIMAL_ALLERGY, "yes");
+assertEquals(matriceCout[0][1], dogHater.animalCriteria(frenchie), 0.0001);
+
+
+}
+
+@Test
+public void testFoodCriteria(){
+    HashMap<Criterion,String> criteriaVege=new HashMap<>();
+    criteriaVege.put(Criterion.GUEST_ANIMAL_ALLERGY, "yes");
+    criteriaVege.put(Criterion.HOST_HAS_ANIMAL, "no");
+    criteriaVege.put(Criterion.GUEST_FOOD, "vegetarian");
+    criteriaVege.put(Criterion.HOST_FOOD, "vegetarian");
+    criteriaVege.put(Criterion.HOBBIES, "");
+    criteriaVege.put(Criterion.GENDER, "male");
+    criteriaVege.put(Criterion.PAIR_GENDER, "");
+    criteriaVege.put(Criterion.HISTORY, "");
+    Adolescent vegetar=new Adolescent("null", "null", "male", null, "FR", criteriaVege);
+
+    HashMap<Criterion,String> criteriaNoNuts=new HashMap<>();
+    criteriaNoNuts.put(Criterion.GUEST_ANIMAL_ALLERGY, "yes");
+    criteriaNoNuts.put(Criterion.HOST_HAS_ANIMAL, "no");
+    criteriaNoNuts.put(Criterion.GUEST_FOOD, "nonuts");
+    criteriaNoNuts.put(Criterion.HOST_FOOD, "nonuts");
+    criteriaNoNuts.put(Criterion.HOBBIES, "");
+    criteriaNoNuts.put(Criterion.GENDER, "male");
+    criteriaNoNuts.put(Criterion.PAIR_GENDER, "");
+    criteriaNoNuts.put(Criterion.HISTORY, "");
+    Adolescent nonuts=new Adolescent("null", "null", "male", null, "FR", criteriaNoNuts);
+
+    Adolescent nonuts_vegetar=new Adolescent("null", "null", "male", null, "FR", criteriaWrong);
+    nonuts_vegetar.getCriteria().put(Criterion.GUEST_FOOD, "nonuts,vegetarian");
+    nonuts_vegetar.getCriteria().put(Criterion.HOST_FOOD, "vegetarian,nonuts");
+
+    assertEquals(0, vegetar.foodCriteria(nonuts_vegetar), 0.0001);
+    assertEquals(0, nonuts.foodCriteria(nonuts_vegetar), 0.0001);
+    
+    assertEquals(matriceCout[0][1], nonuts_vegetar.foodCriteria(nonuts), 0.0001);
+    assertEquals(matriceCout[0][1], vegetar.foodCriteria(nonuts), 0.0001);
+    assertEquals(matriceCout[0][1], nonuts.foodCriteria(vegetar), 0.0001);
+
+
+}
+
+@Test
+public void testHistoryCriteria(){
+    HashMap<Criterion,String> criteriaOther=new HashMap<>();
+    criteriaOther.put(Criterion.GUEST_ANIMAL_ALLERGY, "yes");
+    criteriaOther.put(Criterion.HOST_HAS_ANIMAL, "no");
+    criteriaOther.put(Criterion.GUEST_FOOD, "");
+    criteriaOther.put(Criterion.HOST_FOOD, "");
+    criteriaOther.put(Criterion.HOBBIES, "");
+    criteriaOther.put(Criterion.GENDER, "male");
+    criteriaOther.put(Criterion.PAIR_GENDER, "");
+    criteriaOther.put(Criterion.HISTORY, "other");
+
+    HashMap<Criterion,String> criteriaSame=new HashMap<>();
+    criteriaSame.put(Criterion.GUEST_ANIMAL_ALLERGY, "yes");
+    criteriaSame.put(Criterion.HOST_HAS_ANIMAL, "no");
+    criteriaSame.put(Criterion.GUEST_FOOD, "");
+    criteriaSame.put(Criterion.HOST_FOOD, "");
+    criteriaSame.put(Criterion.HOBBIES, "");
+    criteriaSame.put(Criterion.GENDER, "male");
+    criteriaSame.put(Criterion.PAIR_GENDER, "");
+    criteriaSame.put(Criterion.HISTORY, "same");
+
+    HashMap<Criterion,String> criteriaWhoCares=new HashMap<>();
+    criteriaWhoCares.put(Criterion.GUEST_ANIMAL_ALLERGY, "yes");
+    criteriaWhoCares.put(Criterion.HOST_HAS_ANIMAL, "no");
+    criteriaWhoCares.put(Criterion.GUEST_FOOD, "");
+    criteriaWhoCares.put(Criterion.HOST_FOOD, "");
+    criteriaWhoCares.put(Criterion.HOBBIES, "");
+    criteriaWhoCares.put(Criterion.GENDER, "male");
+    criteriaWhoCares.put(Criterion.PAIR_GENDER, "");
+    criteriaWhoCares.put(Criterion.HISTORY, "");
+
+
+    Adolescent other1=new Adolescent("null", "null", "male", null, "FR", criteriaOther);
+    Adolescent other2=new Adolescent("null", "null", "male", null, "FR", criteriaOther);
+    System.out.println(other1.getCriteria().get(Criterion.HISTORY));
+    other1.setLastPaired(other2);
+    other2.setLastPaired(other1);
+    System.out.println(other1.getCriteria().get(Criterion.HISTORY));
+    assertEquals(2*matriceCout[0][1], other1.historyCriteria(other2), 0.0001);
+
+    Adolescent same1=new Adolescent(null, null, "male", null, "ES", criteriaSame);
+    Adolescent whoCares1=new Adolescent(null, null, "male", null, "ES", criteriaWhoCares);
+    same1.setLastPaired(whoCares1);
+    whoCares1.setLastPaired(same1);
+    assertEquals(matriceCout[4][0], same1.historyCriteria(whoCares1), 0.0001);
+    same1.setLastPaired(null);
+    whoCares1.setLastPaired(null);
+    assertEquals(matriceCout[4][0], same1.historyCriteria(whoCares1), 0.0001);
+
+
+}
+
  @Test
  public void testCompabilityScore() {
  assertEquals(3, ado1.compatibilityScore(ado2),0.0001);
@@ -222,9 +328,7 @@ ado2Bis = new Adolescent("Trump", "Donald", "male", "2001-09-10", "IT", criteria
  // ado1 - ado2 / 0 hobbies en commun / Pair gender -2 / age 0
  // frenchie - ado1 / 0 hobbies en commun / Pair gender -1 / age 0
  // ado2 - ado3 / -0,5 car 1 hobby en commun / Pair gender -1 / age 0
- 
 
- 
 
  @Test
  public void testEquals() {
