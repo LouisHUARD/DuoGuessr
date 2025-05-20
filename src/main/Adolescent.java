@@ -17,7 +17,7 @@ import java.util.List;
  * @since 2025-04-09
  * 
  */
-public class Adolescent {
+public class Adolescent implements Comparable<Adolescent>{
     /**
      * Le nom de l'adolescent.
      */
@@ -242,6 +242,10 @@ public class Adolescent {
         return true;
     }
 
+    public int compareTo(Adolescent other){
+        return this.lastname.compareTo(other.lastname);
+    }
+
     //Méthodes
 
     /**
@@ -256,13 +260,15 @@ public class Adolescent {
             if(!(this.hasAnimal()&&this.isAllergic())){
                 if(ToolBox.isAmong(this.BIRTHCOUNTRY, ToolBox.countryList)){
                     if(this.gender.equalsIgnoreCase(this.criteria.get(Criterion.GENDER))){
-                        coherency=true;
-                    }
-                }
+                        if(!(this.criteria.get(Criterion.HISTORY).equals(""))&&(this.lastPaired!=null)){
+                            coherency=true;
+                        }else{System.out.println("History mal remplie");}
+                    }else{System.out.println("Gender et GENDER incohérents");}
+                }else {System.out.println("Mauvais pays");}
             }
         }
         return coherency;
-    }
+    }//TODO : Ajouter un système d'exception CoherencyException.java
 
     //TO DO : Mettre ces 3 là en private
     /**
@@ -298,7 +304,7 @@ public class Adolescent {
             }
             catch(ExceptionCritere e){
                 System.out.println(e.getMessage());
-                logical=false;
+                logical=false; //Uniquement pour l'intégrité des tests 
                 if(c.getTYPE()=='t'){
                     return false;
                 }else if(c==Criterion.GENDER){
@@ -308,7 +314,7 @@ public class Adolescent {
                 }
             }
         }
-        return logical; //Plus vraiment d'interet car forcément true TODO ?
+        return logical; //True si c'est bon ou corrigé / False si c'est impossible à corriger
         //TODO : A deplacer lors de l'écriture de l'import
         //TODO : Exception critiques
     }
@@ -367,7 +373,7 @@ public class Adolescent {
             }
         
         }else if((c==Criterion.GUEST_FOOD)||(c==Criterion.HOST_FOOD)){
-            if(!(ToolBox.isAmong(value, "nonuts","vegetarian","nonuts,vegetarians","vegetarian,nonuts",""))){
+            if(!(ToolBox.isAmong(value, "nonuts","vegetarian","nonuts,vegetarians","vegetarian,nonuts",""))){ //TODO split
                 throw new ExceptionCritere("Critère GUEST_FOOD ou HOST_FOOD incorrect");
             }
         }
@@ -385,28 +391,31 @@ public class Adolescent {
      * @return Le score attribuer à la pair en fonction des critères de chacuns, sous forme de double.
      */
     public double compatibilityScore(Adolescent host){ //Utilisation de static pour améliorer la compréhension et permettre un caclcul qu'on parte de l'host ou du guest
-        double[][] matriceCout=ToolBox.poidsCritères;
         double cS=ToolBox.poidsCritères[0][0];
-        // System.out.println("Valeur de départ"+cS);
-        //Calcul genre
-        cS+=this.genderCriteria(matriceCout[1],host);
-        // System.out.println("Genre :"+this.genderCriteria(matriceCout[1],host));
-        //Calcul age
-        cS+=this.ageCriteria(matriceCout[2], host);
-        // System.out.println("Age :"+this.ageCriteria(matriceCout[2], host));
-        //Calcul hobby
-        cS+=this.hobbyCriteria(matriceCout[3], host);
-        // System.out.println("Hobby :"+this.hobbyCriteria(matriceCout[3], host));
-        //Calcul animal
-        cS+=this.animalCriteria(host);
-        // System.out.println("Animal :"+this.animalCriteria(host));
-        //Calcul nourriture
-        cS+=this.foodCriteria(host);
-        // System.out.println("Nourriture :"+this.foodCriteria(host));
-        //Calcul history
-        // cS+=this.historyCriteria(matriceCout[4], host);
-        // System.out.println("History : "+this.historyCriteria(matriceCout[4], host));
-
+        double[][] matriceCout=ToolBox.poidsCritères;
+        if((this.isCoherent())&&(host.isCoherent())){ 
+            // System.out.println("Valeur de départ"+cS);
+            //Calcul genre
+            cS+=this.genderCriteria(matriceCout[1],host);
+            // System.out.println("Genre :"+this.genderCriteria(matriceCout[1],host));
+            //Calcul age
+            cS+=this.ageCriteria(matriceCout[2], host);
+            // System.out.println("Age :"+this.ageCriteria(matriceCout[2], host));
+            //Calcul hobby
+            cS+=this.hobbyCriteria(matriceCout[3], host);
+            // System.out.println("Hobby :"+this.hobbyCriteria(matriceCout[3], host));
+            //Calcul animal
+            cS+=this.animalCriteria(host);
+            // System.out.println("Animal :"+this.animalCriteria(host));
+            //Calcul nourriture
+            cS+=this.foodCriteria(host);
+            // System.out.println("Nourriture :"+this.foodCriteria(host));
+            //Calcul history
+            cS+=this.historyCriteria(matriceCout[4], host);
+            // System.out.println("History : "+this.historyCriteria(matriceCout[4], host));
+        }else{ 
+            cS=((ToolBox.poidsCritères[0][1])*100);
+        }
         return cS;
     }
 
@@ -499,10 +508,10 @@ public class Adolescent {
     public double animalCriteria(Adolescent host){
         double aS=0.0;
         
-        boolean allergic=ToolBox.stringToBoolean(this.criteria.get(Criterion.GUEST_ANIMAL_ALLERGY));
-        boolean dog=ToolBox.stringToBoolean(host.criteria.get(Criterion.HOST_HAS_ANIMAL));
+        boolean guestAllergic=ToolBox.stringToBoolean(this.criteria.get(Criterion.GUEST_ANIMAL_ALLERGY));
+        boolean hostHasDog=ToolBox.stringToBoolean(host.criteria.get(Criterion.HOST_HAS_ANIMAL));
 
-        if(allergic&&dog){
+        if(guestAllergic&&hostHasDog){
             aS+=ToolBox.poidsCritères[0][1];
         }
 

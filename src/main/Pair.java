@@ -1,6 +1,6 @@
 package main;
 
-public class Pair {
+public class Pair implements Comparable<Pair>{
     private double score;
     private Adolescent guest;
     private Adolescent host;
@@ -30,5 +30,8 @@ public class Pair {
     // public static double[][] createCostMatrix(){
 
     // }
+    public int compareTo(Pair othePair){
+        return this.guest.compareTo(othePair.guest);
+    }
 
 }
