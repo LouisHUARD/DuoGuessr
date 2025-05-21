@@ -9,7 +9,7 @@ Outils nécessaire :
 
 Installation :
 - 'git clone https://gitlab.univ-lille.fr/sae2.01-2.02/2025/B2'
-- 'git clone git@gitlab-ssh.univ-lille.fr:sae2.01-2.02/2025/B2.git
+- 'git clone git@gitlab-ssh.univ-lille.fr:sae2.01-2.02/2025/B2.git'
 
 Génération de la documentation (depuis la racine du projet) :
 - 'javadoc -d doc/ -sourcepath src/main/ -charset UTF-8 -author -version src/main/*.java'
