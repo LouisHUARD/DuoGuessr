@@ -8,7 +8,10 @@ import java.lang.reflect.Array;
 import java.nio.Buffer;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.Scanner;
+
+import javax.print.DocFlavor.STRING;
 
 public class Import {
     // — [poo]import par fichier de format csv, répondant à la structure donnée
@@ -25,16 +28,33 @@ public class Import {
     public ArrayList<Adolescent> importAdolescents(String filePath){
         
         ArrayList<Adolescent> adolescents=new ArrayList<>();
-                    File file=new File(filePath);
 
         Scanner scan=new Scanner(filePath);            
+
+        String[] ligne;
+
+        String foreName,name,country,birthDate;
+
+        HashMap<Criterion, String> criteria=new HashMap<>();
 
         try {
             Validation.checkFile(filePath);
 
-            String[] header=this.getHeader(scan);
+            int[] headerIdx=this.headerIdx(this.getHeader(scan));
             while (scan.hasNextLine()) {
-                
+                ligne=scan.nextLine().split(""+Import.CSVDELIMITER);
+
+                foreName=ligne[headerIdx[0]];
+                name=ligne[headerIdx[1]];
+                country=ligne[headerIdx[2]];
+                birthDate=ligne[headerIdx[3]];
+                for(Criterion c : Criterion.values()){
+                    criteria.put(c, ligne[headerIdx[c.ordinal()+3]]);
+                }
+                if(this.logicalCriteria(criteria)){//isCoherent ?
+                    adolescents.add(new Adolescent(name, foreName, name, birthDate, country, criteria));
+                }
+
             }
 
         } catch (FileNotFoundException ex) {
@@ -59,7 +79,7 @@ public class Import {
         int cpt=0;
         for(String colName : Import.CSVCOLUMNS){
             if(this.getIdx(colName, header)!=-1){//TODO Ajouter à Validation en tant que InvalidStructure de colName not Among 
-                co[cpt]=
+                columnIdx[cpt]=this.getIdx(colName, header);
             }
             cpt++;
         }
@@ -70,7 +90,14 @@ public class Import {
     private int getIdx(String value, String[] list){
         int idx=-1;
         boolean trouve=false;
-        while()
+        int cpt=0;
+        while((cpt<value.length())&&(!trouve)){
+            if(list[cpt].equals(value)){
+                idx=cpt;
+                trouve=true;
+            }
+            cpt++;
+        }
 
         return idx;
     }
