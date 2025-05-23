@@ -30,6 +30,8 @@ public class ToolBox {
      */
     public static String[] countryList = new String[]{"FR", "ES", "IT", "GE"};
 
+
+
     /**
      * Vérifie si une chaîne est présente dans une liste de chaînes, sans distinction de casse.
      *
@@ -77,4 +79,6 @@ public class ToolBox {
         long dateDiff = Math.abs(ChronoUnit.MONTHS.between(d1, d2));
         return dateDiff <= limit;
     }
+
+
 }

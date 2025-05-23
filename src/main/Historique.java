@@ -5,6 +5,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class Historique {
-    HashMap<LocalDate, ArrayList<Pairing>> historic;
+    HashMap<Integer, ArrayList<Pairing>> historic;
     
 }

@@ -52,7 +52,7 @@ public class Adolescent implements Comparable<Adolescent>{
     /**
      * L'historique de l'adolescent, la dernière paire hôte-visiteur l'incluant.
      */
-    private Adolescent lastPaired;
+    private transient Adolescent lastPaired; //TODO vérifier la sérialisation
 
     /**
      * Crée un adolescent avec ses informations personnelles et ses critères. 
@@ -262,7 +262,7 @@ public class Adolescent implements Comparable<Adolescent>{
                     if(this.gender.equalsIgnoreCase(this.criteria.get(Criterion.GENDER))){
                         if(!((this.criteria.get(Criterion.HISTORY).equals(""))&&(this.lastPaired!=null))){
                             coherency=true;
-                        }else{System.out.println("History mal remplie");}
+                        }else{System.out.println("History mal rempli");}
                     }else{System.out.println("Gender et GENDER incohérents");}
                 }else {System.out.println("Mauvais pays");}
             }else{System.out.println("Allergie incohérente");}
