@@ -256,17 +256,17 @@ public class Adolescent implements Comparable<Adolescent>{
     public boolean isCoherent(){ 
         boolean coherency=false;
 
-        if (logicalCriteria()){
+        // if (logicalCriteria()){
             if(!(this.hasAnimal()&&this.isAllergic())){
                 if(ToolBox.isAmong(this.BIRTHCOUNTRY, ToolBox.countryList)){
                     if(this.gender.equalsIgnoreCase(this.criteria.get(Criterion.GENDER))){
-                        if(!((this.criteria.get(Criterion.HISTORY).equals(""))&&(this.lastPaired!=null))){
+                        // if(!((this.criteria.get(Criterion.HISTORY).equals(""))&&(this.lastPaired!=null))){
                             coherency=true;
-                        }else{System.out.println("History mal rempli");}
+                        // }else{System.out.println("History mal rempli");}
                     }else{System.out.println("Gender et GENDER incohérents");}
                 }else {System.out.println("Mauvais pays");}
             }else{System.out.println("Allergie incohérente");}
-        }
+        // }
         return coherency;
     }//TODO : Ajouter un système d'exception CoherencyException.java
 
@@ -288,97 +288,68 @@ public class Adolescent implements Comparable<Adolescent>{
         return ToolBox.stringToBoolean(this.getCriteria().get(Criterion.GUEST_ANIMAL_ALLERGY));
     }
 
-    /**
-    // Vérifie la cohérence d'un adolescent, e.g si toutes les valeurs entrées soit cohérent selon le type (boolean) ou cohérent selon le genre de valeurs attendues , quand c'est possible.
-     * 
-     * @return True si l'adolescent est cohérent, False sinon
-     */
-    public boolean logicalCriteria(){//Vérifie la cohérence de la valeur : 1) "yes" ou "no" pour les booléens 2) un des valeurs connues pour les critères à réponses limitées
-        //private 
-        boolean logical=true;
-        String value;
-        for (Criterion c: this.criteria.keySet()){
-            value=criteria.get(c);
-            try{
-                this.logicalCriterion(c, value);
-            }
-            catch(ExceptionCritere e){
-                System.out.println(e.getMessage());
-                logical=false; //Uniquement pour l'intégrité des tests 
-                if(c.getTYPE()=='t'){
-                    return false;
-                }else if(c==Criterion.GENDER){
-                    this.criteria.put(c,"other");
-                }else{
-                    this.criteria.put(c, "");//Choix : Nullifier le critère, le rend équivalent à non rempli !
-                }
-            }
-        }
-        return logical; //True si c'est bon ou corrigé / False si c'est impossible à corriger ET DONC l'adolescent est viré à l'import
-        //TODO : A deplacer lors de l'écriture de l'import
-        //TODO : Exception critiques
-    }
+    // /**
+    // // Vérifie la cohérence d'un adolescent, e.g si toutes les valeurs entrées soit cohérent selon le type (boolean) ou cohérent selon le genre de valeurs attendues , quand c'est possible.
+    //  * 
+    //  * @return True si l'adolescent est cohérent, False sinon
+    //  */
+    // public boolean logicalCriteria(){//Vérifie la cohérence de la valeur : 1) "yes" ou "no" pour les booléens 2) un des valeurs connues pour les critères à réponses limitées
+    //     //private 
+    //     boolean logical=true;
+    //     String value;
+    //     for (Criterion c: this.criteria.keySet()){
+    //         value=criteria.get(c);
+    //         try{
+    //             this.logicalCriterion(c, value);
+    //         }
+    //         catch(ExceptionCritere e){
+    //             System.out.println(e.getMessage());
+    //             logical=false; //Uniquement pour l'intégrité des tests 
+    //             if(c.getTYPE()=='t'){
+    //                 return false;
+    //             }else if(c==Criterion.GENDER){
+    //                 this.criteria.put(c,"other");
+    //             }else{
+    //                 this.criteria.put(c, "");//Choix : Nullifier le critère, le rend équivalent à non rempli !
+    //             }
+    //         }
+    //     }
+    //     return logical; //True si c'est bon ou corrigé / False si c'est impossible à corriger ET DONC l'adolescent est viré à l'import
+    //     //TODO : A deplacer lors de l'écriture de l'import
+    //     //TODO : Exception critiques
+    // }
 
-    //private 
-    //  Vérifie la cohérence d'un seul critère.
-    // public boolean logicalCriterion(Criterion c, String value){
+
+    // //Ecriture de logicalCriterion avec des Exception
+    // public boolean logicalCriterion(Criterion c, String value) throws ExceptionCritere{
     //     boolean logical=true;
     //     if (c.getTYPE()=='B'){
-    //         // if(!((value.equals("yes"))||(value.equals("no")))){
-    //         //     logical=false;
-    //         // }
-    //         if(!(ToolBox.isAmong(value,"yes","no"))){logical=false;}
+    //         if(!(ToolBox.isAmong(value,"yes","no"))){
+    //             throw new ExceptionCritere("Booléen incorrect : Adolescent à retirer");
+    //         }
+        
     //     } else if (c==Criterion.GENDER){
-    //         // if (!((value.equals("male"))||(value.equals("female"))||(value.equals("other")))){
-    //         //     logical=false;
-    //         // }
-    //         if(!(ToolBox.isAmong(value, "male","female","other"))){logical=false;}
+    //         if(!(ToolBox.isAmong(value, "male","female","other"))){
+    //             throw new ExceptionCritere("Critère GENDER incorrect");
+    //         }
+        
     //     }else if (c==Criterion.PAIR_GENDER){ //Null empêche de fusionner avec la partie supérieure
-    //         // if (!((value.equals("male"))||(value.equals("female"))||(value.equals("other"))||(value.equals("null")))){
-    //         //     logical=false;
-    //         // }
-    //         if(!(ToolBox.isAmong(value, "male","female","other",""))){logical=false;}
+    //         if(!(ToolBox.isAmong(value, "male","female","other",""))){
+    //             throw new ExceptionCritere("Critère PAIR GENDER incorrect")
+    //             ;}
+        
     //     }else if (c==Criterion.HISTORY){
-    //         // if(!((value.equals("other"))||(value.equals("same"))||(value.equals("null")))){
-    //         //     logical=false;
-    //         // }
-    //         if(!(ToolBox.isAmong(value, "other","same",""))){logical=false;}
+    //         if(!(ToolBox.isAmong(value, "other","same",""))){
+    //             throw new ExceptionCritere("Critère HISTORY incorrect");
+    //         }
+        
     //     }else if((c==Criterion.GUEST_FOOD)||(c==Criterion.HOST_FOOD)){
-    //         if(!(ToolBox.isAmong(value, "nonuts","vegetarian","nonuts,vegetarians","vegetarian,nonuts",""))){logical=false;}
+    //         if(!(ToolBox.isAmong(value, "nonuts","vegetarian","nonuts,vegetarians","vegetarian,nonuts",""))){ //TODO split
+    //             throw new ExceptionCritere("Critère GUEST_FOOD ou HOST_FOOD incorrect");
+    //         }
     //     }
     //     return logical;
     // }
-
-    //Ecriture de logicalCriterion avec des Exception
-    public boolean logicalCriterion(Criterion c, String value) throws ExceptionCritere{
-        boolean logical=true;
-        if (c.getTYPE()=='B'){
-            if(!(ToolBox.isAmong(value,"yes","no"))){
-                throw new ExceptionCritere("Booléen incorrect : Adolescent à retirer");
-            }
-        
-        } else if (c==Criterion.GENDER){
-            if(!(ToolBox.isAmong(value, "male","female","other"))){
-                throw new ExceptionCritere("Critère GENDER incorrect");
-            }
-        
-        }else if (c==Criterion.PAIR_GENDER){ //Null empêche de fusionner avec la partie supérieure
-            if(!(ToolBox.isAmong(value, "male","female","other",""))){
-                throw new ExceptionCritere("Critère PAIR GENDER incorrect")
-                ;}
-        
-        }else if (c==Criterion.HISTORY){
-            if(!(ToolBox.isAmong(value, "other","same",""))){
-                throw new ExceptionCritere("Critère HISTORY incorrect");
-            }
-        
-        }else if((c==Criterion.GUEST_FOOD)||(c==Criterion.HOST_FOOD)){
-            if(!(ToolBox.isAmong(value, "nonuts","vegetarian","nonuts,vegetarians","vegetarian,nonuts",""))){ //TODO split
-                throw new ExceptionCritere("Critère GUEST_FOOD ou HOST_FOOD incorrect");
-            }
-        }
-        return logical;
-    }
 
 
 
@@ -461,7 +432,7 @@ public class Adolescent implements Comparable<Adolescent>{
     public double hobbyCriteria(double[] hobbyCost, Adolescent host){ //private
         double hS=0.0;
         //
-
+        
         List<String> guestHobby= Arrays.asList(this.criteria.get(Criterion.HOBBIES).replaceAll(" ", "").split(","));
         List<String> hostHobby= Arrays.asList(host.criteria.get(Criterion.HOBBIES).replaceAll(" ", "").split(","));
         // System.out.println(guestHobby);
@@ -552,7 +523,7 @@ public class Adolescent implements Comparable<Adolescent>{
         //Si un history est null, on considère alors que la personne est satisfaite
 
         //Deux cas principaux : ils sont lastPaired tous les deux
-        if((guestLastPaired!=null)&&(guestLastPaired.equals(hostLastPaired))){
+        if((this.hasLastPaired())&&(guestLastPaired.equals(hostLastPaired))){
             if(guestHistory.equals("other")){ //Un qui déteste l'autre est moins pire que deux qui se détestent
                 hisS+=coutRedhib;
             }
@@ -563,10 +534,10 @@ public class Adolescent implements Comparable<Adolescent>{
                 hisS+=coutSatisfait;
             }
         } else { //Si ils n'étaient pas lastPaired
-            if (ToolBox.isAmong(guestHistory, "other","")){
+            if ((this.hasLastPaired())&&(ToolBox.isAmong(guestHistory, "other",""))){
                 hisS+=coutSatisfait;
             }
-            if (ToolBox.isAmong(hostHistory,"other","")){
+            if ((host.hasLastPaired())&&(ToolBox.isAmong(hostHistory,"other",""))){
                 hisS+=coutSatisfait;
             }
             //On se fiche des sames => Insatisfait on touche pas
@@ -578,6 +549,13 @@ public class Adolescent implements Comparable<Adolescent>{
         return hisS;
     }
 
+    private boolean hasLastPaired(){
+        return this.lastPaired!=null;
+    }
+
+    public String toString(){
+        return this.forename+" "+this.lastname;
+    }
     //
 
 }

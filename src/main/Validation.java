@@ -14,7 +14,7 @@ public class Validation {
             throw new FileNotFoundException();
         }
         Scanner scan=new Scanner(file);
-        String[] header=scan.nextLine().split(""+Import.CSVDELIMITER);
+        String[] header=scan.nextLine().split(""+ImportExport.CSVDELIMITER);
         scan.close();
         if(header.length!=Validation.nbColumn){//~MagicNumber 
             if(header.length<1){

@@ -16,4 +16,17 @@ public class Pairing {
         this.pairs=pairs;
     }
     
+public String getGuestCountry() {
+    return guestCountry;
+}
+public String getHostCountry() {
+    return hostCountry;
+}
+public LocalDate getPairingDate() {
+    return pairingDate;
+}
+public ArrayList<Pair> getPairs() {
+    return pairs;
+}
+
 }
