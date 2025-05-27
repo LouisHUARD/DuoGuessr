@@ -18,6 +18,10 @@ import java.util.Scanner;
 import javax.print.DocFlavor.STRING;
 
 import main.enums.CSVColumns;
+import main.enums.Criterion;
+import main.exceptions.ExceptionCritere;
+import main.exceptions.ExceptionCritereBoolean;
+import main.exceptions.ExceptionCritereGender;
 
 public class ImportExport {
     // — [poo]import par fichier de format csv, répondant à la structure donnée
@@ -26,14 +30,13 @@ public class ImportExport {
     private final String SAVEPATH=ImportExport.PATH+"saves"+File.separator;
     private final String IMPORTPATH=ImportExport.PATH+"imports"+File.separator;
 
-    private final ArrayList<String> columnsPreset=CSVColumns.getColNames();
-
-    public static final char CSVDELIMITER=';';
+    private final ArrayList<String> COLUMNSPRESET=CSVColumns.getColumnsPreset();
+    private final int COLUMNNUMBER=COLUMNSPRESET.size();
+    public static final String CSVDELIMITER=";";
 
     public ArrayList<Adolescent> importAdolescents(String fileName){
         
         String filePath=this.IMPORTPATH+fileName;
-        System.out.println(filePath);
 
         ArrayList<Adolescent> adolescents=new ArrayList<>();
 
@@ -42,7 +45,6 @@ public class ImportExport {
 
         String foreName,name,country,birthDate;
 
-        HashMap<Criterion, String> criteria=new HashMap<>();
 
         try {
             Validation.checkFile(filePath);
@@ -50,27 +52,25 @@ public class ImportExport {
             Scanner scan=new Scanner(new File(filePath));            
 
             String[] header=this.getHeader(scan);
-            for(String col: header){
-                System.out.print(col+" ");
-            }
-            System.out.println("");
+
             int[] headerIdx=this.headerIdx(header);
     
             while (scan.hasNextLine()) {
-                ligne=scan.nextLine().split(""+ImportExport.CSVDELIMITER);
-
+                HashMap<Criterion, String> criteria=new HashMap<>();
+                ligne=scan.nextLine().split(ImportExport.CSVDELIMITER,COLUMNNUMBER);//Limit=nbCol pour le forcer à fetch le denier
 
                 foreName=ligne[headerIdx[0]];
                 name=ligne[headerIdx[1]];
                 country=ligne[headerIdx[2]];
                 birthDate=ligne[headerIdx[3]];
                 for(Criterion c : Criterion.values()){
-                    criteria.put(c, ligne[headerIdx[c.ordinal()+3]]);
+                    criteria.put(c, ligne[headerIdx[c.ordinal()+4]]);
                 }
+                System.out.println(criteria.get(Criterion.GENDER));
                 if(this.logicalCriteria(criteria)){//isCoherent => Laisser logicalCriteria sinon on a un problème
                     adolescents.add(new Adolescent(name, foreName, criteria.get(Criterion.GENDER), birthDate, country, criteria));
                 }//Sont passés les adolescents inCohérents !
-
+                System.out.println(criteria.get(Criterion.GENDER));
             }
             scan.close();
 
@@ -95,7 +95,7 @@ public class ImportExport {
             
             //TODO Gérer le cas où le fichier existe => write()!=append() ?
             for(Pair p: pairing.getPairs()){
-                ligne=""+p.getGuest()+ImportExport.CSVDELIMITER+p.getScore()+ImportExport.CSVDELIMITER+p.getHost();
+                ligne=p.getGuest()+ImportExport.CSVDELIMITER+p.getScore()+ImportExport.CSVDELIMITER+p.getHost();
                 bw.write(ligne);
                 bw.newLine();
             }
@@ -108,7 +108,7 @@ public class ImportExport {
     private String[] getHeader(Scanner scan){
         String[] header=null;
         if(scan.hasNextLine()){
-            header=(scan.nextLine().split(""+ImportExport.CSVDELIMITER));
+            header=(scan.nextLine().split(ImportExport.CSVDELIMITER));
         }
         return header;
     }
@@ -116,35 +116,15 @@ public class ImportExport {
     private int[] headerIdx(String[] header){//Objectif : avoir l'indice des c
         int[] columnIdx=new int[header.length];
         int cpt=0;
-        for(String colName : columnsPreset){
-            if(columnsPreset.indexOf(colName)!=-1){//TODO Ajouter à Validation en tant que InvalidStructure de colName not Among 
-                columnIdx[cpt]=columnsPreset.indexOf(colName);
+        for(String colName : COLUMNSPRESET){
+            if(COLUMNSPRESET.indexOf(colName)!=-1){//TODO Ajouter à Validation en tant que InvalidStructure de colName not Among 
+                columnIdx[cpt]=COLUMNSPRESET.indexOf(colName);
             }
             cpt++;
         }
-        for(int i : columnIdx){
-            System.out.print(i+" ");
-        }
-        System.out.print('\n');
-
         return columnIdx;
     }
 
-
-    // // private int getIdx(String value, String[] list){
-    // //     int idx=-1;
-    // //     boolean trouve=false;
-    // //     int cpt=0;
-    // //     while((cpt<value.length())&&(!trouve)){
-    // //         if(list[cpt].equals(value)){
-    // //             idx=cpt;
-    // //             trouve=true;
-    // //         }
-    // //         cpt++;
-    // //     }
-
-    // //     return idx;
-    // // }
 
     /**
     // Vérifie la cohérence d'un adolescent, e.g si toutes les valeurs entrées soit cohérent selon le type (boolean) ou cohérent selon le genre de valeurs attendues , quand c'est possible.
@@ -172,7 +152,7 @@ public class ImportExport {
             }
             catch(ExceptionCritereGender e){
                 System.out.println(e.getMessage());
-                criteria.put(c,"other");
+                // criteria.put(c,"other");
             }
         }
         return logical; //True si c'est bon ou corrigé / False si c'est impossible à corriger ET DONC l'adolescent est viré à l'import
@@ -202,25 +182,32 @@ public class ImportExport {
                 throw new ExceptionCritere("Critère HISTORY incorrect\""+value+"\"");
             }
         
-        }else if((c==Criterion.GUEST_FOOD)||(c==Criterion.HOST_FOOD)){
-            if(!(ToolBox.isAmong(value, "nonuts","vegetarian","nonuts,vegetarians","vegetarian,nonuts",""))){ //TODO split
+        }else if((c==Criterion.GUEST_FOOD_CONSTRAINT)||(c==Criterion.HOST_FOOD)){
+            if(!(ToolBox.isAmong(value, "nonuts","vegetarian","nonuts,vegetarian","vegetarian,nonuts",""))){ //TODO split
                 throw new ExceptionCritere("Critère GUEST_FOOD ou HOST_FOOD incorrect\""+value+"\"");
             }
         }
         return logical;
     }
 
+
     public static void main(String[] args){
 
         ImportExport impexp=new ImportExport();
         ArrayList<Adolescent> guestsTest = impexp.importAdolescents("guests.csv"); //TODO Enlever le gender d'Adolescent pour ne garder que le critère ?
-
-        // ArrayList<Adolescent> hostsTest = impexp.importAdolescents("hosts.csv");
         for(Adolescent a: guestsTest){
             System.out.println(a);
-            System.out.println("PATH");
         }
-
+        ArrayList<Adolescent> hostsTest = impexp.importAdolescents("hosts.csv");
+        for(Adolescent a: hostsTest){
+            System.out.println(a);
+        }
+        ArrayList<Pair> pairs=new ArrayList<>();
+        for(int cpt=0; cpt<2; cpt++){
+            pairs.add(new Pair(guestsTest.get(cpt), hostsTest.get(cpt)));
+        }
+        Pairing pairing=new Pairing(null, null, null, pairs);
+        // impexp.exportPairing(pairing);
     }
 
 }

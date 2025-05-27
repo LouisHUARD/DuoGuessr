@@ -8,7 +8,7 @@ import main.enums.CSVColumns;
 
 public class Validation {
     
-    private static final int nbColumn=CSVColumns.values().length;
+    private static final int nbColumn=CSVColumns.getColumnsPreset().size();
 
     static boolean checkFile(String filePath) throws FileNotFoundException, InvalidStructureException{
         File file=new File(filePath);
@@ -18,8 +18,9 @@ public class Validation {
         Scanner scan=new Scanner(file);
         String[] header=scan.nextLine().split(""+ImportExport.CSVDELIMITER);
         scan.close();
-        
-        if(header.length!=Validation.nbColumn){//~MagicNumber 
+        // System.out.println("Nombre de colonnes trouvées : "+header.length);
+        // System.out.println("Nombres de colonnes à avoir : "+Validation.nbColumn);
+        if(header.length!=Validation.nbColumn){ 
             if(header.length<Validation.nbColumn){
                 throw new InvalidStructureException("Pas assez de colonnes dans le fichier");
             }else{
@@ -27,7 +28,7 @@ public class Validation {
             }
         }else{
             for(String column: header){
-                if(!(CSVColumns.getColNames().contains(column))){
+                if(!(CSVColumns.getColumnsPreset().contains(column))){
                     throw new InvalidStructureException("Colonne faussée : "+column);
                 }
             }

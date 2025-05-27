@@ -25,10 +25,7 @@ public class ToolBox {
      
     public static double[][] poidsCritères = new double[][]{{5.0, 5.0}, {0.0, -1.0}, {18.0, 0.0, -1.0}, {-0.5}, {-1.0}};
 
-    /**
-     * Liste des pays autorisés pour l'échange linguistique.
-     */
-    public static String[] countryList = new String[]{"FR", "ES", "IT", "GE"};
+ 
 
 
 

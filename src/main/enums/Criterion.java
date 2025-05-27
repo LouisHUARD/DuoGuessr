@@ -1,4 +1,6 @@
-package main;
+package main.enums;
+
+import java.util.ArrayList;
 
 /**
  * Représente les critères utilisés pour l'échange linguistique entre adolescents.
@@ -24,7 +26,7 @@ public enum Criterion {
     /**
      * Représente les préférences alimentaires de l'invité (textuel).
      */
-    GUEST_FOOD('T'),
+    GUEST_FOOD_CONSTRAINT('T'),
     
     /**
      * Représente les préférences alimentaires de l'hôte (textuel).
@@ -72,5 +74,13 @@ public enum Criterion {
      */
     public char getTYPE() {
         return TYPE;
+    }
+
+    public static ArrayList<String> getCriteriaList(){
+        ArrayList<String> criteriaList=new ArrayList<>();
+        for(Criterion c : Criterion.values()){
+            criteriaList.add(c.name());
+        }
+        return criteriaList;
     }
 }

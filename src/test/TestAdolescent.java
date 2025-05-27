@@ -10,8 +10,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import main.Adolescent;
-import main.Criterion;
 import main.ToolBox;
+import main.enums.Criterion;
 
 public class TestAdolescent {
  public Adolescent genderCriteriaWrong;

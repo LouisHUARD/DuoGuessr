@@ -5,6 +5,9 @@ import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
+
+import main.enums.Country;
+import main.enums.Criterion;
 /**
  * Représente l'identité d'un adolescent, donc un son nom, prénom, Genre... Et ses critères dans le contexte d'un échange linguistique avec un autre adolescent pour former une pair hôte-invité.
  * 
@@ -258,13 +261,15 @@ public class Adolescent implements Comparable<Adolescent>{
 
         // if (logicalCriteria()){
             if(!(this.hasAnimal()&&this.isAllergic())){
-                if(ToolBox.isAmong(this.BIRTHCOUNTRY, ToolBox.countryList)){
+                if(Country.getCountryList().contains(this.BIRTHCOUNTRY)){//TODO Faire une varibale
                     if(this.gender.equalsIgnoreCase(this.criteria.get(Criterion.GENDER))){
                         // if(!((this.criteria.get(Criterion.HISTORY).equals(""))&&(this.lastPaired!=null))){
                             coherency=true;
                         // }else{System.out.println("History mal rempli");}
-                    }else{System.out.println("Gender et GENDER incohérents");}
-                }else {System.out.println("Mauvais pays");}
+                    }else{
+                        System.out.print(this.toStringName()+" ");
+                        System.out.println("Gender ("+this.gender+") et GENDER ("+this.criteria.get(Criterion.GENDER)+") incohérents");}
+                }else {System.out.println("Mauvais pays : "+BIRTHCOUNTRY);}
             }else{System.out.println("Allergie incohérente");}
         // }
         return coherency;
@@ -491,7 +496,7 @@ public class Adolescent implements Comparable<Adolescent>{
 
     public double foodCriteria(Adolescent host){
         double fS=0.0;
-        List<String> guestFood= Arrays.asList(this.criteria.get(Criterion.GUEST_FOOD).replaceAll(" ", "").split(","));
+        List<String> guestFood= Arrays.asList(this.criteria.get(Criterion.GUEST_FOOD_CONSTRAINT).replaceAll(" ", "").split(","));
 
         List<String> hostFood= Arrays.asList(host.criteria.get(Criterion.HOST_FOOD).replaceAll(" ", "").split(","));
 
@@ -553,8 +558,20 @@ public class Adolescent implements Comparable<Adolescent>{
         return this.lastPaired!=null;
     }
 
-    public String toString(){
+    public String toStringName(){
         return this.forename+" "+this.lastname;
+    }
+
+    public String toString(){
+        StringBuilder sb=new StringBuilder();
+        sb.append("Adolescent : "+this.toStringName()+"\n");
+        sb.append("Pays : "+this.BIRTHCOUNTRY+"\n");
+        sb.append("Genre : "+this.gender+"\n");
+        sb.append("");
+        for(Criterion c: Criterion.values()){//this.criteria ?
+            sb.append(c.name()+" : "+this.criteria.get(c)+"\n");
+        }
+        return sb.toString();
     }
     //
 
