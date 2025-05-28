@@ -21,4 +21,4 @@ Les tests sont à executer dans un IDE avec les extensions Java Test...
 - Ulysse Petillon
 
 Remarques : 
-- Projet en cour de développement.
+- Projet en cours de développement.

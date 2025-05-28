@@ -1,6 +1,6 @@
 ---
 author:
-- ALAVREZ Malori
+- ALVAREZ Malori
 - HUARD Louis
 - PETILLON Ulysse
 
@@ -15,6 +15,10 @@ header-includes:
 # Dépôt GitLab
 
 https://gitlab.univ-lille.fr/sae2.01-2.02/2025/B2
+
+# Prototype basse fidélité 
+
+https://www.figma.com/proto/XRFiYyaUiOVbgUsyDpXwuU/Untitled?node-id=59-9&p=f&t=JkSxyfy7Xye5GnV3-1&scaling=min-zoom&content-scaling=fixed&page-id=2%3A2&starting-point-node-id=59%3A9
 
 # Capture d'écran
 
