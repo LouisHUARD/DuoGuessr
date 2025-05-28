@@ -1,4 +1,4 @@
-package main;
+package main.exceptions;
 
 public class InvalidStructureException extends Exception{
     public InvalidStructureException(){

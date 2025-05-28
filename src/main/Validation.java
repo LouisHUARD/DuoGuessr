@@ -5,6 +5,7 @@ import java.io.FileNotFoundException;
 import java.util.Scanner;
 
 import main.enums.CSVColumns;
+import main.exceptions.InvalidStructureException;
 
 public class Validation {
     

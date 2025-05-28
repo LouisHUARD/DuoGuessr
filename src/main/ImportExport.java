@@ -22,6 +22,7 @@ import main.enums.Criterion;
 import main.exceptions.ExceptionCritere;
 import main.exceptions.ExceptionCritereBoolean;
 import main.exceptions.ExceptionCritereGender;
+import main.exceptions.InvalidStructureException;
 
 public class ImportExport {
     // — [poo]import par fichier de format csv, répondant à la structure donnée
@@ -84,7 +85,7 @@ public class ImportExport {
     }
 
     public void exportPairing(Pairing pairing){
-        String name=pairing.getGuestCountry()+"-"+pairing.getHostCountry()+"-"+pairing.getPairingDate().format(DateTimeFormatter.ISO_LOCAL_DATE);
+        String name=pairing.getGuestCountry()+"-"+pairing.getHostCountry()+"-"+pairing.getPairingDate().getYear();
         String ligne="";
         
         File saveFile=new File(this.SAVEPATH+name);
