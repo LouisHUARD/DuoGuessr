@@ -9,6 +9,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.lang.reflect.Array;
 import java.nio.Buffer;
+import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -24,9 +25,8 @@ import main.exceptions.ExceptionCritereBoolean;
 import main.exceptions.ExceptionCritereGender;
 
 public class ImportExport {
-    // — [poo]import par fichier de format csv, répondant à la structure donnée
     // — [poo]export d’un résultat sous format csv
-    private static final String PATH=System.getProperty("user.dir")+File.separator+"res"+File.separator;
+    private static final String PATH=System.getProperty("user.dir")+File.separator+"B2"+File.separator+"res"+File.separator;
     private final String SAVEPATH=ImportExport.PATH+"saves"+File.separator;
     private final String IMPORTPATH=ImportExport.PATH+"imports"+File.separator;
 
@@ -84,21 +84,23 @@ public class ImportExport {
     }
 
     public void exportPairing(Pairing pairing){
-        String name=pairing.getGuestCountry()+"-"+pairing.getHostCountry()+"-"+pairing.getPairingDate().format(DateTimeFormatter.ISO_LOCAL_DATE);
+        String name=pairing.getGuestCountry()+"-"+pairing.getHostCountry()+"-"+pairing.getPairingDate().format(DateTimeFormatter.ISO_LOCAL_DATE)+".csv";
         String ligne="";
         
         File saveFile=new File(this.SAVEPATH+name);
         try{
 
             BufferedWriter bw=new BufferedWriter(new FileWriter(saveFile));  
-            bw.write("Guest"+ImportExport.CSVDELIMITER+"Score de compatibilité"+ImportExport.CSVDELIMITER+"Host");
+            bw.write("Guest"+ImportExport.CSVDELIMITER+"Score de compatibilite"+ImportExport.CSVDELIMITER+"Host");
+            bw.newLine();
             
             //TODO Gérer le cas où le fichier existe => write()!=append() ?
             for(Pair p: pairing.getPairs()){
-                ligne=p.getGuest()+ImportExport.CSVDELIMITER+p.getScore()+ImportExport.CSVDELIMITER+p.getHost();
+                ligne=p.getGuest().toStringName()+ImportExport.CSVDELIMITER+p.getScore()+ImportExport.CSVDELIMITER+p.getHost().toStringName();
                 bw.write(ligne);
                 bw.newLine();
             }
+            bw.close();
 
         }catch(IOException ex){
             System.out.println(ex.getMessage());
@@ -193,6 +195,8 @@ public class ImportExport {
 
     public static void main(String[] args){
 
+        System.out.println(PATH);
+        System.out.println("D:\\Tri\\BUT Info\\SAE\\SAE POO\\B2\\res\\imports\\guests.csv");
         ImportExport impexp=new ImportExport();
         ArrayList<Adolescent> guestsTest = impexp.importAdolescents("guests.csv"); //TODO Enlever le gender d'Adolescent pour ne garder que le critère ?
         for(Adolescent a: guestsTest){
@@ -206,8 +210,8 @@ public class ImportExport {
         for(int cpt=0; cpt<2; cpt++){
             pairs.add(new Pair(guestsTest.get(cpt), hostsTest.get(cpt)));
         }
-        Pairing pairing=new Pairing(null, null, null, pairs);
-        // impexp.exportPairing(pairing);
+        Pairing pairing=new Pairing(LocalDate.now(), "test1", "tes2", pairs);
+        impexp.exportPairing(pairing);
     }
 
 }
