@@ -2,18 +2,29 @@ package main;
 
 import java.util.ArrayList;
 
+import main.exceptions.MatriceException;
+
 public class Hungorithm {
     private double[][] pairMatrix;    
-    private ArrayList<Integer> colonnesCouvertes;
-    private ArrayList<Integer> lignesCouvertes;
+    private ArrayList<Integer> coveredCols;
+    private ArrayList<Integer> coveredLines;
+    private ArrayList<Integer[]> zeroPrimes;
 
-    public Hungorithm(double[][] pairMatrix){
+
+    public Hungorithm(double[][] pairMatrix) throws MatriceException{
         this.pairMatrix=pairMatrix;
-        this.colonnesCouvertes=new ArrayList<>();
-        this.lignesCouvertes=new ArrayList<>();
+        
+        if(!this.validMatrix()){throw new MatriceException("Matrice non carrée !");}
+
+        this.coveredCols=new ArrayList<>();
+        this.coveredLines=new ArrayList<>();
+
+
     }
 
-    public void setupMatrix(){
+
+
+    public void initialMatrixReduction(){
         this.normalizeLines();
         this.normalizeCols();
     }
@@ -34,14 +45,6 @@ public class Hungorithm {
         }
     }
 
-    // public static void reduceFromLine(double[] line, double min){
-    //     for (double d: line){
-    //         System.out.println("d avant : "+d);
-    //         d=d-min;
-    //         System.out.println("d après : "+d);
-    //     }
-    // }
-
     public void normalizeCols(){
         double min;
         for(int col=0; col<this.pairMatrix[0].length; col++){
@@ -56,23 +59,8 @@ public class Hungorithm {
                 this.pairMatrix[ligne][col]-=min;
             }
         }
-
-        // for(int col=0; col<pairMatrix[0].length; col++){
-        //     for(int ligne=0; ligne<pairMatrix.length; ligne++){
-        //         pairMatrix[ligne][col]-=min;
-        //     }
-        // }
     }
 
-    // public static double getMinCostLine(double[] ligne){
-    //     double min=ligne[0];//Un if inutile au début 
-    //     for(double d : ligne){
-    //         if(d<min){
-    //             min=d;
-    //         }
-    //     }
-    //     return min;
-    // }
 
     public boolean validMatrix(){//Vérifie que la matrice est carrée
         if(this.pairMatrix!=null){
@@ -82,24 +70,38 @@ public class Hungorithm {
     }
 
     public void hungorithm(){
-        if(this.validMatrix()){
-            this.setupMatrix(this.pairMatrix);
+        this.initialMatrixReduction();
+        this.selection0();
+        while (!this.allColumnCovered()) {
+
         }
+
+
+
+    }
+
+    public boolean allColumnCovered(){
+        return this.pairMatrix[0].length==this.coveredCols.size();
     }
 
     public static void main(String[] args){
         double[][] pairing=new double[][]{{17,15,9,5,12},{16,16,10,5,10},{12,15,14,11,5},{4,8,14,17,13},{13,9,8,12,17}};
+        try{
+            Hungorithm hg=new Hungorithm(pairing);
 
-        Hungorithm hg=new Hungorithm(pairing);
+            System.out.println("Pré-setup");
+            hg.printMatrix();
+            hg.initialMatrixReduction();;
+            System.out.println("Post-setup");
+            hg.printMatrix();
+            hg.selection0();
+            System.out.println("Lignes à couvrir : "+hg.coveredLines.toString());
+            System.out.println("Colonnes à couvrir : "+hg.coveredCols.toString());
+        }catch(MatriceException ex){
+            System.out.println(ex.getMessage());
+        }
 
-        System.out.println("Pré-setup");
-        hg.printMatrix();
-        hg.setupMatrix();;
-        System.out.println("Post-setup");
-        hg.printMatrix();
-        hg.selection0();
-        System.out.println("Lignes à couvrir : "+hg.lignesCouvertes.toString());
-        System.out.println("Colonnes à couvrir : "+hg.lignesCouvertes.toString());
+
 
     }
 
@@ -127,12 +129,25 @@ public class Hungorithm {
         for(int ligne=0; ligne<this.pairMatrix.length; ligne++){
             for(int col=0; col<this.pairMatrix[0].length; col++){
                 if(this.pairMatrix[ligne][col]==0.0){
-                    if((!(this.lignesCouvertes.contains(Integer.valueOf(ligne))))&&(!(this.colonnesCouvertes.contains(Integer.valueOf(col))))){
-                        lignesCouvertes.add(Integer.valueOf(ligne));
-                        colonnesCouvertes.add(Integer.valueOf(col));
+                    if((!(this.coveredLines.contains(ligne)))&&(!(this.coveredCols.contains(col)))){
+                        this.coveredLines.add(ligne);
+                        this.coveredCols.add(col);
                     }
+
                 }
             }
         }
     }
+
+    public void selection0nonCouverts(){
+        for(int col: coveredCols){
+            for(int ligne=0; ligne<this.pairMatrix.length; ligne++){
+                if(this.pairMatrix[ligne][col]==0){
+                    this.zeroPrimes.add(new Integer[]{ligne,col});
+
+                }
+            }
+        }
+    }
+
 }

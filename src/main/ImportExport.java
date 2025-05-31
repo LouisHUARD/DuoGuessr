@@ -85,11 +85,7 @@ public class ImportExport {
     }
 
     public void exportPairing(Pairing pairing){
-<<<<<<< HEAD
         String name=pairing.getGuestCountry()+"-"+pairing.getHostCountry()+"-"+pairing.getPairingDate().getYear();
-=======
-        String name=pairing.getGuestCountry()+"-"+pairing.getHostCountry()+"-"+pairing.getPairingDate().format(DateTimeFormatter.ISO_LOCAL_DATE)+".csv";
->>>>>>> d87e8ca34fcc2fb10c7026220b549fe16a5e5442
         String ligne="";
         
         File saveFile=new File(this.SAVEPATH+name);
