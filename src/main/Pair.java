@@ -1,6 +1,8 @@
 package main;
 
-public class Pair implements Comparable<Pair>{
+import java.io.Serializable;
+
+public class Pair implements Comparable<Pair>, Serializable{
     private double score;
     private Adolescent guest;
     private Adolescent host;

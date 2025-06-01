@@ -11,7 +11,7 @@ public class Validation {
     
     private static final int nbColumn=CSVColumns.getColumnsPreset().size();
 
-    static boolean checkFile(String filePath) throws FileNotFoundException, InvalidStructureException{
+    public static boolean checkFile(String filePath) throws FileNotFoundException, InvalidStructureException{ // public pour les tests
         File file=new File(filePath);
         if (!(file.exists())){
             throw new FileNotFoundException();

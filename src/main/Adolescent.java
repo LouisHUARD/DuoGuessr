@@ -1,5 +1,6 @@
 package main;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
@@ -20,7 +21,7 @@ import main.enums.Criterion;
  * @since 2025-04-09
  * 
  */
-public class Adolescent implements Comparable<Adolescent>{
+public class Adolescent implements Comparable<Adolescent>, Serializable{
     /**
      * Le nom de l'adolescent.
      */

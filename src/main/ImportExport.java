@@ -23,7 +23,7 @@ import main.enums.Criterion;
 import main.exceptions.ExceptionCritere;
 import main.exceptions.ExceptionCritereBoolean;
 import main.exceptions.ExceptionCritereGender;
-import main.exceptions.InvalidStructureException;
+import main.exceptions.InvalidStructureException;+"imports"+File.separator;
 
 public class ImportExport {
     // — [poo]export d’un résultat sous format csv

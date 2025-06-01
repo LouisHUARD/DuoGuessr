@@ -1,9 +1,10 @@
 package main;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-public class Pairing {
+public class Pairing implements Serializable{
     private LocalDate pairingDate;
     private String guestCountry;
     private String hostCountry; //Utiliser l'énumération ici ?
