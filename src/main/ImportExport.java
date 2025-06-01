@@ -1,29 +1,21 @@
 package main;
 
-import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.lang.reflect.Array;
-import java.nio.Buffer;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Scanner;
-
-import javax.print.DocFlavor.STRING;
 
 import main.enums.CSVColumns;
 import main.enums.Criterion;
 import main.exceptions.ExceptionCritere;
 import main.exceptions.ExceptionCritereBoolean;
 import main.exceptions.ExceptionCritereGender;
-import main.exceptions.InvalidStructureException;+"imports"+File.separator;
+import main.exceptions.InvalidStructureException;
 
 public class ImportExport {
     // — [poo]export d’un résultat sous format csv
@@ -213,6 +205,10 @@ public class ImportExport {
         }
         Pairing pairing=new Pairing(LocalDate.now(), "test1", "tes2", pairs);
         impexp.exportPairing(pairing);
+    }
+
+    public static String getPath() {
+        return PATH;
     }
 
 }
