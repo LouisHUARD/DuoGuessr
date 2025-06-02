@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: linear-gradient(to top, #3E6887,#3E6887, #5698C8);" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <VBox prefHeight="400.0" prefWidth="300.0">
+         <children>
+            <HBox prefHeight="10.0" prefWidth="200.0">
+               <children>
+                  <ChoiceBox prefWidth="200.0" />
+                  <Label alignment="CENTER" contentDisplay="TOP" prefHeight="25.0" prefWidth="300.0" text="Appariemments" textFill="#fff3b0">
+                     <font>
+                        <Font name="System Bold" size="18.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets bottom="5.0" />
+                     </HBox.margin>
+                  </Label>
+               </children>
+               <VBox.margin>
+                  <Insets left="5.0" top="5.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox prefHeight="34.0" prefWidth="300.0">
+               <children>
+                  <Label alignment="CENTER" prefHeight="35.0" prefWidth="100.0" text="Hobbies">
+                     <font>
+                        <Font size="15.0" />
+                     </font></Label>
+                  <Slider blockIncrement="1.0" majorTickUnit="5.0" max="5.0" minorTickCount="4" prefHeight="100.0" prefWidth="141.0" showTickMarks="true" value="1.0" />
+               </children>
+            </HBox>
+            <HBox prefHeight="34.0" prefWidth="300.0">
+               <children>
+                  <Label alignment="CENTER" prefHeight="35.0" prefWidth="100.0" text="History">
+                     <font>
+                        <Font size="15.0" />
+                     </font></Label>
+                  <Slider blockIncrement="1.0" majorTickUnit="5.0" max="5.0" minorTickCount="4" prefHeight="100.0" prefWidth="141.0" showTickMarks="true" value="2.0" />
+               </children>
+            </HBox>
+            <HBox prefHeight="34.0" prefWidth="300.0">
+               <children>
+                  <Label alignment="CENTER" prefHeight="35.0" prefWidth="100.0" text="Gender">
+                     <font>
+                        <Font size="15.0" />
+                     </font></Label>
+                  <Slider blockIncrement="1.0" majorTickUnit="5.0" max="5.0" minorTickCount="4" prefHeight="100.0" prefWidth="141.0" showTickMarks="true" value="1.0" />
+               </children>
+            </HBox>
+            <HBox prefHeight="34.0" prefWidth="300.0">
+               <children>
+                  <Label alignment="CENTER" prefHeight="35.0" prefWidth="100.0" text="Food">
+                     <font>
+                        <Font size="15.0" />
+                     </font></Label>
+                  <Slider blockIncrement="1.0" majorTickUnit="5.0" max="5.0" minorTickCount="4" prefHeight="100.0" prefWidth="141.0" showTickMarks="true" value="1.0" />
+               </children>
+            </HBox>
+            <HBox prefHeight="34.0" prefWidth="300.0">
+               <children>
+                  <Label alignment="CENTER" prefHeight="35.0" prefWidth="100.0" text="Allergies">
+                     <font>
+                        <Font size="15.0" />
+                     </font></Label>
+                  <Slider blockIncrement="1.0" majorTickUnit="5.0" max="5.0" minorTickCount="4" prefHeight="100.0" prefWidth="141.0" showTickMarks="true" value="4.0" />
+               </children>
+               <VBox.margin>
+                  <Insets bottom="20.0" />
+               </VBox.margin>
+            </HBox>
+            <Button mnemonicParsing="false" prefHeight="35.0" prefWidth="300.0" style="-fx-background-radius: 15;" text="Calculer">
+               <VBox.margin>
+                  <Insets bottom="10.0" left="5.0" right="5.0" />
+               </VBox.margin>
+            </Button>
+            <Label alignment="CENTER" prefHeight="35.0" prefWidth="300.0" text="Calcul Appariemment...">
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </Label>
+            <ImageView fitHeight="60.0" fitWidth="58.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../Bureau/wait.png" />
+               </image>
+               <VBox.margin>
+                  <Insets left="110.0" top="10.0" />
+               </VBox.margin>
+            </ImageView>
+            <Button mnemonicParsing="false">
+               <graphic>
+                  <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../Bureau/back.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <VBox.margin>
+                  <Insets bottom="2.0" left="10.0" />
+               </VBox.margin>
+            </Button>
+            <Button mnemonicParsing="false">
+               <graphic>
+                  <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../Bureau/share.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <VBox.margin>
+                  <Insets bottom="10.0" left="10.0" />
+               </VBox.margin>
+            </Button>
+         </children>
+      </VBox>
+      <VBox prefHeight="400.0" prefWidth="300.0">
+         <children>
+            <ListView accessibleRole="LIST_ITEM" prefHeight="220.0" prefWidth="280.0">
+               <VBox.margin>
+                  <Insets left="10.0" right="10.0" top="25.0" />
+               </VBox.margin>
+            </ListView>
+            <HBox prefHeight="25.0" prefWidth="200.0">
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+               <children>
+                  <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <HBox.margin>
+                        <Insets left="20.0" top="3.0" />
+                     </HBox.margin>
+                     <image>
+                        <Image url="@../Bureau/greencircle.png" />
+                     </image>
+                  </ImageView>
+                  <Label alignment="CENTER" prefHeight="50.0" text="Prédéfinies" textFill="#8dba8e">
+                     <padding>
+                        <Insets left="10.0" right="10.0" />
+                     </padding>
+                  </Label>
+                  <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../Bureau/redcircle.png" />
+                     </image>
+                     <HBox.margin>
+                        <Insets left="20.0" right="7.0" top="3.0" />
+                     </HBox.margin>
+                  </ImageView>
+                  <Label alignment="CENTER" prefHeight="50.0" text="Contraignantes" textFill="#f5b586">
+                     <HBox.margin>
+                        <Insets />
+                     </HBox.margin>
+                  </Label>
+               </children>
+            </HBox>
+            <HBox prefHeight="100.0" prefWidth="200.0">
+               <children>
+                  <Label prefHeight="240.0" prefWidth="280.0" text="Hobbies :&#9;x&#9;Allergies :&#9;x&#10;History : &#9;x&#9;Regime : &#9;x&#10;Gender : &#9;x">
+                     <HBox.margin>
+                        <Insets bottom="10.0" left="20.0" right="10.0" />
+                     </HBox.margin>
+                     <font>
+                        <Font size="20.0" />
+                     </font>
+                  </Label>
+               </children>
+               <VBox.margin>
+                  <Insets top="10.0" />
+               </VBox.margin>
+            </HBox>
+            <Button mnemonicParsing="false" prefHeight="40.0" prefWidth="40.0" style="-fx-background-image: ../Bureau/homeback.png;">
+               <graphic>
+                  <HBox prefHeight="40.0" prefWidth="40.0">
+                     <children>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../Bureau/home.png" />
+                           </image>
+                           <HBox.margin>
+                              <Insets top="2.0" />
+                           </HBox.margin>
+                        </ImageView>
+                        <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../Bureau/back.png" />
+                           </image>
+                           <HBox.margin>
+                              <Insets left="5.0" top="2.0" />
+                           </HBox.margin>
+                        </ImageView>
+                     </children>
+                  </HBox>
+               </graphic>
+               <VBox.margin>
+                  <Insets bottom="10.0" left="250.0" right="10.0" />
+               </VBox.margin>
+            </Button>
+         </children>
+      </VBox>
+   </children>
+</HBox>
