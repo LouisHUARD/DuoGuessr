@@ -14,7 +14,7 @@ import org.junit.jupiter.api.Test;
 import main.Validation;
 import main.exceptions.*;
 
-public class testValidation {
+public class TestValidation {
     static String PATH;
     
     @BeforeAll

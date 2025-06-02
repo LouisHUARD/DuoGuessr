@@ -26,6 +26,8 @@ public class ImportExport {
     private final ArrayList<String> COLUMNSPRESET=CSVColumns.getColumnsPreset();
     private final int COLUMNNUMBER=COLUMNSPRESET.size();
     public static final String CSVDELIMITER=";";
+    private static final int NBCOLUMNCSV=CSVColumns.getColumnsPreset().size();
+
 
     public ArrayList<Adolescent> importAdolescents(String fileName){
         
@@ -40,7 +42,7 @@ public class ImportExport {
 
 
         try {
-            Validation.checkFile(filePath);
+            Validation.checkFile(filePath, NBCOLUMNCSV, CSVColumns.getColumnsPreset(),-1);
 
             Scanner scan=new Scanner(new File(filePath));            
 

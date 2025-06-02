@@ -2,8 +2,6 @@ package main;
 
 import java.util.ArrayList;
 
-import main.exceptions.MatriceException;
-
 public class Hungorithm {
     private double[][] pairMatrix;    
     private ArrayList<Integer> coveredCols;
