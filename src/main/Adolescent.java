@@ -35,7 +35,7 @@ public class Adolescent implements Comparable<Adolescent>, Serializable{
     /**
      * Le genre de l'adolescent.
      */
-    private String gender;
+    private String gender; //TODO A VIRER
 
     /**
      * La date de naissance de l'adolescent.
@@ -497,6 +497,8 @@ public class Adolescent implements Comparable<Adolescent>, Serializable{
 
     public double foodCriteria(Adolescent host){
         double fS=0.0;
+        System.out.println("Guest food : "+this.criteria.get(Criterion.GUEST_FOOD_CONSTRAINT));
+        System.out.println("Guest food");
         List<String> guestFood= Arrays.asList(this.criteria.get(Criterion.GUEST_FOOD_CONSTRAINT).replaceAll(" ", "").split(","));
 
         List<String> hostFood= Arrays.asList(host.criteria.get(Criterion.HOST_FOOD).replaceAll(" ", "").split(","));
