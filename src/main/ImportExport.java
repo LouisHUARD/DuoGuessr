@@ -42,7 +42,7 @@ public class ImportExport {
 
 
         try {
-            Validation.checkFile(filePath, NBCOLUMNCSV, CSVColumns.getColumnsPreset(),-1);
+            Validation.checkFile(filePath, NBCOLUMNCSV, CSVColumns.getColumnsPreset());
 
             Scanner scan=new Scanner(new File(filePath));            
 

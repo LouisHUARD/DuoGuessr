@@ -56,7 +56,7 @@ public class PoidsCriteres {
     private HashMap<String, ArrayList<Integer>> getPoids() throws FileNotFoundException{
         
         try{
-            Validation.checkFile(SAVEPATH,NBCOLUMNCSV,VALIDCOLS,PoidsCriteres.KEYSET.size());
+            Validation.checkFileCriterionWeight(SAVEPATH,NBCOLUMNCSV,VALIDCOLS,PoidsCriteres.KEYSET.size());
             File predef=new File(SAVEPATH);
             Scanner scan=new Scanner(predef);
             HashMap<String, ArrayList<Integer>> poids=new HashMap<>();

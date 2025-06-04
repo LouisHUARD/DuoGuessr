@@ -3,6 +3,8 @@ package main;
 import java.util.ArrayList;
 import java.util.Collections;
 
+import main.exceptions.MatriceException;
+
 public class Hungorithm {
     private double[][] pairMatrix;    
     private ArrayList<Integer> coveredCols;//Utilisées pour marquer les lignes ou colonnes contenant des zeros sélections
