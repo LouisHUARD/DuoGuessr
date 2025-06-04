@@ -48,6 +48,9 @@ public class PoidsCriteres {
     }
 
     private HashMap<String, ArrayList<Integer>> askPoids(){
+        for(String crit: PoidsCriteres.KEYSET){
+
+        }
         
     }
     private HashMap<String, ArrayList<Integer>> getPoids() throws FileNotFoundException{

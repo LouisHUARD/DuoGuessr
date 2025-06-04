@@ -8,10 +8,10 @@ public class Hungorithm {
     private ArrayList<Integer> coveredCols;//Utilisées pour marquer les lignes ou colonnes contenant des zeros sélections
     private ArrayList<Integer> coveredLines;
 
-    private ArrayList<Integer> colsBarrees;//Utilisées pour les "étapes 2 et 3" de la vidéo 
+    private ArrayList<Integer> colsBarrees;//Utilisées pour les "étapes A et B" de la vidéo 
     private ArrayList<Integer> lignesBarres;
 
-    //Pour les étapes 2 et 3
+    //Pour les étapes A et B
     private ArrayList<Integer> colsMarquees;
     private ArrayList<Integer> linesMarquees;
 
@@ -27,33 +27,18 @@ public class Hungorithm {
 
     public Hungorithm(double[][] pairMatrix) throws MatriceException{
         this.pairMatrix=pairMatrix;
-        
         if(!this.validMatrix()){throw new MatriceException("Matrice non carrée !");}
-
         this.nbZeroSelec=0;
-
         this.zeroMatrix=new int[pairMatrix.length][pairMatrix[0].length];
-
-
-        this.colsBarrees=new ArrayList<>();
-        this.lignesBarres=new ArrayList<>();
-
-        this.linesMarquees=new ArrayList<>();
-        this.colsMarquees=new ArrayList<>();
-
-        this.coveredCols=new ArrayList<>();
-        this.coveredLines=new ArrayList<>();
-
-        this.casesNonBarrees=new ArrayList<>();
     }
 
 
-    public void initialMatrixReduction(){
+    private void initialMatrixReduction(){
         this.normalizeLines();
         this.normalizeCols();
     }
 
-    public void normalizeLines(){
+    private void normalizeLines(){
         double min;
         for(int ligne=0; ligne<this.pairMatrix.length; ligne++){
             min=this.pairMatrix[ligne][0];
@@ -69,7 +54,7 @@ public class Hungorithm {
         }
     }
 
-    public void normalizeCols(){
+    private void normalizeCols(){
         double min;
         for(int col=0; col<this.pairMatrix[0].length; col++){
             min=this.pairMatrix[0][col];
@@ -91,101 +76,6 @@ public class Hungorithm {
             return this.pairMatrix.length==this.pairMatrix[0].length;
         }
         return false;
-    }
-
-    public void hungorithm(){
-        this.initialMatrixReduction();
-        this.selection0();
-        do{
-            this.nbZeroSelec=0;
-            // his.selection0();
-
-        }while(!enoughZeroes());
-
-
-
-    }
-
-    public boolean enoughZeroes(){
-        return this.nbZeroSelec==this.pairMatrix.length;
-    }
-
-    public static void main(String[] args){
-        double[][] pairing=new double[][]{{17,15,9,5,12},{16,16,10,5,10},{12,15,14,11,5},{4,8,14,17,13},{13,9,8,12,17}};
-        try{
-            Hungorithm hg=new Hungorithm(pairing);
-
-            System.out.println("Pré-setup");
-            hg.printMatrix(hg.pairMatrix);
-            hg.initialMatrixReduction();;
-            System.out.println("Post-setup");
-            hg.printMatrix(hg.pairMatrix);
-            hg.selection0();
-            System.out.println("Lignes à couvrir : "+hg.coveredLines.toString());
-            System.out.println("Colonnes à couvrir : "+hg.coveredCols.toString());
-            System.out.println("Matrice des 0 : ");
-            hg.printMatrix(hg.zeroMatrix);
-            System.out.println("Barrage des 0 non sélectionnés : ");
-            hg.selection0barre();
-            hg.printMatrix(hg.zeroMatrix);
-            hg.stepA();
-            System.out.println(hg.linesMarquees);
-            hg.stepB();
-            System.out.println(hg.colsMarquees)  ;
-            hg.stepC();
-            System.out.println(hg.linesMarquees);
-            hg.barrerLignesEtCols();
-            System.out.println(hg.lignesBarres);
-            System.out.println(hg.colsBarrees);
-            hg.majMatrixZero();
-            hg.printMatrix(hg.zeroMatrix);
-
-
-        }catch(MatriceException ex){
-            System.out.println(ex.getMessage());
-        }
-
-
-
-    }
-
-    public String printMatrix(double[][] matrix){
-        StringBuilder sb=new StringBuilder();
-        String cell;
-        for(int lig=0; lig<matrix.length; lig++){
-            for(int col=0; col<matrix[0].length; col++){
-                cell="";
-                if((matrix[lig][col]>9)||(matrix[lig][col]<-9)){
-                    cell="|"+matrix[lig][col]+"|";
-                }else{
-                    cell="| "+matrix[lig][col]+"|";
-                }
-                sb.append(cell);
-            }
-            sb.append("\n");
-            for(int cpt=0;cpt<matrix.length*6; cpt++){
-                sb.append("-");
-            }
-            sb.append('\n');
-        }
-        return sb.toString();
-    }
-
-    public void printMatrix(int[][] matrix){
-        StringBuilder sb=new StringBuilder();
-        for(int ligne=0; ligne<matrix.length; ligne++){
-            sb.append("|");
-            for(int col=0; col<matrix[0].length; col++){
-                sb.append(""+matrix[ligne][col]);
-                sb.append("|");
-            }
-            sb.append('\n');
-            for(int cpt=0;cpt<matrix.length+6; cpt++){
-                sb.append("-");
-            }
-            sb.append('\n');
-        }
-        System.out.println(sb.toString());
     }
 
     public void selection0(){
@@ -284,12 +174,178 @@ public class Hungorithm {
         return Collections.min(this.casesNonBarrees);
     }
 
-    //TODO Idée chronophage :
-    // public class Cell{
+    public void majMatrix(double min){
+        for(int ligne=0; ligne<this.zeroMatrix.length; ligne++){
+            for(int col=0; col<this.zeroMatrix[0].length; col++){
+                if(this.zeroMatrix[ligne][col]==4){
+                    this.pairMatrix[ligne][col]+=min;
+                }else 
+                if(this.zeroMatrix[ligne][col]==3){
+                    this.pairMatrix[ligne][col]-=min;
+                }
+            }
+        }
+    }
+
+    private ArrayList<Integer[]> getOptimumCoord(){
+        ArrayList<Integer[]> res=new ArrayList<>();
+        //Les listes sont normalement ordonnées car on les incrémente au même moment et on n'enlève jamais de termes
+        for(int cpt=0; cpt<this.pairMatrix.length; cpt++){
+            res.add(new Integer[]{this.coveredLines.get(cpt),this.coveredCols.get(cpt)});
+        }
+        return res;
+    }
+
+    private void goToInitialPosition(){
+
+        this.nbZeroSelec=0;
+
+        this.colsBarrees=new ArrayList<>();
+        this.lignesBarres=new ArrayList<>();
+
+        this.linesMarquees=new ArrayList<>();
+        this.colsMarquees=new ArrayList<>();
+
+        this.coveredCols=new ArrayList<>();
+        this.coveredLines=new ArrayList<>();
+
+        this.casesNonBarrees=new ArrayList<>();    
+    
+    }
+
+    public static ArrayList<Integer[]> hungorithm(double[][] pairMatrix) throws MatriceException{
+        Hungorithm hg=new Hungorithm(pairMatrix);
+    
+        //Initialisation
+        hg.initialMatrixReduction();
+        //Boucle
+        while (hg.nbZeroSelec<hg.pairMatrix.length) {//Tant que la matrice n'est pas optimale
+        hg.goToInitialPosition(); //Reset des listes et du nombre de zéro
+        hg.selection0(); //"Encadrement" des 0
+            if(hg.nbZeroSelec<hg.pairMatrix.length){
+                hg.selection0barre(); //Barrer les 0 dans les croix formées par les 0 encadrés
+                hg.stepA(); 
+                while (hg.stepB()&&hg.stepC()) {}
+                hg.barrerLignesEtCols();
+                hg.majMatrixZero();
+                hg.majMatrix(hg.getMinNonBarre());
+            }
+        }    
+        return hg.getOptimumCoord();
+
+    }
+
+
+    //Méthodes outils
+    // private String printMatrix(double[][] matrix){
+    //     StringBuilder sb=new StringBuilder();
+    //     String cell;
+    //     for(int lig=0; lig<matrix.length; lig++){
+    //         for(int col=0; col<matrix[0].length; col++){
+    //             cell="";
+    //             if((matrix[lig][col]>9)||(matrix[lig][col]<-9)){
+    //                 cell="|"+matrix[lig][col]+"|";
+    //             }else{
+    //                 cell="| "+matrix[lig][col]+"|";
+    //             }
+    //             sb.append(cell);
+    //         }
+    //         sb.append("\n");
+    //         for(int cpt=0;cpt<matrix.length*6; cpt++){
+    //             sb.append("-");
+    //         }
+    //         sb.append('\n');
+    //     }
+    //     return sb.toString();
+    // }
+
+    // private String printMatrix(int[][] matrix){
+    //     StringBuilder sb=new StringBuilder();
+    //     for(int ligne=0; ligne<matrix.length; ligne++){
+    //         sb.append("|");
+    //         for(int col=0; col<matrix[0].length; col++){
+    //             sb.append(""+matrix[ligne][col]);
+    //             sb.append("|");
+    //         }
+    //         sb.append('\n');
+    //         for(int cpt=0;cpt<matrix.length+6; cpt++){
+    //             sb.append("-");
+    //         }
+    //         sb.append('\n');
+    //     }
+    //     return sb.toString();
+    // }
+
+    // Main de débug
+    // public static void main(String[] args){
+    //     double[][] pairing=new double[][]{{17,15,9,5,12},{16,16,10,5,10},{12,15,14,11,5},{4,8,14,17,13},{13,9,8,12,17}};
+    //     double[][] pairing2=new double[][]{{70,40,20,55},{65,60,45,90},{30,45,50,75},{25,30,55,40}};
+    //     try{
+    //         ArrayList<Integer[]> res=Hungorithm.hungorithm(pairing2);
+            
+    //         for(Integer[] cell : res){
+    //             System.out.print("Ligne : "+cell[0]);
+    //             System.out.print("Colonne : "+cell[1]);
+    //             System.out.print("\n");
+    //         }
+
+    //         System.out.println("Pré-setup");
+    //         hg.printMatrix(hg.pairMatrix);
+    //         hg.initialMatrixReduction();;
+    //         System.out.println("Post-setup");
+    //         hg.printMatrix(hg.pairMatrix);
+    //         hg.selection0();
+    //         System.out.println("Lignes à couvrir : "+hg.coveredLines.toString());
+    //         System.out.println("Colonnes à couvrir : "+hg.coveredCols.toString());
+    //         System.out.println("Matrice des 0 : ");
+    //         hg.printMatrix(hg.zeroMatrix);
+    //         System.out.println("Barrage des 0 non sélectionnés : ");
+    //         hg.selection0barre();
+    //         hg.printMatrix(hg.zeroMatrix);
+    //         hg.stepA();
+    //         System.out.println(hg.linesMarquees);
+    //         hg.stepB();
+    //         System.out.println(hg.colsMarquees)  ;
+    //         hg.stepC();
+    //         System.out.println(hg.linesMarquees);
+    //         hg.barrerLignesEtCols();
+    //         System.out.println(hg.lignesBarres);
+    //         System.out.println(hg.colsBarrees);
+    //         hg.majMatrixZero();
+    //         hg.printMatrix(hg.zeroMatrix);
+    //         hg.majMatrix(hg.getMinNonBarre());
+    //         System.out.println(hg.printMatrix(hg.pairMatrix));
+    //     }catch(MatriceException ex){
+    //         System.out.println(ex.getMessage());
+    //     }
+    // }
+
+
+    //TODO Idées chronophages :
+    // private class Cell{ //Permet d'utiliser des pointeurs dans les listes
     //     private double score;
     //     private boolean nulle;
     //     private boolean selectionnee;
-    //     private boolean 
+    //     private boolean barre;
+    // }
+    // // * Deux tableaux ? Un "lignes", un "colonnes"
+    // private Cell Cell(double score, boolean nulle, boolean selectionnee, boolean barre){
+    //     Cell c=new Cell();
+    //     c.score=score;
+    //     c.nulle=nulle;
+    //     c.selectionnee=selectionnee;
+    //     c.barre=barre;
+    //     return c;
+    // }
+
+    // private Cell[][] convertIntoCells(double[][] pairMatrix){
+    //     Cell[][] tab=new Cell[pairMatrix.length][pairMatrix[0].length];
+    //     for(int ligne=0; ligne<pairMatrix.length; ligne++){
+    //         for(int col=0; col<pairMatrix[0].length; col++){
+    //             tab[ligne][col]=Cell(pairMatrix[ligne][col], false, false, false);
+    //         }
+    //     }
+    //     return tab;
     // }
 
 }
