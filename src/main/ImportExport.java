@@ -27,6 +27,25 @@ public class ImportExport {
     private final int COLUMNNUMBER=COLUMNSPRESET.size();
     public static final String CSVDELIMITER=";";
     private static final int NBCOLUMNCSV=CSVColumns.getColumnsPreset().size();
+    
+    private static HashMap<Criterion, String> defaultValuesFromCSV= new HashMap<>();
+
+    private HashMap<Criterion, String> importDefaultValues() { // importe correctement le csv MAIS ne fais rien du header pour le moment
+        File f = new File(PATH + "default.csv");
+        try (Scanner scanner = new Scanner(f);) {
+            String[] header = this.getHeader(scanner);
+            for (String s: header) System.out.println(s);
+            while (scanner.hasNextLine()) {
+                String[] tmp = scanner.nextLine().split(CSVDELIMITER);
+                //for (String s: tmp) System.out.println(s);
+                ImportExport.defaultValuesFromCSV.put(Criterion.valueOf(tmp[0]), tmp[1]);
+            } 
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return defaultValuesFromCSV;
+    }
 
 
     public ArrayList<Adolescent> importAdolescents(String fileName){
@@ -134,13 +153,14 @@ public class ImportExport {
         //private 
         boolean logical=true;
         String value;
+        File f = new File(PATH + "default.csv"); 
+
         for (Criterion c: criteria.keySet()){
             value=criteria.get(c);
             try{
                 this.logicalCriterion(c, value);
             }
             catch(ExceptionCritere e){
-                System.out.println(e.getMessage());
                 criteria.put(c, "");//Choix : Nullifier le critère, le rend équivalent à non rempli !
             }
             catch(ExceptionCritereBoolean e){
@@ -150,6 +170,16 @@ public class ImportExport {
             catch(ExceptionCritereGender e){
                 System.out.println(e.getMessage());
                 // criteria.put(c,"other");
+            } finally {
+                if (!criteria.containsKey(c)) {
+                    if (f.exists()) criteria.put(c, defaultValuesFromCSV.get(c));
+                    else {
+                        Scanner tmpScanner = new Scanner(System.in);
+                        System.out.print("Le critère " + c.toString() +  " est invalide, que voulez vous mettre à la place ? : ");
+                        criteria.put(c, tmpScanner.nextLine());
+                        tmpScanner.close();
+                    }
+                }
             }
         }
         return logical; //True si c'est bon ou corrigé / False si c'est impossible à corriger ET DONC l'adolescent est viré à l'import
