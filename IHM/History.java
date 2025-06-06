@@ -40,7 +40,7 @@ Boolean aDroite = false;
         titleLabel.setStyle("-fx-text-fill: #FFF3B0; -fx-font-weight: bolder; -fx-font-size: 24px;");
 
         // Bouton vers menu
-        Image homeImage = new Image("https://img.icons8.com/m_sharp/512/FFFFFF/home.png"); //TODO mettre en local
+        Image homeImage = new Image("../res/icons/home.png"); 
         ImageView homeView = new ImageView(homeImage);
         homeView.setFitWidth(20);
         homeView.setFitHeight(20);
@@ -130,7 +130,7 @@ Boolean aDroite = false;
         private final Region spacer;
 
         // Icone suppr (statique pour éviter de recharger l'image)
-        private static final Image TRASH_IMAGE = new Image("https://cdn-icons-png.flaticon.com/512/561/561125.png"); //TODO mettre en local
+        private static final Image TRASH_IMAGE = new Image("../res/icons/trash.png"); 
 
         public VoyageCell() {
             fileNameText = new Text();
