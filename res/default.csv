@@ -1,0 +1,9 @@
+Criterion;Value;PossibleValues
+GUEST_ANIMAL_ALLERGY;"no";"yes","no"
+HOST_HAS_ANIMAL;"no";"yes","no"
+GUEST_FOOD_CONSTRAINT;"";"nonuts","vegetarian","nonuts,vegetarian","vegetarian,nonuts"
+HOST_FOOD;"";"nonuts","vegetarian","nonuts,vegetarian","vegetarian,nonuts"
+HOBBIES;""
+GENDER;"other";"male","female","other"
+PAIR_GENDER;;"male","female","other"
+HISTORY;"";"same","other",""
