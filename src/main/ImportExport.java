@@ -114,9 +114,9 @@ public class ImportExport {
         int[] columnIdx=new int[header.length];
         int cpt=0;
         for(String colName : COLUMNSPRESET){
-            if(COLUMNSPRESET.indexOf(colName)!=-1){//TODO Ajouter à Validation en tant que InvalidStructure de colName not Among 
+            // if(COLUMNSPRESET.indexOf(colName)!=-1){// Ajouter à Validation en tant que InvalidStructure de colName not Among => Plus nécessaire car géré autre part 
                 columnIdx[cpt]=COLUMNSPRESET.indexOf(colName);
-            }
+            // }
             cpt++;
         }
         return columnIdx;
