@@ -7,9 +7,9 @@ author:
 title: Rapport SAE2.01 - Partie IHM
 subtitle: B2
 toc: true
-header-includes:
- - 
- - 
+# header-includes:
+#  - 
+#  - 
 ---
 
 # Dépôt GitLab
@@ -27,6 +27,8 @@ https://www.figma.com/proto/XRFiYyaUiOVbgUsyDpXwuU/Untitled?node-id=59-9&p=f&t=J
 # Justification conception
 
 # Justification contributions
+
+# Informations supplémentaires
 
 # Présentation Vidéo
 

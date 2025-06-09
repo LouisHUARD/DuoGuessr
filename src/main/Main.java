@@ -42,7 +42,7 @@ public class Main {
         return pairingMatrix;
     }
 
-    private double[][] getTheScoreMatrix(Pair[][] pairingMatrix){ // Permet d'avoir une matrice ne contenant que les scores, ce qui pourrait s'avÃ©rer utile Ã  l'exécution de l'algorithme Hongrois.
+    public double[][] getTheScoreMatrix(Pair[][] pairingMatrix){ // Permet d'avoir une matrice ne contenant que les scores, ce qui pourrait s'avÃ©rer utile Ã  l'exécution de l'algorithme Hongrois.
         double[][] scoreMatrix=new double[pairingMatrix.length][pairingMatrix[0].length];
         
         for(int lig=0; lig<scoreMatrix.length; lig++){

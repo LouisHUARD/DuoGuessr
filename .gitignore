@@ -9,3 +9,5 @@
 # Divers
 /doc/*
 .vscode/
+bin/
+ihm/
