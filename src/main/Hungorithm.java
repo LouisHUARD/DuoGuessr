@@ -279,48 +279,48 @@ public class Hungorithm {
     // }
 
     // Main de débug
-    // public static void main(String[] args){
-    //     double[][] pairing=new double[][]{{17,15,9,5,12},{16,16,10,5,10},{12,15,14,11,5},{4,8,14,17,13},{13,9,8,12,17}};
-    //     double[][] pairing2=new double[][]{{70,40,20,55},{65,60,45,90},{30,45,50,75},{25,30,55,40}};
-    //     try{
-    //         ArrayList<Integer[]> res=Hungorithm.hungorithm(pairing2);
+    public static void main(String[] args){
+        double[][] pairing=new double[][]{{17,15,9,5,12},{16,16,10,5,10},{12,15,14,11,5},{4,8,14,17,13},{13,9,8,12,17}};
+        double[][] pairing2=new double[][]{{70,40,20,55},{65,60,45,90},{30,45,50,75},{25,30,55,40}};
+        try{
+            ArrayList<Integer[]> res=Hungorithm.hungorithm(pairing);
             
-    //         for(Integer[] cell : res){
-    //             System.out.print("Ligne : "+cell[0]);
-    //             System.out.print("Colonne : "+cell[1]);
-    //             System.out.print("\n");
-    //         }
+            for(Integer[] cell : res){
+                System.out.print("Ligne : "+cell[0]);
+                System.out.print("Colonne : "+cell[1]);
+                System.out.print("\n");
+            }
 
-    //         System.out.println("Pré-setup");
-    //         hg.printMatrix(hg.pairMatrix);
-    //         hg.initialMatrixReduction();;
-    //         System.out.println("Post-setup");
-    //         hg.printMatrix(hg.pairMatrix);
-    //         hg.selection0();
-    //         System.out.println("Lignes à couvrir : "+hg.coveredLines.toString());
-    //         System.out.println("Colonnes à couvrir : "+hg.coveredCols.toString());
-    //         System.out.println("Matrice des 0 : ");
-    //         hg.printMatrix(hg.zeroMatrix);
-    //         System.out.println("Barrage des 0 non sélectionnés : ");
-    //         hg.selection0barre();
-    //         hg.printMatrix(hg.zeroMatrix);
-    //         hg.stepA();
-    //         System.out.println(hg.linesMarquees);
-    //         hg.stepB();
-    //         System.out.println(hg.colsMarquees)  ;
-    //         hg.stepC();
-    //         System.out.println(hg.linesMarquees);
-    //         hg.barrerLignesEtCols();
-    //         System.out.println(hg.lignesBarres);
-    //         System.out.println(hg.colsBarrees);
-    //         hg.majMatrixZero();
-    //         hg.printMatrix(hg.zeroMatrix);
-    //         hg.majMatrix(hg.getMinNonBarre());
-    //         System.out.println(hg.printMatrix(hg.pairMatrix));
-    //     }catch(MatriceException ex){
-    //         System.out.println(ex.getMessage());
-    //     }
-    // }
+            // System.out.println("Pré-setup");
+            // hg.printMatrix(hg.pairMatrix);
+            // hg.initialMatrixReduction();;
+            // System.out.println("Post-setup");
+            // hg.printMatrix(hg.pairMatrix);
+            // hg.selection0();
+            // System.out.println("Lignes à couvrir : "+hg.coveredLines.toString());
+            // System.out.println("Colonnes à couvrir : "+hg.coveredCols.toString());
+            // System.out.println("Matrice des 0 : ");
+            // hg.printMatrix(hg.zeroMatrix);
+            // System.out.println("Barrage des 0 non sélectionnés : ");
+            // hg.selection0barre();
+            // hg.printMatrix(hg.zeroMatrix);
+            // hg.stepA();
+            // System.out.println(hg.linesMarquees);
+            // hg.stepB();
+            // System.out.println(hg.colsMarquees)  ;
+            // hg.stepC();
+            // System.out.println(hg.linesMarquees);
+            // hg.barrerLignesEtCols();
+            // System.out.println(hg.lignesBarres);
+            // System.out.println(hg.colsBarrees);
+            // hg.majMatrixZero();
+            // hg.printMatrix(hg.zeroMatrix);
+            // hg.majMatrix(hg.getMinNonBarre());
+            // System.out.println(hg.printMatrix(hg.pairMatrix));
+        }catch(MatriceException ex){
+            System.out.println(ex.getMessage());
+        }
+    }
 
 
     //TODO Idées chronophages :

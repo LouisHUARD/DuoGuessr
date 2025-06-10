@@ -11,21 +11,21 @@ import javafx.stage.Stage;
 
 public class SceneManager {
     
-    
-    private static Stage primaryStage;
-    private static Stage popUpStage;
 
-    private static Scene currentScene;
+    public static Stage primaryStage;
+    public static Stage popUpStage;
 
-    private static HashMap<String, Scene> allScenes =new HashMap<>(); //Le string est le nom, associé à la scene
-    private static HashMap<String, String> allFXMLPaths =new HashMap<>();//Le nom associé au chemin
+    public static Scene currentScene;
+
+    public static HashMap<String, Scene> allScenes =new HashMap<>(); //Le string est le nom, associé à la scene
+    public static HashMap<String, String> allFXMLPaths =new HashMap<>();//Le nom associé au chemin
     static{
         allFXMLPaths.put("Accueil", "../fxml/accueil.fxml");
         allFXMLPaths.put("Pairing", "../fxml/pairing.fxml");
         allFXMLPaths.put("History", "null");
-        allFXMLPaths.put("calcul", "null");
+        allFXMLPaths.put("Calcul", "null");
         allFXMLPaths.put("Import", "../fxml/import.fxml");
-        allFXMLPaths.put("apercu", "null");
+        allFXMLPaths.put("Aperçu", "null");
 
 
     }
@@ -49,7 +49,22 @@ public class SceneManager {
             loader.setLocation(fxmlFileUrl);
             Parent root = loader.load();
         
-            Scene scene=new Scene(root);
+
+            Scene scene;
+            switch (nomScene) {
+                case "Import":
+                    scene=new Scene(root);
+                    break;
+
+                case "History":
+                    scene=new Scene(root);
+                    break;
+                default :
+                    scene=new Scene(root,primaryStage.getMaxHeight(),primaryStage.getMaxWidth());
+                    break;
+            }
+
+
             SceneManager.allScenes.put(nomScene,scene);
             System.out.println(nomScene+" chargé !");
 

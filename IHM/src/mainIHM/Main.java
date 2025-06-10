@@ -11,6 +11,7 @@ public class Main extends Application {
 
     public void start(Stage primaryStage) {
         SceneManager.setPrimaryStage(primaryStage);
+    
         // sm.loadScene("");
         SceneManager.loadScene("Accueil");
         SceneManager.loadScene("Pairing");

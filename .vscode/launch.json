@@ -3,6 +3,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "Hungorithm",
+            "request": "launch",
+            "mainClass": "main.Hungorithm",
+            "projectName": "B2_ab89b9f1"
+        },
+        {
+            "type": "java",
             "name": "Main",
             "request": "launch",
             "mainClass": "mainIHM.Main",

@@ -3,6 +3,8 @@ package mainIHM.controller;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import mainIHM.SceneManager;
 
 public class AccueilController {
@@ -12,7 +14,8 @@ public class AccueilController {
     @FXML
     private Button goToHistory;
 
-    private void initialize() {}
+    private void initialize() {
+    }
 
     public void goToPairing(ActionEvent e){
         SceneManager.switchScene("Pairing");
