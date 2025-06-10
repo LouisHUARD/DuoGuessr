@@ -1,4 +1,4 @@
-package mainIHM;
+package test;
 
 import java.io.IOException;
 import java.net.URL;
@@ -9,25 +9,28 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+/**
+ * JavaFX App
+ */
 public class App extends Application {
 
     private static Scene scene;
 
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader loader = new FXMLLoader();
-        URL fxmlFileUrl = getClass().getResource("pairing.fxml");
-        if (fxmlFileUrl == null) {
-                System.out.println("Impossible de charger le fichier fxml");
-                System.exit(-1);
-        }
-        loader.setLocation(fxmlFileUrl);
-        Parent root = loader.load();
-        
-        Scene scene = new Scene(root);
-        stage.setScene(scene);
-        stage.setTitle("Bienvenue");
-        stage.show();
+                FXMLLoader loader = new FXMLLoader();
+                URL fxmlFileUrl = getClass().getResource("pairing.fxml");
+                if (fxmlFileUrl == null) {
+                        System.out.println("Impossible de charger le fichier fxml");
+                        System.exit(-1);
+                }
+                loader.setLocation(fxmlFileUrl);
+                Parent root = loader.load();
+                
+                Scene scene = new Scene(root);
+                stage.setScene(scene);
+                stage.setTitle("Bienvenue");
+                stage.show();
     }
 
     static void setRoot(String fxml) throws IOException {
@@ -42,3 +45,5 @@ public class App extends Application {
     public static void main(String[] args) {
         launch();
     }
+
+}

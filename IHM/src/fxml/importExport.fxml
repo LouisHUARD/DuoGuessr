@@ -10,8 +10,10 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="300.0" prefWidth="500.0" style="-fx-background-color: #5C8BAD;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<VBox fx:controller="test.ImportController"
+      maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
+      prefHeight="300.0" prefWidth="500.0" style="-fx-background-color: #5C8BAD;"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <HBox prefHeight="253.0" prefWidth="500.0">
          <children>
@@ -27,15 +29,15 @@
                   </Label>
                   <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: white;">
                      <children>
-                        <ListView prefHeight="145.0" prefWidth="250.0" style="-fx-border-color: white;" />
+                        <ListView fx:id="guestListView" prefHeight="145.0" prefWidth="250.0" style="-fx-border-color: white;" />
                         <HBox alignment="BOTTOM_RIGHT" prefHeight="44.0" prefWidth="250.0">
                            <children>
-                              <Button mnemonicParsing="false" style="-fx-background-color: #EFEFEF; -fx-border-color: black;" text="Parcourir">
+                              <Button fx:id="parcourirGuest" onAction="#onParcourirGuest" mnemonicParsing="false" style="-fx-background-color: #EFEFEF; -fx-border-color: black;" text="Parcourir">
                                  <HBox.margin>
                                     <Insets bottom="2.0" right="10.0" />
                                  </HBox.margin>
                               </Button>
-                              <Button mnemonicParsing="false" style="-fx-background-color: unset;">
+                              <Button fx:id="supprGuest" onAction="#onSupprGuest" mnemonicParsing="false" style="-fx-background-color: unset;">
                                  <graphic>
                                     <ImageView fitHeight="17.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true">
                                        <image>
@@ -68,15 +70,15 @@
                   </Label>
                   <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: white;">
                      <children>
-                        <ListView prefHeight="145.0" prefWidth="250.0" style="-fx-border-color: white;" />
+                        <ListView fx:id="hostListView" prefHeight="145.0" prefWidth="250.0" style="-fx-border-color: white;" />
                         <HBox alignment="BOTTOM_RIGHT" prefHeight="44.0" prefWidth="250.0">
                            <children>
-                              <Button mnemonicParsing="false" style="-fx-background-color: #EFEFEF; -fx-border-color: black;" text="Parcourir">
+                              <Button fx:id="parcourirHostButton" onAction="#onParcourirHost" mnemonicParsing="false" style="-fx-background-color: #EFEFEF; -fx-border-color: black;" text="Parcourir">
                                  <HBox.margin>
                                     <Insets bottom="2.0" right="10.0" />
                                  </HBox.margin>
                               </Button>
-                              <Button mnemonicParsing="false" style="-fx-background-color: unset;">
+                              <Button fx:id="supprHost" onAction="#onSupprHost" mnemonicParsing="false" style="-fx-background-color: unset;">
                                  <graphic>
                                     <ImageView fitHeight="17.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true">
                                        <image>
@@ -101,7 +103,7 @@
       </HBox>
       <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0">
          <children>
-            <Button mnemonicParsing="false" style="-fx-background-color: #88C9F9;">
+            <Button fx:id="menu" onAction="#retour" mnemonicParsing="false" style="-fx-background-color: #88C9F9;">
                <graphic>
                   <ImageView fitHeight="38.0" fitWidth="49.0" pickOnBounds="true" preserveRatio="true" />
                </graphic>
