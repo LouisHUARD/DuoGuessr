@@ -45,7 +45,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+<VBox prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mainIHM.controller.AccueilController">
   <children>
     <MenuBar VBox.vgrow="NEVER">
       <menus>
@@ -113,7 +113,7 @@
                         </ImageView>
                         <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: #5C8BAD; -fx-background-radius: 15px;">
                            <children>
-                              <Button mnemonicParsing="false" prefHeight="42.0" prefWidth="119.0" style="-fx-background-color: #85B9DF; -fx-background-radius: 10px;" text="Appariement" textFill="WHITE">
+                              <Button fx:id="goToPairing" mnemonicParsing="false" onAction="#goToPairing" prefHeight="42.0" prefWidth="119.0" style="-fx-background-color: #85B9DF; -fx-background-radius: 10px;" text="Appariement" textFill="WHITE">
                                  <VBox.margin>
                                     <Insets left="10.0" right="10.0" top="10.0" />
                                  </VBox.margin>
@@ -121,7 +121,7 @@
                                     <Font size="15.0" />
                                  </font>
                               </Button>
-                              <Button mnemonicParsing="false" prefHeight="42.0" prefWidth="119.0" style="-fx-background-color: #85B9DF; -fx-background-radius: 15px;" text="Historique" textFill="WHITE">
+                              <Button fx:id="goToHistory" mnemonicParsing="false" prefHeight="42.0" prefWidth="119.0" style="-fx-background-color: #85B9DF; -fx-background-radius: 15px;" text="Historique" textFill="WHITE">
                                  <VBox.margin>
                                     <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                  </VBox.margin>

@@ -2,6 +2,7 @@ package mainIHM.controller;
 
 import java.io.File;
 
+import extensionPOO.AdolescentPlus;
 import javafx.beans.binding.BooleanBinding;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
@@ -9,7 +10,6 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -18,9 +18,8 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.ToggleButton;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
-import test.main.Adolescent;
-import test.main.AdolescentPlus;
-import test.main.ImportExport;
+import main.ImportExport;
+import mainIHM.SceneManager;
 
 public class PairingController {
         @FXML private Label infoGuest;
@@ -37,11 +36,11 @@ public class PairingController {
         @FXML private Button guestCan;
         @FXML private Button hostCan;
         
-        private ObservableList<AdolescentPlus> guests=FXCollections.observableArrayList();
-        private ObservableList<AdolescentPlus> hosts=FXCollections.observableArrayList();
+        public static ObservableList<AdolescentPlus> guests=FXCollections.observableArrayList();
+        public static ObservableList<AdolescentPlus> hosts=FXCollections.observableArrayList();
 
-        private String guestImportPath="";
-        private String hostImportPath="";
+        public static String guestImportPath="";
+        public static String hostImportPath="";
 
         private AdolescentPlus selectedGuest;
         private AdolescentPlus selectedHost;
@@ -121,20 +120,21 @@ public class PairingController {
 
         //Pop-UP
         public void openImport(ActionEvent event){
-                try{
-                        FXMLLoader loader=new FXMLLoader(getClass().getResource("importExport.fxml"));
-                        Parent root=loader.load();
+                // try{
+                //         FXMLLoader loader=new FXMLLoader(getClass().getResource("importExport.fxml"));
+                //         Parent root=loader.load();
 
-                        Stage stage=new Stage();
-                        stage.setTitle("Imports");
-                        Scene scene=new Scene(root);
-                        stage.initModality(Modality.APPLICATION_MODAL);
-                        stage.setResizable(false);
-                        stage.setScene(scene);
-                        stage.show();
-                }catch(Exception e){
-                        System.out.println("Impossible de trouver le fichier XML");
-                }
+                //         Stage stage=new Stage();
+                //         stage.setTitle("Imports");
+                //         Scene scene=new Scene(root);
+                //         stage.initModality(Modality.APPLICATION_MODAL);
+                //         stage.setResizable(false);
+                //         stage.setScene(scene);
+                //         stage.show();
+                // }catch(Exception e){
+                //         System.out.println("Impossible de trouver le fichier XML");
+                // }
+                SceneManager.switchPopup("Import");
         }
 
         //

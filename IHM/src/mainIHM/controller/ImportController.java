@@ -4,6 +4,7 @@ import java.io.File;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListView;
+import javafx.scene.input.MouseEvent;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.event.ActionEvent;
@@ -70,5 +71,12 @@ public class ImportController {
         FileChooser fileChooser = new FileChooser();
         Stage currentStage = (Stage) menu.getScene().getWindow();
         return fileChooser.showOpenDialog(currentStage);
+    }
+
+    private void setGuestPath(MouseEvent e){
+
+    }
+    private void setHostPath(MouseEvent e){
+    
     }
 }

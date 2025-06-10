@@ -566,6 +566,10 @@ public class Adolescent implements Comparable<Adolescent>, Serializable{
     }
 
     public String toString(){
+        return this.toStringName();
+    }
+
+    public String toStringLong(){
         StringBuilder sb=new StringBuilder();
         sb.append("Adolescent : "+this.toStringName()+"\n");
         sb.append("Pays : "+this.BIRTHCOUNTRY+"\n");
