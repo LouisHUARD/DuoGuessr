@@ -27,7 +27,7 @@ public class ImportExport {
     private final int COLUMNNUMBER=COLUMNSPRESET.size();
     public static final String CSVDELIMITER=";";
     private static final int NBCOLUMNCSV=CSVColumns.getColumnsPreset().size();
-    
+
     private static HashMap<Criterion, String> defaultValuesFromCSV= new HashMap<>();
 
     private HashMap<Criterion, String> importDefaultValues() { // importe correctement le csv MAIS ne fais rien du header pour le moment
@@ -94,7 +94,7 @@ public class ImportExport {
             System.out.println(ex.getMessage());
         }
 
-        return adolescents;
+        return adolescents; 
     }
 
     public void exportPairing(Pairing pairing){

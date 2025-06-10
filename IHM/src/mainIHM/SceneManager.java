@@ -53,14 +53,14 @@ public class SceneManager {
             Scene scene;
             switch (nomScene) {
                 case "Import":
-                    scene=new Scene(root);
+                    scene=new Scene(root,500,300);
                     break;
 
                 case "History":
                     scene=new Scene(root);
                     break;
                 default :
-                    scene=new Scene(root,primaryStage.getMaxHeight(),primaryStage.getMaxWidth());
+                    scene=new Scene(root,600,400);
                     break;
             }
 
@@ -91,8 +91,26 @@ public class SceneManager {
             popUpStage=new Stage();
         }        
         Scene scene=SceneManager.allScenes.get(nomScene);
-        SceneManager.allScenes.put(nomScene,scene);
+
         SceneManager.popUpStage.setScene(scene);
+
+        SceneManager.popUpStage.setX(SceneManager.primaryStage.getX());
+        SceneManager.popUpStage.setY(SceneManager.primaryStage.getY());
+        SceneManager.popUpStage.initModality(Modality.APPLICATION_MODAL);
+        SceneManager.popUpStage.setResizable(false);
+        SceneManager.popUpStage.setTitle(nomScene);
+
+        // SceneManager.popUpStage.show();
+
+
+        SceneManager.allScenes.put(nomScene,scene);
+    }
+
+    public static void showPopUp(){
+        if(SceneManager.popUpStage!=null){
+            SceneManager.popUpStage.show();
+        }
+        SceneManager.popUpStage=null;
     }
 
     public static void switchPopup(String nomScene){
