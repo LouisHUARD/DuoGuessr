@@ -84,7 +84,7 @@
                   </HBox>
                   <HBox alignment="CENTER" prefHeight="116.0" prefWidth="190.0" style="-fx-background-color: #5C8BAD; -fx-background-radius: 25px;">
                      <children>
-                        <Button mnemonicParsing="false" style="-fx-background-radius: 100px;">
+                        <Button fx:id="forceLink" mnemonicParsing="false" style="-fx-background-radius: 100px;">
                            <graphic>
                               <ImageView fitHeight="40.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
@@ -96,12 +96,12 @@
                               <Insets right="5.0" />
                            </HBox.margin>
                         </Button>
-                        <Button fx:id="afficheListe" mnemonicParsing="false" style="-fx-background-color: #88c9f9; -fx-background-radius: 10px;" text="Restrictions" textFill="WHITE">
+                        <Button fx:id="afficheListe" mnemonicParsing="false" onAction="#afficherListe" style="-fx-background-color: #88c9f9; -fx-background-radius: 10px;" text="Restrictions" textFill="WHITE">
                            <font>
                               <Font size="14.0" />
                            </font>
                         </Button>
-                        <Button mnemonicParsing="false" style="-fx-background-radius: 100px;">
+                        <Button fx:id="preventLink" mnemonicParsing="false" style="-fx-background-radius: 100px;">
                            <graphic>
                               <ImageView fitHeight="40.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                                  <image>

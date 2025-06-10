@@ -34,6 +34,7 @@ public class ImportController {
     @FXML
     private Button menu;
 
+    
     @FXML
     private void initialize() { //a retirer si pas utilisé
         
@@ -79,4 +80,5 @@ public class ImportController {
     private void setHostPath(MouseEvent e){
     
     }
+
 }

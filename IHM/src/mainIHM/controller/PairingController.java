@@ -3,7 +3,6 @@ package mainIHM.controller;
 import java.io.File;
 
 import extensionPOO.AdolescentPlus;
-import javafx.beans.binding.BooleanBinding;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
@@ -15,7 +14,6 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
-import javafx.scene.control.ToggleButton;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import main.ImportExport;
@@ -28,9 +26,10 @@ public class PairingController {
         @FXML private ListView<AdolescentPlus> listeGuest;
         @FXML private ListView<AdolescentPlus> listeHost;
 
-        @FXML private ToggleButton forceLink;
-        @FXML private ToggleButton preventLink;
-        
+        @FXML private Button forceLink;
+        @FXML private Button preventLink;
+        @FXML private Button afficheListe;
+
         @FXML private Button goToMenu;
         @FXML private Button importFile;
         @FXML private Button guestCan;
@@ -42,8 +41,8 @@ public class PairingController {
         public static String guestImportPath="";
         public static String hostImportPath="";
 
-        private AdolescentPlus selectedGuest;
-        private AdolescentPlus selectedHost;
+        public static AdolescentPlus selectedGuest;
+        public static AdolescentPlus selectedHost;
 
         public void initialize() {
                 System.out.println("Initialisation...");
@@ -63,39 +62,35 @@ public class PairingController {
                 listeGuest.getSelectionModel().getSelectedItems().addListener(new ChangeListAdoGuest());
 
                 
-                //Permet d'activer le bouton uniquement si un item est selectionné de chaque
-                BooleanBinding guestNotSelected = listeGuest.getSelectionModel().selectedItemProperty().isNull();
-                BooleanBinding hostNotSelected = listeHost.getSelectionModel().selectedItemProperty().isNull();
-                preventLink.disableProperty().bind(
-                        guestNotSelected.or(hostNotSelected)
-                );
-                forceLink.disableProperty().bind(
-                        guestNotSelected.or(hostNotSelected)
-                );
         }
    
         class ChangeListAdoGuest implements ListChangeListener<AdolescentPlus> {
                 public void onChanged(Change<? extends AdolescentPlus> report) {
                         AdolescentPlus selected=listeGuest.getSelectionModel().getSelectedItem();
                         infoGuest.setText(selected.toStringLong());
+                        selectedGuest=selected;
+                        ListeController.labelSelected.setText("Sélectionné : "+selectedGuest.toStringName());
                 }
         }
         class ChangeListAdoHost implements ListChangeListener<AdolescentPlus>{
                 public void onChanged(Change<? extends AdolescentPlus> report){
                         AdolescentPlus selected=listeHost.getSelectionModel().getSelectedItem();
                         infoHost.setText(selected.toStringLong());
+                        selectedHost=selected;
                 }
         }
 
 
-        //Toogles
-        public void toggleGestionForce(ActionEvent event){
-                if(forceLink.isSelected()){
-                        System.out.println("Selectionné");
-                }else{
-                        listeGuest.getSelectionModel().getSelectedItem().removePreset();
-                        listeHost.getSelectionModel().getSelectedItem().removePreset();
+        //Force et interdits
+        public void addForce(ActionEvent event){
+                if((selectedGuest.getPresetPaired()==null)&&(selectedHost.getPresetPaired()==null)){
+                        selectedGuest.setPresetPaired(selectedHost);
+                        selectedHost.setPresetPaired(selectedGuest);
                 }
+        }
+        public void addForbidden(ActionEvent event){
+                selectedGuest.addForbidden(selectedHost);
+                selectedHost.addForbidden(selectedGuest);
         }
 
 
@@ -134,8 +129,10 @@ public class PairingController {
                 // }catch(Exception e){
                 //         System.out.println("Impossible de trouver le fichier XML");
                 // }
-                SceneManager.switchPopup("Import");
-        }
+                SceneManager.createPopUp("Import");
+                SceneManager.showPopUp();
+                // SceneManager.switchPopup("Import");        
+                }
 
         //
         public void switchToCalc(ActionEvent event){
@@ -144,5 +141,22 @@ public class PairingController {
         
         public void switchToMenu(ActionEvent event){
         
+        }
+
+        public void afficherListe(ActionEvent event){
+                try{
+                        FXMLLoader loader=new FXMLLoader(getClass().getResource("../../fxml/liste.fxml"));
+                        Parent root=loader.load();
+
+                        Stage stage=new Stage();
+                        stage.setTitle("Infos");
+                        Scene scene=new Scene(root);
+                        stage.initModality(Modality.NONE);
+                        stage.setResizable(true);
+                        stage.setScene(scene);
+                        stage.show();
+                }catch(Exception e){
+                        System.out.println("Impossible de trouver le fichier XML");
+                }
         }
 }

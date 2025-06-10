@@ -26,6 +26,9 @@ public class AdolescentPlus extends Adolescent{
     public void removeForbidden(AdolescentPlus ado){
         this.forbiddenFromPaired.remove(ado);
     }
+    public ArrayList<AdolescentPlus> getForbiddenFromPaired() {
+        return forbiddenFromPaired;
+    }
 
     public void setPresetPaired(AdolescentPlus presetPaired) {
         this.presetPaired = presetPaired;
