@@ -1,8 +1,12 @@
 package mainIHM.controller;
 
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IO;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -16,7 +20,6 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.Slider;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
-
 import main.Adolescent;
 import main.Hungorithm;
 import main.ImportExport;
@@ -24,9 +27,9 @@ import main.Main;
 import main.Pair;
 import main.Pairing;
 
-//TODO : rajouter les images due prédéfini et contraignantes
-// TODO : discuter de la structure des src d'IHM
 public class AppariemmentsController {
+    private String PATH = System.getProperty("user.dir") + File.separator + "res" + File.separator + "weight.csv";
+    
     @FXML
     Button calculButton;
 
@@ -66,38 +69,62 @@ public class AppariemmentsController {
     @FXML
     private ImageView chargementImageView;
 
-    // Une choiceBox de quoi ? de String ? de File ? 
-    // @FXML
-    // ChoiceBox<> choiceBox;
-
-    // Il faut :    un listener par slider avec criteria label // OK
-    //              un listener entre calculButton et calculLabel pour le montrer que au clic et pendant la temps du calcul
 
 
-
-    // TODO : SLIDERS lien fichier 
     // corriger les images
     // corriger les buttons
-    // choicebox ?
     public void initialize() {
-        System.out.println(System.getProperty("user.dir"));
         // Mettre les sliders en valeurs par défauts, adapter criteriaSlider pour que ça corresponde
         // CODE POO
+        try {
+            getSlidersValuesFromFile();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
         updateCriteriaLabel();
 
         hobbiesSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
+            writeSlidersValuesToFile();
             updateCriteriaLabel();
         });
 
         chargementImageView.setVisible(false);
     }
 
+    private void getSlidersValuesFromFile() throws IOException{
+        Scanner scanner = new Scanner(new File(PATH));
+        scanner.nextLine();
+        hobbiesSlider.setValue(Double.valueOf(scanner.nextLine().split(";")[1]));
+        historySlider.setValue(Double.valueOf(scanner.nextLine().split(";")[1]));
+        genderSlider.setValue(Double.valueOf(scanner.nextLine().split(";")[1]));
+        foodSlider.setValue(Double.valueOf(scanner.nextLine().split(";")[1]));
+        allergiesSlider.setValue(Double.valueOf(scanner.nextLine().split(";")[1]));
+        scanner.close();
+    }
+
+    private void writeSlidersValuesToFile() {
+        try {
+            FileWriter fw = new FileWriter(new File(PATH));
+            String result = "Criterion;Weight\n" +
+                                "HOBBIES;" + (int) hobbiesSlider.getValue() + "\n" +
+                                "HISTORY;" + (int) historySlider.getValue() + "\n" +
+                                "GENDER; " + (int) genderSlider.getValue() + "\n" +
+                                "FOOD;" + (int) foodSlider.getValue() + "\n" + 
+                                "ALLERGIES;" + (int) allergiesSlider.getValue();
+            fw.write(result);
+            fw.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
     private void updateCriteriaLabel() {
-        String hobbiesValue = "" + hobbiesSlider.getValue();
-        String historyValue = "" + historySlider.getValue();
-        String genderValue = "" + genderSlider.getValue();
-        String foodValue = "" + foodSlider.getValue();
-        String allergiesValue = "" + allergiesSlider.getValue();
+        String hobbiesValue = "" + (int) hobbiesSlider.getValue();
+        String historyValue = "" + (int) historySlider.getValue();
+        String genderValue = "" + (int) genderSlider.getValue();
+        String foodValue = "" + (int) foodSlider.getValue();
+        String allergiesValue = "" + (int) allergiesSlider.getValue();
         
         criteriaLabel.setText("Hobbies : " + hobbiesValue + "\tAllergies : " + allergiesValue + 
         "\nHistory : " + historyValue + "\tRegime : " + foodValue + "\nGender : " + genderValue);    
@@ -107,8 +134,9 @@ public class AppariemmentsController {
         // Afficher le GIF de chargement le temps du calcul
         chargementImageView.setVisible(true);
         // Récupérer les Adolescents
-        ArrayList<Adolescent> hostAdolescents = new ArrayList<>();
-        ArrayList<Adolescent> guestAdolescents = new ArrayList<>(); // on suppose qu'il sont dedans
+        ArrayList<Adolescent> hostAdolescents = new ArrayList<>(PairingController.guests);
+
+        ArrayList<Adolescent> guestAdolescents = new ArrayList<>(PairingController.guests); // on suppose qu'il sont dedans
 
         Main main = new Main();
         Pair[][] pairMatrix = main.makeAPairingMatrix(hostAdolescents, guestAdolescents);
@@ -127,8 +155,7 @@ public class AppariemmentsController {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        //ArrayList<Adolescent> adoList = new ArrayList<>(impexp.importAdolescents(null)); // TODO : Trouver comment récup les Ados de la page précédente
-        // Utiliser hungorithm et les envoyer dans la ListView // TODO : Comment on utilise hungorithm pour définir les paires ?
+
     }
 
     public void pressButtonExport(ActionEvent event) {
@@ -139,23 +166,16 @@ public class AppariemmentsController {
         ArrayList<Pair> aryList = new ArrayList<>(obsList);
         Pairing pairing = new Pairing(LocalDate.now(), obsList.get(0).getGuest().getBIRTHCOUNTRY(), obsList.get(0).getHost().getBIRTHCOUNTRY(), aryList);
         impexp.exportPairing(pairing);
+
+        //Main.history.historique.get(pairing.getPairingDate().getYear()).add(pairing);
+        //Main.history.historique.saveHistoric();
     }
 
-    public void pressedButtonHome(ActionEvent event) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("../../../fxml/accueil.fxml")); // Le chemin est surement pas bon
-        Parent root = loader.load();
-        Stage stage = (Stage) backButton.getScene().getWindow();
-        Scene scene = new Scene(root);
-        stage.setScene(scene);
-        stage.show();
+    public void pressedButtonHome(ActionEvent event) throws IOException { 
+        // TODO : A FAIRE QUAND Y'A LE SCENE MANAGER
     }
 
     public void pressButtonBack(ActionEvent event) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("../../../fxml/pairing.fxml")); // Le chemin est surement pas bon
-        Parent root = loader.load();
-        Stage stage = (Stage) backButton.getScene().getWindow();
-        Scene scene = new Scene(root);
-        stage.setScene(scene);
-        stage.show();
+        // TODO : A FAIRE QUAND Y'A LE SCENE MANAGER
     }
 }
