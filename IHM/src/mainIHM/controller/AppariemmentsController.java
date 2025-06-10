@@ -16,11 +16,11 @@ import javafx.scene.control.ListView;
 import javafx.scene.control.Slider;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
+
 import main.Adolescent;
 import main.Hungorithm;
 import main.ImportExport;
 import main.Main;
-import main.MatriceException;
 import main.Pair;
 import main.Pairing;
 
@@ -74,7 +74,13 @@ public class AppariemmentsController {
     //              un listener entre calculButton et calculLabel pour le montrer que au clic et pendant la temps du calcul
 
 
+
+    // TODO : SLIDERS lien fichier 
+    // corriger les images
+    // corriger les buttons
+    // choicebox ?
     public void initialize() {
+        System.out.println(System.getProperty("user.dir"));
         // Mettre les sliders en valeurs par défauts, adapter criteriaSlider pour que ça corresponde
         // CODE POO
         updateCriteriaLabel();
@@ -131,7 +137,7 @@ public class AppariemmentsController {
         ImportExport impexp = new ImportExport();
         ObservableList<Pair> obsList = pairListView.getItems();
         ArrayList<Pair> aryList = new ArrayList<>(obsList);
-        Pairing pairing = new Pairing(LocalDate.now(), obsList.getFirst().getGuest().getBIRTHCOUNTRY(), obsList.getFirst().getHost().getBIRTHCOUNTRY(), aryList);
+        Pairing pairing = new Pairing(LocalDate.now(), obsList.get(0).getGuest().getBIRTHCOUNTRY(), obsList.get(0).getHost().getBIRTHCOUNTRY(), aryList);
         impexp.exportPairing(pairing);
     }
 

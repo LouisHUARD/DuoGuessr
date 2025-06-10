@@ -1,4 +1,5 @@
-package test;
+package mainIHM.controller;
+
 import java.io.File;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;

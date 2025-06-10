@@ -1,4 +1,4 @@
-package test;
+package mainIHM.controller;
 
 import java.io.File;
 

@@ -1,4 +1,4 @@
-package mainIHM;
+package mainIHM.controller;
 
 import javafx.application.Application;
 import javafx.geometry.Insets;
@@ -42,7 +42,7 @@ Boolean aDroite = false;
         titleLabel.setStyle("-fx-text-fill: #FFF3B0; -fx-font-weight: bolder; -fx-font-size: 24px;");
 
         // Bouton vers menu
-        Image homeImage = new Image("../res/icons/home.png"); 
+        Image homeImage = new Image("res/icons/home.png"); 
         ImageView homeView = new ImageView(homeImage);
         homeView.setFitWidth(20);
         homeView.setFitHeight(20);
@@ -132,7 +132,7 @@ Boolean aDroite = false;
         private final Region spacer;
 
         // Icone suppr (statique pour éviter de recharger l'image)
-        private static final Image TRASH_IMAGE = new Image("../res/icons/trash.png"); 
+        private static final Image TRASH_IMAGE = new Image("res/icons/trash.png"); 
 
         public VoyageCell() {
             fileNameText = new Text();

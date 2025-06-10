@@ -1,4 +1,4 @@
-package test;
+package mainIHM;
 
 import java.io.IOException;
 import java.net.URL;
@@ -19,7 +19,7 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
                 FXMLLoader loader = new FXMLLoader();
-                URL fxmlFileUrl = getClass().getResource("pairing.fxml");
+                URL fxmlFileUrl = getClass().getResource("../fxml/Appariemments.fxml");
                 if (fxmlFileUrl == null) {
                         System.out.println("Impossible de charger le fichier fxml");
                         System.exit(-1);
@@ -45,5 +45,4 @@ public class App extends Application {
     public static void main(String[] args) {
         launch();
     }
-
 }
