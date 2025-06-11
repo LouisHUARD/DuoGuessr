@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: linear-gradient(to top, #3E6887,#3E6887, #5698C8);" xmlns="http://javafx.com/javafx/24" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mainIHM.controller.AppariemmentsController">
+<HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: linear-gradient(to top, #3E6887,#3E6887, #5698C8);" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mainIHM.controller.AppariemmentsController">
    <children>
       <VBox prefHeight="400.0" prefWidth="300.0">
          <children>
@@ -37,6 +37,7 @@
                         <Font size="15.0" />
                      </font></Label>
                   <Slider fx:id="hobbiesSlider" blockIncrement="1.0" majorTickUnit="5.0" max="5.0" minorTickCount="4" prefHeight="100.0" prefWidth="141.0" showTickMarks="true" value="1.0" />
+                  <Label fx:id="hobbiesLabel" text="Label" />
                </children>
             </HBox>
             <HBox prefHeight="34.0" prefWidth="300.0">
@@ -46,6 +47,7 @@
                         <Font size="15.0" />
                      </font></Label>
                   <Slider fx:id="historySlider" blockIncrement="1.0" majorTickUnit="5.0" max="5.0" minorTickCount="4" prefHeight="100.0" prefWidth="141.0" showTickMarks="true" value="2.0" />
+                  <Label fx:id="historyLabel" text="Label" />
                </children>
             </HBox>
             <HBox prefHeight="34.0" prefWidth="300.0">
@@ -55,6 +57,7 @@
                         <Font size="15.0" />
                      </font></Label>
                   <Slider fx:id="genderSlider" blockIncrement="1.0" majorTickUnit="5.0" max="5.0" minorTickCount="4" prefHeight="100.0" prefWidth="141.0" showTickMarks="true" value="1.0" />
+                  <Label fx:id="genderLabel" text="Label" />
                </children>
             </HBox>
             <HBox prefHeight="34.0" prefWidth="300.0">
@@ -64,6 +67,7 @@
                         <Font size="15.0" />
                      </font></Label>
                   <Slider fx:id="foodSlider" blockIncrement="1.0" majorTickUnit="5.0" max="5.0" minorTickCount="4" prefHeight="100.0" prefWidth="141.0" showTickMarks="true" value="1.0" />
+                  <Label fx:id="foodLabel" text="Label" />
                </children>
             </HBox>
             <HBox prefHeight="34.0" prefWidth="300.0">
@@ -73,6 +77,7 @@
                         <Font size="15.0" />
                      </font></Label>
                   <Slider fx:id="allergiesSlider" blockIncrement="1.0" majorTickUnit="5.0" max="5.0" minorTickCount="4" prefHeight="100.0" prefWidth="141.0" showTickMarks="true" value="4.0" />
+                  <Label fx:id="allergiesLabel" text="Label" />
                </children>
                <VBox.margin>
                   <Insets bottom="20.0" />
@@ -83,14 +88,14 @@
                   <Insets bottom="10.0" left="5.0" right="5.0" />
                </VBox.margin>
             </Button>
-            <Label fx:id="calculLabel" alignment="CENTER" prefHeight="35.0" prefWidth="300.0" style="-fx-content-display: none;" text="Calcul Appariemment...">
+            <Label fx:id="calculLabel" alignment="CENTER" contentDisplay="TOP" disable="true" prefHeight="35.0" prefWidth="300.0" style="-fx-content-display: none;" text="Calcul Appariemment...">
                <VBox.margin>
                   <Insets top="10.0" />
                </VBox.margin>
             </Label>
             <ImageView fx:id="chargementImageView" fitHeight="60.0" fitWidth="58.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="icons/chargement.gif" />
+                  <Image url="@/icons/chargement.gif" />
                </image>
                <VBox.margin>
                   <Insets left="110.0" top="10.0" />
@@ -100,7 +105,7 @@
                <graphic>
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="icons/back.png" />
+                        <Image url="@/icons/back.png" />
                      </image>
                   </ImageView>
                </graphic>
@@ -112,7 +117,7 @@
                <graphic>
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="icons/export.png" />
+                        <Image url="@/icons/export.png" />
                      </image>
                   </ImageView>
                </graphic>
@@ -148,7 +153,7 @@
             </HBox>
             <HBox prefHeight="100.0" prefWidth="200.0">
                <children>
-                  <Label fx:id="criteriaLabel" prefHeight="240.0" prefWidth="280.0" text="Hobbies : 1&#9;Allergies : 4&#10;History : &#9; 2&#9;Regime :  3&#10;Gender :  2">
+                  <Label fx:id="criteriaLabel" prefHeight="240.0" prefWidth="280.0" text="Hobbies :  1  Allergies : 4&#10;History : &#9;2  Regime :  3&#10;Gender :  2">
                      <HBox.margin>
                         <Insets bottom="10.0" left="20.0" right="10.0" />
                      </HBox.margin>
@@ -167,7 +172,7 @@
                      <children>
                         <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="icons/back.png" />
+                              <Image url="@/icons/back.png" />
                            </image>
                            <HBox.margin>
                               <Insets top="2.0" />
