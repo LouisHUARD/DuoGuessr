@@ -26,18 +26,17 @@ public class SceneManager {
         allFXMLPaths.put("Calcul", "../fxml/Appariemments.fxml");
         allFXMLPaths.put("Import", "../fxml/import.fxml");
         allFXMLPaths.put("Aperçu", "null");
+        allFXMLPaths.put("Liste", "../fxml/liste.fxml");
 
 
     }
+    public static HashMap<String, Object> controllerMap=new HashMap<>();
 
     public static void setPrimaryStage(Stage primaryStage) {
         SceneManager.primaryStage = primaryStage;
     }
 
     public static void loadScene(String nomScene){
-        if(primaryStage == null){ //Création d'un stage principal
-            primaryStage=new Stage();
-        }
 
         try {//On va charger le FXML correspondant
             FXMLLoader loader = new FXMLLoader();
@@ -49,6 +48,7 @@ public class SceneManager {
             loader.setLocation(fxmlFileUrl);
             Parent root = loader.load();
         
+            controllerMap.put(nomScene, loader.getController());
 
             Scene scene;
             switch (nomScene) {
@@ -79,6 +79,9 @@ public class SceneManager {
     }
 
     public static void switchScene(String nomScene){
+        if(primaryStage == null){ //Création d'un stage principal
+            primaryStage=new Stage();
+        }
         Scene scene=SceneManager.allScenes.get(nomScene);
         SceneManager.primaryStage.setScene(scene);
         SceneManager.currentScene=scene;     
@@ -94,7 +97,7 @@ public class SceneManager {
 
         SceneManager.popUpStage.setScene(scene);
 
-        SceneManager.popUpStage.setX(SceneManager.primaryStage.getX());
+        SceneManager.popUpStage.setX(SceneManager.primaryStage.getX()+SceneManager.primaryStage.getWidth());
         SceneManager.popUpStage.setY(SceneManager.primaryStage.getY());
         SceneManager.popUpStage.initModality(Modality.APPLICATION_MODAL);
         SceneManager.popUpStage.setResizable(false);
@@ -115,7 +118,7 @@ public class SceneManager {
 
     public static void switchPopup(String nomScene){
         Scene scene=SceneManager.allScenes.get(nomScene);
-        if(!SceneManager.popUpStage.equals(scene)){
+        if(!SceneManager.popUpStage.getScene().equals(scene)){
             SceneManager.popUpStage.setScene(scene);
             
             SceneManager.popUpStage.setX(SceneManager.primaryStage.getX());
@@ -130,6 +133,10 @@ public class SceneManager {
 
     public static void closePopup(){
         SceneManager.popUpStage.close();
+    }
+
+    public static <T> T getController(String name){//Type générique pour s'adpater aux controlleurs
+        return (T) controllerMap.get(name);//On cas pour récupérer le controlleur conrrespondant
     }
 
 

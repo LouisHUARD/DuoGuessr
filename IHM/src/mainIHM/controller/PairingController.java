@@ -19,6 +19,8 @@ import javafx.stage.Stage;
 import main.ImportExport;
 import mainIHM.SceneManager;
 
+
+
 public class PairingController {
         @FXML private Label infoGuest;
         @FXML private Label infoHost;
@@ -28,7 +30,7 @@ public class PairingController {
 
         @FXML private Button forceLink;
         @FXML private Button preventLink;
-        @FXML private Button afficheListe;
+        @FXML public  Button afficheListe;
 
         @FXML private Button goToMenu;
         @FXML private Button importFile;
@@ -43,6 +45,9 @@ public class PairingController {
 
         public static AdolescentPlus selectedGuest;
         public static AdolescentPlus selectedHost;
+
+        private ListeController listeController=SceneManager.getController("Liste");
+
 
         public void initialize() {
                 System.out.println("Initialisation...");
@@ -70,7 +75,6 @@ public class PairingController {
                 infoGuest.setText("");
                 infoHost.setText("");
 
-
                 listeGuest.setItems(guests);
                 listeHost.setItems(hosts);
                 
@@ -79,6 +83,8 @@ public class PairingController {
                 listeGuest.getSelectionModel().getSelectedItems().addListener(new ChangeListAdoGuest());
                 listeHost.getSelectionModel().getSelectedItems().addListener(new ChangeListAdoHost());
                 
+
+                System.out.println(this.listeController);
         }
    
         class ChangeListAdoGuest implements ListChangeListener<AdolescentPlus> {
@@ -86,7 +92,8 @@ public class PairingController {
                         AdolescentPlus selected=listeGuest.getSelectionModel().getSelectedItem();
                         infoGuest.setText(selected.toStringLong());
                         selectedGuest=selected;
-                       // ListeController.labelSelected.setText("Sélectionné : "+selectedGuest.toStringName());
+                        System.out.println(selectedGuest.toStringName());
+                        listeController.setLabelSelecText(selectedGuest.toStringName());
                 }
         }
         class ChangeListAdoHost implements ListChangeListener<AdolescentPlus>{
@@ -157,7 +164,7 @@ public class PairingController {
         }
         
         public void switchToMenu(ActionEvent event){
-        
+                SceneManager.switchScene("Accueil");
         }
 
         public void afficherListe(ActionEvent event){
@@ -172,8 +179,12 @@ public class PairingController {
                         stage.setResizable(true);
                         stage.setScene(scene);
                         stage.show();
+
                 }catch(Exception e){
+                        e.printStackTrace();
+                        System.out.println(e.getMessage());
                         System.out.println("Impossible de trouver le fichier XML");
                 }
+
         }
 }

@@ -194,7 +194,7 @@ public class AppariemmentsController {
     }
 
     public void pressedButtonHome(ActionEvent event) throws IOException { 
-        SceneManager.switchScene("Acceuil");
+        SceneManager.switchScene("Accueil");
     }
 
     public void pressButtonBack(ActionEvent event) throws IOException {
