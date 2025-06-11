@@ -2,7 +2,6 @@ package mainIHM.controller;
 
 import java.io.File;
 import java.io.FileWriter;
-import java.io.IO;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -26,6 +25,8 @@ import main.ImportExport;
 import main.Main;
 import main.Pair;
 import main.Pairing;
+
+import mainIHM.SceneManager;
 
 public class AppariemmentsController {
     private String PATH = System.getProperty("user.dir") + File.separator + "res" + File.separator + "weight.csv";
@@ -85,6 +86,26 @@ public class AppariemmentsController {
         updateCriteriaLabel();
 
         hobbiesSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
+            writeSlidersValuesToFile();
+            updateCriteriaLabel();
+        });
+
+        historySlider.valueProperty().addListener((observable, oldValue, newValue) -> {
+            writeSlidersValuesToFile();
+            updateCriteriaLabel();
+        });
+
+        genderSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
+            writeSlidersValuesToFile();
+            updateCriteriaLabel();
+        });
+
+        foodSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
+            writeSlidersValuesToFile();
+            updateCriteriaLabel();
+        });
+
+        allergiesSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
             writeSlidersValuesToFile();
             updateCriteriaLabel();
         });
@@ -172,10 +193,10 @@ public class AppariemmentsController {
     }
 
     public void pressedButtonHome(ActionEvent event) throws IOException { 
-        // TODO : A FAIRE QUAND Y'A LE SCENE MANAGER
+        SceneManager.switchScene("Acceuil");
     }
 
     public void pressButtonBack(ActionEvent event) throws IOException {
-        // TODO : A FAIRE QUAND Y'A LE SCENE MANAGER
+        SceneManager.switchScene("Pairing");
     }
 }

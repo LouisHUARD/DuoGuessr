@@ -60,8 +60,7 @@ Boolean aDroite = false;
         // ListView voyage
         ListView<Voyage> listView = new ListView<>();
         VBox listContainer = new VBox(listView); 
-        listContainer.setPadding(new Insets(0, 50, 50, 20)); // placement
-       
+        listContainer.setPadding(new Insets(0, 50, 50, 20)); // placement  
 
         // Voyages exemples
         listView.getItems().addAll(

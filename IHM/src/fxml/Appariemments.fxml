@@ -90,7 +90,7 @@
             </Label>
             <ImageView fx:id="chargementImageView" fitHeight="60.0" fitWidth="58.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../../../res/icons/chargement.gif" />
+                  <Image url="icons/chargement.gif" />
                </image>
                <VBox.margin>
                   <Insets left="110.0" top="10.0" />
@@ -100,7 +100,7 @@
                <graphic>
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../res/icons/back.png" />
+                        <Image url="icons/back.png" />
                      </image>
                   </ImageView>
                </graphic>
@@ -112,7 +112,7 @@
                <graphic>
                   <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../../../res/icons/export.png" />
+                        <Image url="icons/export.png" />
                      </image>
                   </ImageView>
                </graphic>
@@ -167,7 +167,7 @@
                      <children>
                         <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../../../res/icons/back.png" />
+                              <Image url="icons/back.png" />
                            </image>
                            <HBox.margin>
                               <Insets top="2.0" />

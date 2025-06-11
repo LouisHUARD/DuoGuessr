@@ -16,6 +16,7 @@ public class Main extends Application {
         SceneManager.loadScene("Accueil");
         SceneManager.loadScene("Pairing");
         SceneManager.loadScene("Import");
+        SceneManager.loadScene("Calcul");
 
         SceneManager.createPopUp("Import");
 

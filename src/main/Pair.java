@@ -39,5 +39,8 @@ public class Pair implements Comparable<Pair>, Serializable{
     public String toString(){//sans le score, pour IHM
         return this.guest.toStringName()+"<--->"+this.host.toStringName();
     }
+    public String toStringScore(){
+        return this.guest.toStringName()+"<--"+this.score+"-->"+this.host.toStringName();
+    }
 
 }

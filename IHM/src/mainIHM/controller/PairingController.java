@@ -47,20 +47,37 @@ public class PairingController {
         public void initialize() {
                 System.out.println("Initialisation...");
                 ImportExport ie=new ImportExport();
-                String importPath=System.getProperty("user.dir")+File.separator+"demo"+File.separator+"src"+File.separator+"main"+File.separator+"java"+File.separator+"test"+File.separator+"guests.csv";
+            //    String importPath=System.getProperty("user.dir")+File.separator+"demo"+File.separator+"src"+File.separator+"main"+File.separator+"java"+File.separator+"test"+File.separator+"guests.csv";
+               // PairingController.guestImportPath = System.getProperty("user.dir") + File.separator + "res" + File.separator + "imports" + File.separator + "guests.csv";
+                PairingController.guestImportPath="guests.csv"; 
+                PairingController.hostImportPath="hosts.csv";
+                //System.out.println(System.getProperty("user.dir") + File.separator + "res" + File.separator + "imports" + File.separator + "guests.csv");
+                //System.out.println("/home/infoetu/ulysse.petillon.etu/B2/res/imports/guests.csv");
+                guests.addAll(AdolescentPlus.expandAdolescents(ie.importAdolescents(guestImportPath)));
+                // System.out.println(ie.importAdolescents(guestImportPath));
+                hosts.addAll(AdolescentPlus.expandAdolescents(ie.importAdolescents(hostImportPath)));
+                System.out.println(hosts);
+                // String guestStr = "";
+                // String hostStr = "";
 
+                // for (AdolescentPlus a: guests) {
+                //         guestStr += a.toString() + "\n";
+                // }
 
-                guests.addAll(AdolescentPlus.expandAdolescents(ie.importAdolescents(importPath)));
-
+                // for (AdolescentPlus a: hosts) {
+                //         hostStr += a.toString() + "\n";
+                // }
                 infoGuest.setText("");
                 infoHost.setText("");
 
 
                 listeGuest.setItems(guests);
+                listeHost.setItems(hosts);
+                
                 // listeHost.getItems().addAll(FXCollections.observableArrayList(hosts));  
 
                 listeGuest.getSelectionModel().getSelectedItems().addListener(new ChangeListAdoGuest());
-
+                listeHost.getSelectionModel().getSelectedItems().addListener(new ChangeListAdoHost());
                 
         }
    
@@ -69,7 +86,7 @@ public class PairingController {
                         AdolescentPlus selected=listeGuest.getSelectionModel().getSelectedItem();
                         infoGuest.setText(selected.toStringLong());
                         selectedGuest=selected;
-                        ListeController.labelSelected.setText("Sélectionné : "+selectedGuest.toStringName());
+                       // ListeController.labelSelected.setText("Sélectionné : "+selectedGuest.toStringName());
                 }
         }
         class ChangeListAdoHost implements ListChangeListener<AdolescentPlus>{
@@ -136,7 +153,7 @@ public class PairingController {
 
         //
         public void switchToCalc(ActionEvent event){
-
+                SceneManager.switchScene("Calcul");
         }
         
         public void switchToMenu(ActionEvent event){

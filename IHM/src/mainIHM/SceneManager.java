@@ -23,7 +23,7 @@ public class SceneManager {
         allFXMLPaths.put("Accueil", "../fxml/accueil.fxml");
         allFXMLPaths.put("Pairing", "../fxml/pairing.fxml");
         allFXMLPaths.put("History", "null");
-        allFXMLPaths.put("Calcul", "null");
+        allFXMLPaths.put("Calcul", "../fxml/Appariemments.fxml");
         allFXMLPaths.put("Import", "../fxml/import.fxml");
         allFXMLPaths.put("Aperçu", "null");
 
