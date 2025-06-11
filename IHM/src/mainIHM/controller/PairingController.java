@@ -1,7 +1,5 @@
 package mainIHM.controller;
 
-import java.io.File;
-
 import extensionPOO.AdolescentPlus;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
