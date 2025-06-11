@@ -168,23 +168,30 @@ public class PairingController {
         }
 
         public void afficherListe(ActionEvent event){
-                try{
-                        FXMLLoader loader=new FXMLLoader(getClass().getResource("../../fxml/liste.fxml"));
-                        Parent root=loader.load();
+                // try{
+                //         FXMLLoader loader=new FXMLLoader(getClass().getResource("../../fxml/liste.fxml"));
+                //         Parent root=loader.load();
 
-                        Stage stage=new Stage();
-                        stage.setTitle("Infos");
-                        Scene scene=new Scene(root);
-                        stage.initModality(Modality.NONE);
-                        stage.setResizable(true);
-                        stage.setScene(scene);
-                        stage.show();
+                //         Stage stage=new Stage();
+                //         stage.setTitle("Infos");
+                //         Scene scene=new Scene(root);
+                //         stage.initModality(Modality.NONE);
+                //         stage.setResizable(true);
+                //         stage.setScene(scene);
+                //         stage.show();
 
-                }catch(Exception e){
-                        e.printStackTrace();
-                        System.out.println(e.getMessage());
-                        System.out.println("Impossible de trouver le fichier XML");
-                }
-
+                // }catch(Exception e){
+                //         e.printStackTrace();
+                //         System.out.println(e.getMessage());
+                //         System.out.println("Impossible de trouver le fichier XML");
+                // }
+                Stage stage=new Stage();
+                stage.setTitle(guestImportPath);
+                stage.setTitle("Restrictions");
+                Scene scene = SceneManager.getScene("Liste");
+                stage.initModality(Modality.NONE);
+                stage.setResizable(true);
+                stage.setScene(scene);
+                stage.show();               
         }
 }

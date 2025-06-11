@@ -18,6 +18,9 @@ public class SceneManager {
     public static Scene currentScene;
 
     public static HashMap<String, Scene> allScenes =new HashMap<>(); //Le string est le nom, associé à la scene
+    static{
+        allScenes.put("History", currentScene);
+    }
     public static HashMap<String, String> allFXMLPaths =new HashMap<>();//Le nom associé au chemin
     static{
         allFXMLPaths.put("Accueil", "../fxml/accueil.fxml");
@@ -137,6 +140,10 @@ public class SceneManager {
 
     public static <T> T getController(String name){//Type générique pour s'adpater aux controlleurs
         return (T) controllerMap.get(name);//On cas pour récupérer le controlleur conrrespondant
+    }
+
+    public static Scene getScene(String nom){
+        return allScenes.get(nom);
     }
 
 
