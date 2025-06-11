@@ -152,10 +152,11 @@ public class AppariemmentsController {
     }
 
     public void pressedButtonCalcul(ActionEvent event) throws InterruptedException {
+        pairListView.getItems().clear();
         // Afficher le GIF de chargement le temps du calcul
         chargementImageView.setVisible(true);
         // Récupérer les Adolescents
-        ArrayList<Adolescent> hostAdolescents = new ArrayList<>(PairingController.guests);
+        ArrayList<Adolescent> hostAdolescents = new ArrayList<>(PairingController.hosts);
 
         ArrayList<Adolescent> guestAdolescents = new ArrayList<>(PairingController.guests); // on suppose qu'il sont dedans
 

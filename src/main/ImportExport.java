@@ -101,7 +101,7 @@ public class ImportExport {
         String name=pairing.getGuestCountry()+"-"+pairing.getHostCountry()+"-"+pairing.getPairingDate().getYear();
         String ligne="";
         
-        File saveFile=new File(this.SAVEPATH+name);
+        File saveFile=new File(this.SAVEPATH+name+".csv");
         try{
 
             BufferedWriter bw=new BufferedWriter(new FileWriter(saveFile));  
