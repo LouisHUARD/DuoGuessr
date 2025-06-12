@@ -28,23 +28,31 @@ public class ImportExport {
     public static final String CSVDELIMITER=";";
     private static final int NBCOLUMNCSV=CSVColumns.getColumnsPreset().size();
 
-    private static HashMap<Criterion, String> defaultValuesFromCSV= new HashMap<>();
+    private static HashMap<Criterion, String> defaultValuesFromCSV= ImportExport.importDefaultValues();
+    private static boolean defaultExist = false;
 
-    private HashMap<Criterion, String> importDefaultValues() { // importe correctement le csv MAIS ne fais rien du header pour le moment
-        File f = new File(PATH + "default.csv");
-        try (Scanner scanner = new Scanner(f);) {
-            String[] header = this.getHeader(scanner);
-            for (String s: header) System.out.println(s);
-            while (scanner.hasNextLine()) {
-                String[] tmp = scanner.nextLine().split(CSVDELIMITER);
-                //for (String s: tmp) System.out.println(s);
-                ImportExport.defaultValuesFromCSV.put(Criterion.valueOf(tmp[0]), tmp[1]);
-            } 
-        } catch (Exception e) {
-            e.printStackTrace();
+    private static HashMap<Criterion, String> importDefaultValues() { // importe correctement le csv MAIS ne fais rien du header pour le moment
+        File f;
+        HashMap<Criterion,String> tmpHashMap = new HashMap<>();
+        if (new File(PATH + "default.csv").exists()) {
+            f = new File(PATH + "default.csv");
+
+            ImportExport.defaultExist = true;
+            try (Scanner scanner = new Scanner(f);) {
+                scanner.nextLine();
+                // for (String s: header) System.out.println(s);
+                while (scanner.hasNextLine()) {
+                    String[] tmp = scanner.nextLine().split(CSVDELIMITER);
+                    // for (String s: tmp) System.out.println(s);
+                    tmpHashMap.put(Criterion.valueOf(tmp[0]), tmp[1].replaceAll("\"", ""));
+                } 
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        } else {
+            System.out.println("fuck");
         }
-
-        return defaultValuesFromCSV;
+        return tmpHashMap;
     }
 
 
@@ -80,7 +88,7 @@ public class ImportExport {
                 for(Criterion c : Criterion.values()){
                     criteria.put(c, ligne[headerIdx[c.ordinal()+4]]);
                 }
-                System.out.println(criteria.get(Criterion.GENDER));
+                // System.out.println(criteria.get(Criterion.GENDER));
                 if(this.logicalCriteria(criteria)){//isCoherent => Laisser logicalCriteria sinon on a un problème
                     adolescents.add(new Adolescent(name, foreName, criteria.get(Criterion.GENDER), birthDate, country, criteria));
                 }//Sont passés les adolescents inCohérents !
@@ -141,7 +149,6 @@ public class ImportExport {
         return columnIdx;
     }
 
-
     /**
     // Vérifie la cohérence d'un adolescent, e.g si toutes les valeurs entrées soit cohérent selon le type (boolean) ou cohérent selon le genre de valeurs attendues , quand c'est possible.
      * 
@@ -151,9 +158,9 @@ public class ImportExport {
 
     public boolean logicalCriteria(HashMap<Criterion, String> criteria){//Vérifie la cohérence de la valeur : 1) "yes" ou "no" pour les booléens 2) un des valeurs connues pour les critères à réponses limitées
         //private 
+        //répétition + pas de control de saisie mais rajout si le temps.
         boolean logical=true;
         String value;
-        File f = new File(PATH + "default.csv"); 
 
         for (Criterion c: criteria.keySet()){
             value=criteria.get(c);
@@ -161,27 +168,41 @@ public class ImportExport {
                 this.logicalCriterion(c, value);
             }
             catch(ExceptionCritere e){
-                criteria.put(c, "");//Choix : Nullifier le critère, le rend équivalent à non rempli !
-            }
-            catch(ExceptionCritereBoolean e){
-                System.out.println(e.getMessage());
-                return false;
-            }
-            catch(ExceptionCritereGender e){
-                System.out.println(e.getMessage());
-                // criteria.put(c,"other");
-            } finally {
-                if (!criteria.containsKey(c)) {
-                    if (f.exists()) criteria.put(c, defaultValuesFromCSV.get(c));
-                    else {
-                        Scanner tmpScanner = new Scanner(System.in);
-                        System.out.print("Le critère " + c.toString() +  " est invalide, que voulez vous mettre à la place ? : ");
-                        criteria.put(c, tmpScanner.nextLine());
-                        tmpScanner.close();
-                    }
+                if (ImportExport.defaultExist)
+                    criteria.put(c, ImportExport.defaultValuesFromCSV.get(c));
+                else {
+                    System.out.print("replace values of " + c + " with : ");   
+                    Scanner scanner = new Scanner(System.in);
+                    criteria.put(c, scanner.nextLine());
+                    scanner.close();
                 }
             }
+            catch(ExceptionCritereBoolean e){
+                if (ImportExport.defaultExist)
+                // System.out.println(e.getMessage());                
+                    criteria.put(c, ImportExport.defaultValuesFromCSV.get(c));
+                else {
+                    System.out.print("replace values of " + c + " with : ");   
+                    Scanner scanner = new Scanner(System.in);
+                    criteria.put(c, scanner.nextLine());
+                    scanner.close();
+                }
+
+            }
+            catch(ExceptionCritereGender e){
+                if (ImportExport.defaultExist)
+                    criteria.put(c, ImportExport.defaultValuesFromCSV.get(c));
+                // criteria.put(c,"other");
+                else {
+                    System.out.print("replace values of " + c + " with : ");   
+                    Scanner scanner = new Scanner(System.in);
+                    criteria.put(c, scanner.nextLine());
+                    scanner.close();
+                }
+
+            } 
         }
+    
         return logical; //True si c'est bon ou corrigé / False si c'est impossible à corriger ET DONC l'adolescent est viré à l'import
         //TODO : A deplacer lors de l'écriture de l'import
         //TODO : Exception critiques
@@ -220,23 +241,30 @@ public class ImportExport {
 
     public static void main(String[] args){
 
-        System.out.println(PATH);
-        System.out.println("D:\\Tri\\BUT Info\\SAE\\SAE POO\\B2\\res\\imports\\guests.csv");
+        // System.out.println(PATH);
+        // System.out.println("D:\\Tri\\BUT Info\\SAE\\SAE POO\\B2\\res\\imports\\guests.csv");
         ImportExport impexp=new ImportExport();
-        // ArrayList<Adolescent> guestsTest = impexp.importAdolescents("guests.csv"); //TODO Enlever le gender d'Adolescent pour ne garder que le critère ?
-        // for(Adolescent a: guestsTest){
-        //     System.out.println(a);
-        // }
-        ArrayList<Adolescent> hostsTest = impexp.importAdolescents("hosts.csv");
-        for(Adolescent a: hostsTest){
+        ArrayList<Adolescent> guestsTest = impexp.importAdolescents("guests.csv"); //TODO Enlever le gender d'Adolescent pour ne garder que le critère ?
+        for(Adolescent a: guestsTest){
             System.out.println(a);
+            System.out.println(a.getCriteria());
         }
-        ArrayList<Pair> pairs=new ArrayList<>();
-        // for(int cpt=0; cpt<pairs.size(); cpt++){
-        //     pairs.add(new Pair(guestsTest.get(cpt), hostsTest.get(cpt)));
+        // ArrayList<Adolescent> hostsTest = impexp.importAdolescents("hosts.csv");
+        // for(Adolescent a: hostsTest){
+        //     System.out.println(a);
+        //     System.out.println(a.getCriteria());
         // }
-        Pairing pairing=new Pairing(LocalDate.now(), "test1", "tes2", pairs);
-        impexp.exportPairing(pairing);
+        // ArrayList<Pair> pairs=new ArrayList<>();
+        // // for(int cpt=0; cpt<pairs.size(); cpt++){
+        // //     pairs.add(new Pair(guestsTest.get(cpt), hostsTest.get(cpt)));
+        // // }
+        // Pairing pairing=new Pairing(LocalDate.now(), "test1", "tes2", pairs);
+        // impexp.exportPairing(pairing);
+        // HashMap<Criterion,String> def = ImportExport.importDefaultValues();
+        // System.out.println(def);
+        // for (Criterion c: def.keySet()) {
+            // System.out.println(def.get(c));
+        // }
     }
 
     public static String getPath() {
