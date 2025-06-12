@@ -22,40 +22,52 @@ public class PoidsCriteres {
         KEYSET.add("History");
     }
     private static final int NBCOLUMNCSV=4;
-    private static final String SAVEPATH=ImportExport.getPath()+"poids.csv";
-    private static final ArrayList<String> VALIDCOLS= (ArrayList<String>) Arrays.asList(new String[]{"Critere","Poids neg","Poids neutr","Poids pos"});
+    private static final String SAVEPATH=ImportExport.getPath()+"weight.csv";
+    // private static final ArrayList<String> VALIDCOLS= (ArrayList<String>) Arrays.asList(new String[]{"Critere","Poids neg","Poids neutr","Poids pos"});
+    private static final ArrayList<String> VALIDCOLS;
+
+    static {
+        ArrayList<String> tmp = new ArrayList<>();
+        tmp.add("Critere");
+        tmp.add("Poids neg");
+        tmp.add("Poids neutr");
+        tmp.add("Poids pos");
+
+        VALIDCOLS = new ArrayList<>(tmp);
+    }
 
     private HashMap<String, ArrayList<Integer>> poids;
     //Description de la structure :
     // A chaque critère, on associe un
 
 
-    private PoidsCriteres(HashMap<String, ArrayList<Integer>> poids){
-        this.poids=poids;
-    }
+    // private PoidsCriteres(HashMap<String, ArrayList<Integer>> poids){
+    //     this.poids=poids;
+    // }
 
-    public PoidsCriteres getPoidsCriteres(){
-        HashMap<String, ArrayList<Integer>> poids;
-        try {
-            poids=getPoids();
-        } catch (FileNotFoundException ex) {
-            System.out.println("Pas de fichier de configuration détecté.\nRemplissage manuel : ");
-            poids=askPoids();
-        }
+    // public PoidsCriteres getPoidsCriteres(){
+    //     HashMap<String, ArrayList<Integer>> poids;
+    //     try {
+    //         poids=getPoids();
+    //     } catch (FileNotFoundException ex) {
+    //         System.out.println("Pas de fichier de configuration détecté.\nRemplissage manuel : ");
+    //         poids=askPoids();
+    //     }
 
-        return new PoidsCriteres(poids);         
+    //     return new PoidsCriteres(poids);         
 
-    }
+    // }
 
-    private HashMap<String, ArrayList<Integer>> askPoids(){
-        for(String crit: PoidsCriteres.KEYSET){
+    // private HashMap<String, ArrayList<Integer>> askPoids(){
+    //     for(String crit: PoidsCriteres.KEYSET){
 
-        }
+    //     }
         
-    }
+    // }
     private HashMap<String, ArrayList<Integer>> getPoids() throws FileNotFoundException{
         
         try{
+            System.out.println(SAVEPATH);
             Validation.checkFileCriterionWeight(SAVEPATH,NBCOLUMNCSV,VALIDCOLS,PoidsCriteres.KEYSET.size());
             File predef=new File(SAVEPATH);
             Scanner scan=new Scanner(predef);
@@ -77,12 +89,15 @@ public class PoidsCriteres {
             System.out.println("M");
             throw new FileNotFoundException();
         }
-        
-        
-        
     }
 
 
 
-
+    public static void main(String[] args) {
+        try {
+        HashMap<String,ArrayList<Integer>> poids = new PoidsCriteres().getPoids();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }

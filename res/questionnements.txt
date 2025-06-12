@@ -1,0 +1,8 @@
+compatibilityScore -> chercher le poids pour les différents critère dans le fichier weight.csv (donc on fait * sur le score rendu par Adolescent.*criteria (ex *0.5 pour diminuer, *2 etc...))
+et dans poids.csv, l'équivalent de la matrice de cout dans toolbox (qui est incomplète ?)
+
+si oui :
+
+*criteria pour cherche dans le poidsCritère plutot que dans la matrice
+changer compatibilityScore pour applique le multiplicateur sur chaque score de critère
+PoidsCritère qui va tout chercher dans le fichier ?
