@@ -34,12 +34,32 @@ public class ListeController {
         listesPaires.setItems(pairs);
         listesEnnemies.setItems(ennemyList);
 
+        deletePair.setOnAction(e ->{
+            if(listesPaires.getSelectionModel().getSelectedItem()!=null){
+            Pair aRemove=listesPaires.getSelectionModel().getSelectedItem();
+            AdolescentPlus guest=(AdolescentPlus) aRemove.getGuest();
+            AdolescentPlus host=(AdolescentPlus) aRemove.getHost();
+
+            guest.setPresetPaired(null);
+            host.setPresetPaired(null);
+
+            pairs.remove(aRemove);    
+            }
+        });
+
+        deleteEnnemy.setOnAction(e->{
+            if(listesEnnemies.getSelectionModel().getSelectedItem()!=null){
+                selected.getForbiddenFromPaired().remove(listesEnnemies.getSelectionModel().getSelectedItem());
+            }
+        });
 
         // if(PairingController.selectedGuest!=null){
         //     labelSelec.setText(PairingController.selectedGuest.toStringName());
         // }else{
         // }
     }
+
+    
 
     public void setLabelSelecText(String text) {
         if (labelSelec != null) {

@@ -113,6 +113,7 @@ public class AppariemmentsController {
         genderLabel.setVisible(false);
         foodLabel.setVisible(false);
         allergiesLabel.setVisible(false);
+        ageLabel.setVisible(false);
 
         try {
             getSlidersValuesFromFile();

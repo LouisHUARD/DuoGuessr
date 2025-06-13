@@ -2,7 +2,10 @@ package main;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashMap;
 
+import fr.ulille.butinfo.sae202.graphes.*;
 import main.exceptions.MatriceException;
 
 public class Hungorithm {
@@ -21,6 +24,12 @@ public class Hungorithm {
 
     private ArrayList<Double> casesNonBarrees;
 
+    private GrapheNonOrienteValue<Adolescent> graphe=new GrapheNonOrienteValue<>();
+    
+
+    private CalculAffectation c;
+    private Arete a;
+
     private int[][] zeroMatrix; 
     //1 est 0 sélectionné dans la vidéo
     //2 est 0 barré dans la vidéo
@@ -30,8 +39,25 @@ public class Hungorithm {
     public Hungorithm(double[][] pairMatrix) throws MatriceException{
         this.pairMatrix=pairMatrix;
         if(!this.validMatrix()){throw new MatriceException("Matrice non carrée !");}
-        this.nbZeroSelec=0;
         this.zeroMatrix=new int[pairMatrix.length][pairMatrix[0].length];
+
+        this.nbZeroSelec=0;
+
+        this.colsBarrees=new ArrayList<>();
+        this.lignesBarres=new ArrayList<>();
+
+        this.linesMarquees=new ArrayList<>();
+        this.colsMarquees=new ArrayList<>();
+
+        this.coveredCols=new ArrayList<>();
+        this.coveredLines=new ArrayList<>();
+
+        this.casesNonBarrees=new ArrayList<>();   
+
+    }
+
+    public static ArrayList<Pair> hungorithmProf(ArrayList<Adolescent> guests, ArrayList<Adolescent> host){
+        //Création du graphe
     }
 
 
@@ -81,14 +107,39 @@ public class Hungorithm {
     }
 
     public void selection0(){
+
+        this.coveredCols.clear();
+        this.coveredLines.clear();
+        this.nbZeroSelec = 0;
+
+        HashMap<Integer, Integer> zeroParLigne=new HashMap<>();
+
+
+        int nbZeroLigne;
+
         for(int ligne=0; ligne<this.pairMatrix.length; ligne++){
+            nbZeroLigne=0;
+            for(int col=0; col<this.pairMatrix[0].length; col++){
+                if(this.pairMatrix[ligne][col]==0.0){
+                    nbZeroLigne++;
+                }
+            }
+            zeroParLigne.put(Integer.valueOf(ligne), Integer.valueOf(nbZeroLigne));
+        }
+
+        ArrayList<Integer> lignesTriees = new ArrayList<>(zeroParLigne.keySet());
+        lignesTriees.sort(Comparator.comparingInt(zeroParLigne::get));
+
+        // for(int ligne=0; ligne<this.pairMatrix.length; ligne++){
+        for(int ligne : lignesTriees){
             for(int col=0; col<this.pairMatrix[0].length; col++){
                 if(this.pairMatrix[ligne][col]==0.0){
                     if((!(this.coveredLines.contains(ligne)))&&(!(this.coveredCols.contains(col)))){
-                        this.coveredLines.add(ligne);
                         this.coveredCols.add(col);
+                        this.coveredLines.add(ligne);
                         this.zeroMatrix[ligne][col]=1;
                         this.nbZeroSelec++;
+                        // break;
                     }//Dans la vidéo, il est préconisé de commencer par la ligne ayant le moins de 0
 
                 }
@@ -111,6 +162,7 @@ public class Hungorithm {
             if(!this.coveredLines.contains(cpt)){
                 if(!this.linesMarquees.contains(cpt)){
                     this.linesMarquees.add(cpt);
+                System.out.println("stepA: ajout ligne " + cpt);
                 }
             }
         }
@@ -148,16 +200,23 @@ public class Hungorithm {
     }
 
     public void barrerLignesEtCols(){
+
+        this.lignesBarres.clear();
+        this.colsBarrees.clear();
+
         for(int cpt=0; cpt<this.pairMatrix.length; cpt++){
             if(!this.linesMarquees.contains(cpt)){this.lignesBarres.add(cpt);}
             if(this.colsMarquees.contains(cpt)){this.colsBarrees.add(cpt);}//addAll
         }
+        System.out.println("Lines barrees : " + this.lignesBarres);
+        System.out.println("Cols barrees : " + this.colsBarrees);
     }
 
     public void majMatrixZero(){
+        this.casesNonBarrees.clear();
         for(int ligne=0; ligne<this.zeroMatrix.length; ligne++){
             for(int col=0; col<this.zeroMatrix[0].length; col++){
-                if(zeroMatrix[ligne][col]==0){
+                // if(zeroMatrix[ligne][col]==0){
                     if(!((this.lignesBarres.contains(ligne))||(this.colsBarrees.contains(col)))){
                         zeroMatrix[ligne][col]=3;//Epargnees par les barres
                         this.casesNonBarrees.add(this.pairMatrix[ligne][col]);
@@ -166,10 +225,11 @@ public class Hungorithm {
                             zeroMatrix[ligne][col]=4;//A l'intersection de barres
                         }
                     }
-                }
+                // }
                     
             }
         }
+        System.out.println("Nombre de cases non barrées : " + this.casesNonBarrees.size());
     }
 
     public double getMinNonBarre(){
@@ -239,9 +299,16 @@ public class Hungorithm {
                 System.out.println(hg.nbZeroSelec+", objectif : "+hg.pairMatrix.length);
                 hg.selection0barre(); //Barrer les 0 dans les croix formées par les 0 encadrés
                 hg.stepA(); 
-                while (hg.stepB()&&hg.stepC()) {}
+
+                boolean test;
+                do {
+                    test = hg.stepB();
+                    test = hg.stepC() || test;
+                } while (test);
+
                 hg.barrerLignesEtCols();
                 hg.majMatrixZero();
+                System.out.println(hg.printMatrix(hg.zeroMatrix));
                 System.out.println(hg.casesNonBarrees);
                 hg.majMatrix(hg.getMinNonBarre());
             }
@@ -278,22 +345,22 @@ public class Hungorithm {
         return sb.toString();
     }
 
-    // private String printMatrix(int[][] matrix){
-    //     StringBuilder sb=new StringBuilder();
-    //     for(int ligne=0; ligne<matrix.length; ligne++){
-    //         sb.append("|");
-    //         for(int col=0; col<matrix[0].length; col++){
-    //             sb.append(""+matrix[ligne][col]);
-    //             sb.append("|");
-    //         }
-    //         sb.append('\n');
-    //         for(int cpt=0;cpt<matrix.length+6; cpt++){
-    //             sb.append("-");
-    //         }
-    //         sb.append('\n');
-    //     }
-    //     return sb.toString();
-    // }
+    private String printMatrix(int[][] matrix){
+        StringBuilder sb=new StringBuilder();
+        for(int ligne=0; ligne<matrix.length; ligne++){
+            sb.append("|");
+            for(int col=0; col<matrix[0].length; col++){
+                sb.append(""+matrix[ligne][col]);
+                sb.append("|");
+            }
+            sb.append('\n');
+            for(int cpt=0;cpt<matrix.length+6; cpt++){
+                sb.append("-");
+            }
+            sb.append('\n');
+        }
+        return sb.toString();
+    }
 
     // Main de débug
     public static void main(String[] args){
@@ -303,9 +370,9 @@ public class Hungorithm {
         Main testMain=new Main();
         ImportExport testIE=new ImportExport();
 
-        ArrayList<Adolescent> guests=testIE.importAdolescents("5guests.csv");
+        ArrayList<Adolescent> guests=testIE.importAdolescents("10guests.csv");
         System.out.println(guests);
-        ArrayList<Adolescent> hosts=testIE.importAdolescents("5hosts.csv");
+        ArrayList<Adolescent> hosts=testIE.importAdolescents("10hosts.csv");
         System.out.println(hosts);
 
         double[][] pairingTest=testMain.getTheScoreMatrix(testMain.makeAPairingMatrix(guests,hosts));
