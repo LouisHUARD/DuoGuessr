@@ -23,3 +23,21 @@ Les tests sont à executer dans un IDE avec les extensions Java Test...
 Remarques : 
 - Projet en cours de développement.
 - Pour exectuer directement l'IHM via VSCode, il faut mettre src et IHM/src en sourcepath
+
+JAR : Voici les commandes utilisés pour créer le .jar
+```
+mkdir -p build/classes
+mkdir -p build/resources
+
+cp -r IHM/src/fxml build/resources/
+cp -r IHM/src/icons build/resources/
+cp -r res build/resources/
+
+javac --module-path /path/to/javafx/lib --add-modules javafx.controls,javafx.fxml -d build/classes src/main/.java IHM/src/extensionPOO/.java IHM/src/mainIHM/.java IHM/src/mainIHM/controller/.java src/main/enums/* src/main/exceptions/*
+
+jar cfm DuoGesseur.jar manifest.txt -C build/classes . -C build/resources .
+
+java --module-path /path/to/javafx/lib/ --add-modules javafx.controls,javafx.fxml -jar DuoGesseur.jar
+```
+
+
