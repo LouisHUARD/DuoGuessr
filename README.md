@@ -22,3 +22,4 @@ Les tests sont à executer dans un IDE avec les extensions Java Test...
 
 Remarques : 
 - Projet en cours de développement.
+- Pour exectuer directement l'IHM via VSCode, il faut mettre src et IHM/src en sourcepath
