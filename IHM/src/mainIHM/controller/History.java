@@ -1,12 +1,14 @@
-package mainIHM.controller;
+package mainIHM;
 
-import javafx.application.Application;
+import java.util.ArrayList;
+
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
-import javafx.scene.control.ListView;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
@@ -15,34 +17,56 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import javafx.util.Callback;
-import javafx.util.Pair;
+import main.Historique;
+import main.Pairing;
+import mainIHM.SceneManager;
+import mainIHM.controller.History.Voyage;
 
-public class History extends Application {
-private Stage primaryStageRef;
-Boolean aDroite = false; 
+public class History {
 
-    // Attributs et constructeurs du voyage
-    public static class Voyage {
-        public String fileName;
-        public int tailleFichier;
 
-        public Voyage(String fileName, int tailleFichier) {
-            this.fileName = fileName;
-            this.tailleFichier = tailleFichier;
-        }
+
+public class Voyage {
+
+    public String fileName;
+    public int nbLigne;
+    public Pairing p;
+    Historique histo = SceneManager.getHisto();
+
+
+    public Voyage(String fileName, int nbLigne, Pairing p){
+        this.fileName=fileName;
+        this.nbLigne=nbLigne;
+        this.p=p;
     }
 
-    @Override
-    public void start(Stage primaryStage) {
-        this.primaryStageRef = primaryStage;
-        
-        // Titre
+    public Voyage(Pairing p){
+        this(p.getFileName(), p.getNbLigne(), p);
+    }
+    
+
+    public static ArrayList<Voyage> getVoyages(Historique histo){
+        ArrayList<Pairing> allPairings=new ArrayList<>();
+        for(Integer annee: histo.getHistoric().keySet()){
+            allPairings.addAll(histo.getHistoric().get(annee));
+        }
+        ArrayList<Voyage> allVoyages=new ArrayList<>();
+
+        for(Pairing p: allPairings){
+            allVoyages.add(new Voyage(p));
+        }
+        return allVoyages;
+
+    }
+
+}
+
+    public static Scene getScene(Stage primaryStage) {
+        boolean aDroite = true; 
         Label titleLabel = new Label("HISTORY");
         titleLabel.setStyle("-fx-text-fill: #FFF3B0; -fx-font-weight: bolder; -fx-font-size: 24px;");
 
-        // Bouton vers menu
-        Image homeImage = new Image("res/icons/home.png"); 
+        Image homeImage = new Image("/icons/home.png");
         ImageView homeView = new ImageView(homeImage);
         homeView.setFitWidth(20);
         homeView.setFitHeight(20);
@@ -50,182 +74,152 @@ Boolean aDroite = false;
         homeButton.setGraphic(homeView);
         homeButton.setStyle("-fx-background-color:lightblue;");
 
-        // Menu à droite
         Region topBarSpacer = new Region();
         HBox.setHgrow(topBarSpacer, Priority.ALWAYS);
-
-        // Barre titre + Menu
         HBox topBar = new HBox(titleLabel, topBarSpacer, homeButton);
 
-        // ListView voyage
         ListView<Voyage> listView = new ListView<>();
-        VBox listContainer = new VBox(listView); 
-        listContainer.setPadding(new Insets(0, 50, 50, 20)); // placement  
+        VBox listContainer = new VBox(listView);
+        listContainer.setPadding(new Insets(0, 50, 50, 20));
 
-        // Voyages exemples
-        listView.getItems().addAll(
-            new Voyage("FRANCE - ALLEMAGNE - 2017", 20),
-            new Voyage("ESPAGNE - ITALIE 2017", 10),
-            new Voyage("ITALIE - ALLEMAGNE 2014", 90),
-            new Voyage("FRANCE - ALLEMAGNE - 2017", 20),
-            new Voyage("ESPAGNE - ITALIE 2017", 10),
-            new Voyage("ITALIE - ALLEMAGNE 2014", 90),
-            new Voyage("FRANCE - ALLEMAGNE - 2017", 20),
-            new Voyage("ESPAGNE - ITALIE 2017", 10),
-            new Voyage("ITALIE - ALLEMAGNE 2014", 90)
-        );
+
+        for (Voyage v : listView.getItems()) {
         
+            System.out.println(v.fileName);
+        }
 
-        // Cell factory, un enfer
-        listView.setCellFactory(new Callback<>() {
-            @Override
-            public ListCell<Voyage> call(ListView<Voyage> lv) {
-                return new VoyageCell();
-            }
-        });
-        
-        //double clic ouvrir apercu
-        listView.setOnMouseClicked(event -> {
-            if (event.getClickCount() == 2) { // pas trouvé + pratique
-                Voyage selected = listView.getSelectionModel().getSelectedItem();
-                if (selected != null) { //par sécurité, pas nécessaire à mon avis
-                    voirPreview(selected);
-                }
-            }
-        });
+        listView.setCellFactory(lv -> new VoyageCell());
 
-        //suppression par touche suppr
+
+        listView.getItems().addAll(Voyage.getVoyages(SceneManager.getHisto()));
+
         listView.setOnKeyPressed(event -> {
-            switch (event.getCode()) {
-                case DELETE:
-                    Voyage selected = listView.getSelectionModel().getSelectedItem();   
-                    if (selected != null) {
-                        listView.getItems().remove(selected);
-                    }
-                    break;
-                default:
-                    break;
-                }
+            if (event.getCode() == javafx.scene.input.KeyCode.DELETE) {
+            Voyage selected = listView.getSelectionModel().getSelectedItem();
+            if (selected != null) {
+                listView.getItems().remove(selected);
+            }
+            }
         });
 
-        
+
+
+    
+
+
         VBox root = new VBox(topBar, listContainer);
         root.setStyle("-fx-background-color: linear-gradient(to top, #3E6887, #3E6887, #5698C8);");
 
-       
         Scene scene = new Scene(root, 600, 400);
         listView.maxWidthProperty().bind(scene.widthProperty().multiply(0.90));
 
-        primaryStage.setTitle("History");
-        primaryStage.setScene(scene);
-        primaryStage.show();
+        listView.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 2) {
+                Voyage selected = listView.getSelectionModel().getSelectedItem();
+                if (selected != null) {
+                    voirPreview(selected, primaryStage, aDroite);
+                }
+            }
+        });
+
+        return scene;
     }
 
-    // Attributs Cells de la ListView
     private static class VoyageCell extends ListCell<Voyage> {
         private final HBox content;
-        private final Text fileNameText;
-        private final Text fileSizeText;
-        private final Button deleteButton;
+        private final Text fileNameText = new Text();
+        private final Text fileSizeText = new Text();
+        private final Button deleteButton = new Button();
         private final ImageView trashIcon;
-        private final Region spacer;
+        private final Region spacer = new Region();
 
-        // Icone suppr (statique pour éviter de recharger l'image)
-        private static final Image TRASH_IMAGE = new Image("res/icons/trash.png"); 
+        private static final Image TRASH_IMAGE = new Image("/icons/trash.png");
 
         public VoyageCell() {
-            fileNameText = new Text();
-            fileNameText.setStyle("-fx-text-overrun: ellipsis;"); // Si nom fichier trop long, coupé par "..."
-            fileSizeText = new Text();
-
-            // Bouton suppr
             trashIcon = new ImageView(TRASH_IMAGE);
-            deleteButton = new Button();
-            deleteButton.setStyle("-fx-background-color: transparent;");
             deleteButton.setGraphic(trashIcon);
+            deleteButton.setStyle("-fx-background-color: transparent;");
 
-            // Espace entre elements et bouton suppr
-            spacer = new Region();
-            HBox.setHgrow(spacer, Priority.ALWAYS); 
-
-            // Arrangement des éléments dans cells 
+            HBox.setHgrow(spacer, Priority.ALWAYS);
             HBox infoBox = new HBox(fileNameText, fileSizeText, spacer, deleteButton);
             infoBox.setSpacing(40);
 
             content = new HBox(infoBox);
-            content.setMaxWidth(10);
             content.setSpacing(10);
 
-            //suppression par clic icone    
             deleteButton.setOnAction(e -> {
-                Voyage item = getItem(); 
-                 if (item != null) { // je pense pas nécessaire mais garde par sécurité
-                getListView().getItems().remove(item); 
-                //TODO rajouter appel supprimer sauvegarde
-            }
+                Voyage item = getItem();
+                if (item != null) {
+                    if(notifierSur())
+                    getListView().getItems().remove(item);
+                    
+                }
             });
-            
-
         }
-
 
         @Override
         protected void updateItem(Voyage voyage, boolean empty) {
             super.updateItem(voyage, empty);
             if (empty || voyage == null) {
-            setGraphic(null);
+                setGraphic(null);
             } else {
-            fileNameText.setText(voyage.fileName);
-            fileSizeText.setText(voyage.tailleFichier + " Ko");
+                fileNameText.setText(voyage.fileName);
+                fileSizeText.setText(voyage.nbLigne + "adolescent.es");
 
-            if (isSelected()) { //Cellule selectionnée, texte + gros et blanc
-                fileNameText.setStyle("-fx-font-weight: bold; -fx-font-size: 16px; -fx-fill: white;"); 
-                fileSizeText.setStyle("-fx-fill: white;");
-                trashIcon.setFitWidth(35);
-                trashIcon.setFitHeight(35);
-            } else { //sinon les cellules gardent le style meme deselect
-                fileNameText.setStyle("-fx-font-weight: normal; -fx-font-size: 14px; -fx-fill: black;");
-                fileSizeText.setStyle("-fx-font-size: 12px; -fx-fill: black;");
-                trashIcon.setFitWidth(30);
-                trashIcon.setFitHeight(30);
-            }
+                if (isSelected()) {
+                    fileNameText.setStyle("-fx-font-weight: bold; -fx-font-size: 16px; -fx-fill: white;");
+                    fileSizeText.setStyle("-fx-fill: white;");
+                    trashIcon.setFitWidth(35);
+                    trashIcon.setFitHeight(35);
+                } else {
+                    fileNameText.setStyle("-fx-font-weight: normal; -fx-font-size: 14px; -fx-fill: black;");
+                    fileSizeText.setStyle("-fx-font-size: 12px; -fx-fill: black;");
+                    trashIcon.setFitWidth(30);
+                    trashIcon.setFitHeight(30);
+                }
 
-            setGraphic(content);
+                setGraphic(content);
             }
         }
     }
 
-    //fenetre de preview
-    private void voirPreview(Voyage voyage) {
-       
+        //alerte gestion erreur suppression
+
+    public static boolean notifierSur(){
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "Continuer ?", ButtonType.YES, ButtonType.NO);
+        alert.setTitle("Êtes-vous sûr.es ?");
+        alert.showAndWait();
+
+        ButtonType result = alert.getResult();
+        return result != null && result == ButtonType.YES; //si l'user ferme la fenetre sans rien choisir
+        }
+
+
+    private static void voirPreview(Voyage voyage, Stage ownerStage, boolean aDroite) {
+        
         Stage apercu = new Stage();
         apercu.setTitle(voyage.fileName);
 
-        VBox fond = new VBox(); 
+        VBox fond = new VBox();
         fond.setStyle("-fx-background-color: linear-gradient(to top, #3E6887, #3E6887, #5698C8);");
-        
+
         Label titre = new Label(voyage.fileName);
-        Label infos = new Label("Taille fichier : " + voyage.tailleFichier + " Ko");
-        fond.getChildren().addAll(titre, infos);
+        Label infos = new Label("Taille fichier : " + voyage.nbLigne + " Ko");
         titre.setStyle("-fx-text-fill: #FFF3B0; -fx-font-weight: bolder; -fx-font-size: 24px;");
         infos.setStyle("-fx-text-fill:rgb(255, 255, 255); -fx-font-size: 18px;");
+        fond.getChildren().addAll(titre, infos);
 
-        //TODO rajouter values de hashmap
-
-        Scene scene = new Scene(new VBox(fond), 400, 600);
+        Scene scene = new Scene(fond, 400, 600);
         apercu.setScene(scene);
 
-         if (aDroite) {
-            apercu.setX(primaryStageRef.getX() + primaryStageRef.getWidth() + 10);
+        if (aDroite) {
+            apercu.setX(ownerStage.getX() + ownerStage.getWidth() + 10);
         } else {
-            apercu.setX(primaryStageRef.getX() - 400 - 10);
+            apercu.setX(ownerStage.getX() - 400 - 10);
         }
-        apercu.setY(primaryStageRef.getY());
+        apercu.setY(ownerStage.getY());
         aDroite = !aDroite;
-        apercu.show();
-    }
 
-    public static void main(String[] args) {
-        launch(args);
+        apercu.show();
     }
 }
