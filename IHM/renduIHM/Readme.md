@@ -21,11 +21,11 @@ Les interfaces respectent les principes de [guidage de Scapin](https://lagrandeo
 
 La page d’**accueil** sert de portail vers _Appariement_ et _Historique_, organisés selon une hiérarchie visuelle claire. Elle a été ajoutée mi-projet pour ne pas alourdir visuellement l’interface d’appariement avec d'autres redirections vers des pages annexes.
 
-![Capture d'écran de la page d'accueil]()
+![Capture d'écran de la page d'accueil](../renduIHM/screenshots/accueil.png)
 
 L’**historique** présente une vue synthèse des sauvegardes (date de création, taille, pays, année), la suppression rapide est sécurisée par une confirmation en pop-up, par gestion d'erreur, évitant toute suppression accidentelle. La navigation est intuitive : retour au menu ou double-clic pour une visualisation dynamique des données. Un double-clic ouvrira une fenêtre de visualisation des données,
 
-![Capture d'écran de l'historique et apercus]()
+![Capture d'écran de l'historique et apercus](../renduIHM/screenshots/history.png)
 
 La **page d'appariement** constitue le cœur de l’application : toutes les fonctionnalités en découlent et s’y articulent. Nous avons consacré l’essentiel de nos efforts à faciliter sa prise en main et sa modularité. 
 Comme presque toutes les pages, celle-ci est responsive : elle s’adapte à la taille de la fenêtre et ajuste ses éléments pour que l’utilisateur·ice selon ses préférences.
@@ -35,8 +35,8 @@ La **fenêtre de restriction** permet de visualiser et d'ajouter / retirer des p
 
 La **fenêtre d'import** permet, comme son nom l'indique, de gérer les imports de *guest* et d'*host* depuis l'explorateur de fichier, ne montrant que les fichiers '.csv' . Notre idée initiale était d’extraire les données directement depuis les fichiers, mais nous y avons finalement renoncé. En effet, distinguer les fichiers importés de ceux initialement présents risquait de rendre l’utilisateur.ice confus.e. L'on y retrouve nos fichiers importés, leur taille, nom et date de création. Double-cliquer sur un fichier le déploie dans la fenêtre d'appariement ouverte à côté, le sélectionner et appuyer sur l'icône de poubelle le supprimera (uniquement de la liste d'import).
 
-![Capture d'écran de la page d'appariement et de ses fenêtres associées]()
-
+![Capture d'écran de la page d'appariement et de ses fenêtres associées](../renduIHM/screenshots/appariement_resctriction.png)
+![Capture d'écran de la page d'appariement et de ses fenêtres associées](../renduIHM/screenshots/appariement_import.png)
 La **page de pondération** fait suite à celle d'appariement et permet de visualiser les résultats obtenus. 
 Elle offre à l’utilisateur.ice la possibilité d’ajuster librement les poids des critères et d'obtenir la valeur de "favorabilité" du critère pour chaque paire. 
 Cet ajustement se fait par des sliders gradués pour chaque critère, étant un widget facile d'utilisation dont la représentation et l'expérience utilisateur 
@@ -44,7 +44,7 @@ Les cas défavorables sont mis en évidence par un feedback visuel (code couleur
 Cliquer sur le bouton calcul renvoie un chargement à l'utilisateur selon le principe de guidage des  [8 critères ergonomiques de Scapin & Bastien](https://lagrandeourse.design/blog/ux-research/les-criteres-heuristiques-de-bastien-scapin/) consistant à donner des indications claires sur ce qu’il se passe après une action, dans ce cas là, le lancement du calcul. 
 L'on peut également exporter ces données dans nos fichiers (ouvrant l'explorateur) via l'icône explicite à son effigie, revenir au menu ou à l'appariement.
 
-![Capture d'écran de la page de gestion de pondération]()
+![Capture d'écran de la page de gestion de pondération](../renduIHM/screenshots/ponderer.png)
   
 
 # Justification contributions
@@ -98,3 +98,4 @@ Le travail a été réparti équitablement, sur nos rythmes et méthodologie res
 # Présentation Vidéo
 
   ### Vidéo de présentation de notre projet conforme aux [exigences](https://gitlab.univ-lille.fr/gery.casiez/videomaker) destinée aux recruteur.ices.
+![vidéo présentation](../../IHM/video/videoPROCESSED.mp4)
