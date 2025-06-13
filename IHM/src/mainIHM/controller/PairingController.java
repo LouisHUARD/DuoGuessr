@@ -15,6 +15,7 @@ import javafx.scene.control.ListView;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import main.ImportExport;
+import main.Pair;
 import mainIHM.SceneManager;
 
 
@@ -46,43 +47,37 @@ public class PairingController {
 
         private ListeController listeController=SceneManager.getController("Liste");
 
+        private static ImportExport ie=new ImportExport();
+
 
         public void initialize() {
                 System.out.println("Initialisation...");
-                ImportExport ie=new ImportExport();
-            //    String importPath=System.getProperty("user.dir")+File.separator+"demo"+File.separator+"src"+File.separator+"main"+File.separator+"java"+File.separator+"test"+File.separator+"guests.csv";
-               // PairingController.guestImportPath = System.getProperty("user.dir") + File.separator + "res" + File.separator + "imports" + File.separator + "guests.csv";
                 PairingController.guestImportPath="guests.csv"; 
                 PairingController.hostImportPath="hosts.csv";
-                //System.out.println(System.getProperty("user.dir") + File.separator + "res" + File.separator + "imports" + File.separator + "guests.csv");
-                //System.out.println("/home/infoetu/ulysse.petillon.etu/B2/res/imports/guests.csv");
                 guests.addAll(AdolescentPlus.expandAdolescents(ie.importAdolescents(guestImportPath)));
-                // System.out.println(ie.importAdolescents(guestImportPath));
                 hosts.addAll(AdolescentPlus.expandAdolescents(ie.importAdolescents(hostImportPath)));
                 System.out.println(hosts);
-                // String guestStr = "";
-                // String hostStr = "";
 
-                // for (AdolescentPlus a: guests) {
-                //         guestStr += a.toString() + "\n";
-                // }
-
-                // for (AdolescentPlus a: hosts) {
-                //         hostStr += a.toString() + "\n";
-                // }
                 infoGuest.setText("");
                 infoHost.setText("");
 
                 listeGuest.setItems(guests);
                 listeHost.setItems(hosts);
                 
-                // listeHost.getItems().addAll(FXCollections.observableArrayList(hosts));  
-
                 listeGuest.getSelectionModel().getSelectedItems().addListener(new ChangeListAdoGuest());
                 listeHost.getSelectionModel().getSelectedItems().addListener(new ChangeListAdoHost());
                 
-
                 System.out.println(this.listeController);
+        }
+
+        public static void reloadGuests(){
+                guests.clear();
+                guests.addAll(AdolescentPlus.expandAdolescents(ie.importAdolescents(guestImportPath)));
+        }
+
+        public static void reloadHosts(){
+                hosts.clear();
+                hosts.addAll(AdolescentPlus.expandAdolescents(ie.importAdolescents(hostImportPath)));
         }
    
         class ChangeListAdoGuest implements ListChangeListener<AdolescentPlus> {
@@ -92,6 +87,7 @@ public class PairingController {
                         selectedGuest=selected;
                         System.out.println(selectedGuest.toStringName());
                         listeController.setLabelSelecText(selectedGuest.toStringName());
+                        listeController.setListeEnnemies(selected);
                 }
         }
         class ChangeListAdoHost implements ListChangeListener<AdolescentPlus>{
@@ -108,6 +104,7 @@ public class PairingController {
                 if((selectedGuest.getPresetPaired()==null)&&(selectedHost.getPresetPaired()==null)){
                         selectedGuest.setPresetPaired(selectedHost);
                         selectedHost.setPresetPaired(selectedGuest);
+                        ListeController.pairs.add(new Pair(selectedGuest, selectedHost));
                 }
         }
         public void addForbidden(ActionEvent event){
@@ -166,23 +163,7 @@ public class PairingController {
         }
 
         public void afficherListe(ActionEvent event){
-                // try{
-                //         FXMLLoader loader=new FXMLLoader(getClass().getResource("../../fxml/liste.fxml"));
-                //         Parent root=loader.load();
 
-                //         Stage stage=new Stage();
-                //         stage.setTitle("Infos");
-                //         Scene scene=new Scene(root);
-                //         stage.initModality(Modality.NONE);
-                //         stage.setResizable(true);
-                //         stage.setScene(scene);
-                //         stage.show();
-
-                // }catch(Exception e){
-                //         e.printStackTrace();
-                //         System.out.println(e.getMessage());
-                //         System.out.println("Impossible de trouver le fichier XML");
-                // }
                 Stage stage=new Stage();
                 stage.setTitle(guestImportPath);
                 stage.setTitle("Restrictions");

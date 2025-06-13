@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mainIHM.controller.ImportController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mainIHM.controller.ImportController">
    <children>
       <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="300.0" prefWidth="500.0" style="-fx-background-color: #5C8BAD;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
@@ -29,7 +29,7 @@
                         </Label>
                         <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: white;">
                            <children>
-                              <ListView fx:id="guestListView" prefHeight="145.0" prefWidth="250.0" style="-fx-border-color: white;" />
+                              <ListView fx:id="guestListView" onMouseClicked="#setGuestPath" prefHeight="145.0" prefWidth="250.0" style="-fx-border-color: white;" />
                               <HBox alignment="BOTTOM_RIGHT" prefHeight="44.0" prefWidth="250.0">
                                  <children>
                                     <Button fx:id="parcourirGuest" mnemonicParsing="false" onAction="#onParcourirGuest" style="-fx-background-color: #EFEFEF; -fx-border-color: black;" text="Parcourir">
@@ -70,7 +70,7 @@
                         </Label>
                         <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: white;">
                            <children>
-                              <ListView fx:id="hostListView" prefHeight="145.0" prefWidth="250.0" style="-fx-border-color: white;" />
+                              <ListView fx:id="hostListView" onMouseClicked="#setHostPath" prefHeight="145.0" prefWidth="250.0" style="-fx-border-color: white;" />
                               <HBox alignment="BOTTOM_RIGHT" prefHeight="44.0" prefWidth="250.0">
                                  <children>
                                     <Button fx:id="parcourirHostButton" mnemonicParsing="false" onAction="#onParcourirHost" style="-fx-background-color: #EFEFEF; -fx-border-color: black;" text="Parcourir">

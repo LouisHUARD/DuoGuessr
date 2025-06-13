@@ -2,6 +2,7 @@ package mainIHM.controller;
 
 import extensionPOO.AdolescentPlus;
 import javafx.beans.Observable;
+import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -21,14 +22,16 @@ public class ListeController {
     @FXML
     public Label labelSelec;
 
-    public static ObservableList<Pair> pairs;
+    public static ObservableList<Pair> pairs=FXCollections.observableArrayList();
 
-    public static ObservableList<AdolescentPlus> ennemyList;
+    public static ObservableList<AdolescentPlus> ennemyList=FXCollections.observableArrayList();
 
-    private static AdolescentPlus selected;
+    private AdolescentPlus selected;
 
     public void initialize(){
-        this.setLabelSelecText("test");
+        listesPaires.setItems(pairs);
+        listesEnnemies.setItems(ennemyList);
+
 
         // if(PairingController.selectedGuest!=null){
         //     labelSelec.setText(PairingController.selectedGuest.toStringName());
@@ -38,7 +41,15 @@ public class ListeController {
 
     public void setLabelSelecText(String text) {
         if (labelSelec != null) {
-            labelSelec.setText(text);
+            labelSelec.setText("Sélection : "+text);
+        }
+    }
+    public void setListeEnnemies(AdolescentPlus selected){
+        ListeController.ennemyList.clear();
+        this.selected=selected;
+        System.out.println(selected.getForbiddenFromPaired());
+        if(selected.getForbiddenFromPaired()!=null){
+            ListeController.ennemyList.addAll(selected.getForbiddenFromPaired());
         }
     }
 

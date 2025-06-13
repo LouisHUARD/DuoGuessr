@@ -15,7 +15,7 @@ public class AdolescentPlus extends Adolescent{
     public AdolescentPlus(String lastname, String forename, String gender, String BIRTHDATE, String BIRTHCOUNTRY, HashMap<Criterion, String> criteria){
         super(lastname, forename, gender, BIRTHDATE, BIRTHCOUNTRY, criteria);
         this.presetPaired=null;
-        this.forbiddenFromPaired=null;
+        this.forbiddenFromPaired=new ArrayList<>();
     }
 
     public void addForbidden(AdolescentPlus ado){
