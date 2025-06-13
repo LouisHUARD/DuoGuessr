@@ -28,16 +28,17 @@ public class ImportExport {
     public static final String CSVDELIMITER=";";
     private static final int NBCOLUMNCSV=CSVColumns.getColumnsPreset().size();
 
-    private static HashMap<Criterion, String> defaultValuesFromCSV= ImportExport.importDefaultValues();
     private static boolean defaultExist = false;
+    private static HashMap<Criterion, String> defaultValuesFromCSV= ImportExport.importDefaultValues();
+
 
     private static HashMap<Criterion, String> importDefaultValues() { // importe correctement le csv MAIS ne fais rien du header pour le moment
         File f;
         HashMap<Criterion,String> tmpHashMap = new HashMap<>();
         if (new File(PATH + "default.csv").exists()) {
             f = new File(PATH + "default.csv");
-
             ImportExport.defaultExist = true;
+
             try (Scanner scanner = new Scanner(f);) {
                 scanner.nextLine();
                 // for (String s: header) System.out.println(s);
@@ -51,6 +52,7 @@ public class ImportExport {
             }
         } else {
             System.out.println("fuck");
+            System.out.println(ImportExport.defaultExist);
         }
         return tmpHashMap;
     }
@@ -178,10 +180,13 @@ public class ImportExport {
                 }
             }
             catch(ExceptionCritereBoolean e){
+                System.out.println(ImportExport.defaultExist);
+
                 if (ImportExport.defaultExist)
                 // System.out.println(e.getMessage());                
                     criteria.put(c, ImportExport.defaultValuesFromCSV.get(c));
                 else {
+
                     System.out.print("replace values of " + c + " with : ");   
                     Scanner scanner = new Scanner(System.in);
                     criteria.put(c, scanner.nextLine());
@@ -244,7 +249,10 @@ public class ImportExport {
         // System.out.println(PATH);
         // System.out.println("D:\\Tri\\BUT Info\\SAE\\SAE POO\\B2\\res\\imports\\guests.csv");
         ImportExport impexp=new ImportExport();
+        System.out.println(ImportExport.defaultExist);
         ArrayList<Adolescent> guestsTest = impexp.importAdolescents("guests.csv"); //TODO Enlever le gender d'Adolescent pour ne garder que le critère ?
+        System.out.println(ImportExport.defaultExist);
+
         for(Adolescent a: guestsTest){
             System.out.println(a);
             System.out.println(a.getCriteria());

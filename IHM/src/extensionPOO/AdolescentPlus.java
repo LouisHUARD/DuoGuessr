@@ -3,7 +3,7 @@ package extensionPOO;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import main.Adolescent;
+import main.*;
 import main.enums.Criterion;
 
 
@@ -11,6 +11,10 @@ public class AdolescentPlus extends Adolescent{
     
     private AdolescentPlus presetPaired;
     private ArrayList<AdolescentPlus> forbiddenFromPaired;
+
+    private static double[][] matrixPoids = 
+    private final String PATHPOIDSCSV = ImportExport.getPath() + "poids.csv";
+    private final String PATHWEIGHTCSV = ImportExport.getPath() + "weight.csv";
 
     public AdolescentPlus(String lastname, String forename, String gender, String BIRTHDATE, String BIRTHCOUNTRY, HashMap<Criterion, String> criteria){
         super(lastname, forename, gender, BIRTHDATE, BIRTHCOUNTRY, criteria);
@@ -50,7 +54,14 @@ public class AdolescentPlus extends Adolescent{
     }
 
     public double compatibilityScore(AdolescentPlus host) {
-        double res = super.compatibilityScore(host);
+        //double res = super.compatibilityScore(host);
+        File f = new File(PATHPOIDSCSV)
+        
+        
+        
+        
+        
+        
         
         if(this.forbiddenFromPaired.contains(host)){
             res+=Double.MAX_VALUE;
