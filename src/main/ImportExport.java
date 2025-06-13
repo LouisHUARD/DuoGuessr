@@ -39,7 +39,7 @@ public class ImportExport {
             File f = new File(PATH + "weight.csv");
             Scanner scanner = new Scanner(f);
             scanner.nextLine();
-            weightValues.put("HOBBIES", Double.valueOf(scanner.nextLine().split(CSVDELIMITER)[1]));
+            weightValues.put("HOBBIES", (-1) * Double.valueOf(scanner.nextLine().split(CSVDELIMITER)[1]));
             weightValues.put("HISTORY", Double.valueOf(scanner.nextLine().split(CSVDELIMITER)[1]));
             weightValues.put("GENDER", Double.valueOf(scanner.nextLine().split(CSVDELIMITER)[1]));
             weightValues.put("FOOD", Double.valueOf(scanner.nextLine().split(CSVDELIMITER)[1]));

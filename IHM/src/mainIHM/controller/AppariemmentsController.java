@@ -123,31 +123,26 @@ public class AppariemmentsController {
         updateCriteriaLabel();
 
         hobbiesSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
-            writeSlidersValuesToFile();
             updateCriteriaLabel();
             AdolescentPlus.fetchNewWeights();
         });
 
         historySlider.valueProperty().addListener((observable, oldValue, newValue) -> {
-            writeSlidersValuesToFile();
             updateCriteriaLabel();
             AdolescentPlus.fetchNewWeights();
         });
 
         genderSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
-            writeSlidersValuesToFile();
             updateCriteriaLabel();
             AdolescentPlus.fetchNewWeights();
         });
 
         foodSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
-            writeSlidersValuesToFile();
             updateCriteriaLabel();
             AdolescentPlus.fetchNewWeights();
         });
 
         allergiesSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
-            writeSlidersValuesToFile();
             updateCriteriaLabel();
             AdolescentPlus.fetchNewWeights();
         });
@@ -217,7 +212,7 @@ public class AppariemmentsController {
     }
 
     public void pressedButtonCalcul(ActionEvent event) throws InterruptedException, IOException {
-        getSlidersValuesFromFile();
+        writeSlidersValuesToFile();
         pairListView.getItems().clear();
         // Afficher le GIF de chargement le temps du calcul
         chargementImageView.setVisible(true);
