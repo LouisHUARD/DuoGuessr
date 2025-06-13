@@ -159,6 +159,7 @@ public class Main {
     }
 
     public static void main(String[] args){
+        // Pour vérifier le bon fonctionnement de la Serialization, il est possible de supprimer le fichier historique.ser, mais il faut faire un run du main avec un save avant de load.
         // Initialisation
         Pair[][] pairMatrix;
         double[][] matrixScore;

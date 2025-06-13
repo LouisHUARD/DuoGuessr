@@ -1,6 +1,6 @@
 <mxfile host="65bd71144e">
     <diagram id="e_XJBL3EkNcr88k8bvnq" name="Page-1">
-        <mxGraphModel dx="2365" dy="1580" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+        <mxGraphModel dx="2099" dy="1426" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
             <root>
                 <mxCell id="0"/>
                 <mxCell id="1" parent="0"/>
@@ -18,7 +18,7 @@
                 <mxCell id="12" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="9" vertex="1">
                     <mxGeometry y="215" width="400" height="310" as="geometry"/>
                 </mxCell>
-                <mxCell id="13" value="&lt;div&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;+ Adolescent(String, String, String, String, String, HashMap&amp;lt;Criterion,String&amp;gt;)&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;font color=&quot;#000000&quot;&gt;&lt;div style=&quot;color: rgb(63, 63, 63);&quot;&gt;+ isCoherent() : boolean&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font color=&quot;#000000&quot;&gt;+ compatibilityScore (Adolescent) : double&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font color=&quot;#000000&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;- genderCriteria (double[], Adolescent)&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-family: monospace; font-size: 0px; text-align: start; text-wrap-mode: nowrap;&quot;&gt;%3CmxGraphModel%3E%3Croot%3E%3CmxCell%20id%3D%220%22%2F%3E%3CmxCell%20id%3D%221%22%20parent%3D%220%22%2F%3E%3CmxCell%20id%3D%222%22%20value%3D%22%22%20style%3D%22shape%3Dtable%3BstartSize%3D0%3Bcontainer%3D1%3Bcollapsible%3D0%3BchildLayout%3DtableLayout%3B%22%20vertex%3D%221%22%20parent%3D%221%22%3E%3CmxGeometry%20x%3D%22200%22%20y%3D%22240%22%20width%3D%22110%22%20height%3D%2240%22%20as%3D%22geometry%22%2F%3E%3C%2FmxCell%3E%3CmxCell%20id%3D%223%22%20value%3D%22%22%20style%3D%22shape%3DtableRow%3Bhorizontal%3D0%3BstartSize%3D0%3BswimlaneHead%3D0%3BswimlaneBody%3D0%3BstrokeColor%3Dinherit%3Btop%3D0%3Bleft%3D0%3Bbottom%3D0%3Bright%3D0%3Bcollapsible%3D0%3BdropTarget%3D0%3BfillColor%3Dnone%3Bpoints%3D%5B%5B0%2C0.5%5D%2C%5B1%2C0.5%5D%5D%3BportConstraint%3Deastwest%3B%22%20vertex%3D%221%22%20parent%3D%222%22%3E%3CmxGeometry%20width%3D%22110%22%20height%3D%2240%22%20as%3D%22geometry%22%2F%3E%3C%2FmxCell%3E%3CmxCell%20id%3D%224%22%20value%3D%22%22%20style%3D%22shape%3DpartialRectangle%3Bhtml%3D1%3BwhiteSpace%3Dwrap%3Bconnectable%3D0%3BstrokeColor%3Dinherit%3Boverflow%3Dhidden%3BfillColor%3Dnone%3Btop%3D0%3Bleft%3D0%3Bbottom%3D0%3Bright%3D0%3BpointerEvents%3D1%3B%22%20vertex%3D%221%22%20parent%3D%223%22%3E%3CmxGeometry%20width%3D%22110%22%20height%3D%2240%22%20as%3D%22geometry%22%3E%3CmxRectangle%20width%3D%22110%22%20height%3D%2240%22%20as%3D%22alternateBounds%22%2F%3E%3C%2FmxGeometry%3E%3C%2FmxCell%3E%3C%2Froot%3E%3C%2FmxGraphModel%3E&lt;/span&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;- ageCriteria (double[], Adolescent)&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;- hobbyCriteria (double[], Adolescent)&lt;/div&gt;&lt;/div&gt;&lt;div&gt;- frenchConnection: double&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;- animalCriteria(Adolescent): doube&lt;/div&gt;&lt;div&gt;- foodCriteria(Adolescent): double&lt;/div&gt;&lt;div&gt;- historyCriteria(Adolescent): double&lt;/div&gt;&lt;div&gt;+ toString() : String&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;+ compareTo(Adolescent): int&lt;/span&gt;&lt;/div&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" parent="12" vertex="1">
+                <mxCell id="13" value="&lt;div&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;+ Adolescent(String, String, String, String, String, HashMap&amp;lt;Criterion,String&amp;gt;)&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;font color=&quot;#000000&quot;&gt;&lt;div style=&quot;color: rgb(63, 63, 63);&quot;&gt;+ isCoherent() : boolean&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font color=&quot;#000000&quot;&gt;+ compatibilityScore (Adolescent) : double&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font color=&quot;#000000&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;- genderCriteria (double[], Adolescent)&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-family: monospace; font-size: 0px; text-align: start; text-wrap-mode: nowrap;&quot;&gt;%3CmxGraphModel%3E%3Croot%3E%3CmxCell%20id%3D%220%22%2F%3E%3CmxCell%20id%3D%221%22%20parent%3D%220%22%2F%3E%3CmxCell%20id%3D%222%22%20value%3D%22%22%20style%3D%22shape%3Dtable%3BstartSize%3D0%3Bcontainer%3D1%3Bcollapsible%3D0%3BchildLayout%3DtableLayout%3B%22%20vertex%3D%221%22%20parent%3D%221%22%3E%3CmxGeometry%20x%3D%22200%22%20y%3D%22240%22%20width%3D%22110%22%20height%3D%2240%22%20as%3D%22geometry%22%2F%3E%3C%2FmxCell%3E%3CmxCell%20id%3D%223%22%20value%3D%22%22%20style%3D%22shape%3DtableRow%3Bhorizontal%3D0%3BstartSize%3D0%3BswimlaneHead%3D0%3BswimlaneBody%3D0%3BstrokeColor%3Dinherit%3Btop%3D0%3Bleft%3D0%3Bbottom%3D0%3Bright%3D0%3Bcollapsible%3D0%3BdropTarget%3D0%3BfillColor%3Dnone%3Bpoints%3D%5B%5B0%2C0.5%5D%2C%5B1%2C0.5%5D%5D%3BportConstraint%3Deastwest%3B%22%20vertex%3D%221%22%20parent%3D%222%22%3E%3CmxGeometry%20width%3D%22110%22%20height%3D%2240%22%20as%3D%22geometry%22%2F%3E%3C%2FmxCell%3E%3CmxCell%20id%3D%224%22%20value%3D%22%22%20style%3D%22shape%3DpartialRectangle%3Bhtml%3D1%3BwhiteSpace%3Dwrap%3Bconnectable%3D0%3BstrokeColor%3Dinherit%3Boverflow%3Dhidden%3BfillColor%3Dnone%3Btop%3D0%3Bleft%3D0%3Bbottom%3D0%3Bright%3D0%3BpointerEvents%3D1%3B%22%20vertex%3D%221%22%20parent%3D%223%22%3E%3CmxGeometry%20width%3D%22110%22%20height%3D%2240%22%20as%3D%22geometry%22%3E%3CmxRectangle%20width%3D%22110%22%20height%3D%2240%22%20as%3D%22alternateBounds%22%2F%3E%3C%2FmxGeometry%3E%3C%2FmxCell%3E%3C%2Froot%3E%3C%2FmxGraphModel%3E&lt;/span&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;- ageCriteria (double[], Adolescent)&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;- hobbyCriteria (double[], Adolescent)&lt;/div&gt;&lt;/div&gt;&lt;div&gt;- frenchConnection: double&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;- animalCriteria(Adolescent): doube&lt;/div&gt;&lt;div&gt;- foodCriteria(Adolescent): double&lt;/div&gt;&lt;div&gt;- historyCriteria(Adolescent): double&lt;/div&gt;&lt;div&gt;+ toString() : String&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(0, 0, 0);&quot;&gt;+ compareTo(Adolescent): int&lt;/span&gt;&lt;/div&gt;&lt;div&gt;+ toSringLong() : String&lt;/div&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" parent="12" vertex="1">
                     <mxGeometry width="400" height="310" as="geometry">
                         <mxRectangle width="400" height="310" as="alternateBounds"/>
                     </mxGeometry>
@@ -52,7 +52,7 @@
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
                 <mxCell id="32" value="Pairing" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;" parent="1" vertex="1">
-                    <mxGeometry x="-170" y="-300" width="260" height="160" as="geometry"/>
+                    <mxGeometry x="-170" y="-265" width="260" height="160" as="geometry"/>
                 </mxCell>
                 <mxCell id="33" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="32" vertex="1">
                     <mxGeometry y="30" width="260" height="65" as="geometry"/>
@@ -77,7 +77,7 @@
                     <mxGeometry x="-100" y="80" width="60" height="30" as="geometry"/>
                 </mxCell>
                 <mxCell id="53" value="- pairs&lt;div&gt;&lt;br&gt;&lt;/div&gt;" style="text;strokeColor=none;align=center;fillColor=none;html=1;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
-                    <mxGeometry x="-110" y="-125" width="60" height="30" as="geometry"/>
+                    <mxGeometry x="-130" y="-105" width="60" height="30" as="geometry"/>
                 </mxCell>
                 <mxCell id="67" value="&lt;span style=&quot;color: rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(251, 251, 251); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;&quot;&gt;0..8&lt;/span&gt;" style="text;whiteSpace=wrap;html=1;" parent="1" vertex="1">
                     <mxGeometry x="170" y="260" width="50" height="40" as="geometry"/>
@@ -91,7 +91,7 @@
                 <mxCell id="73" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="72" vertex="1">
                     <mxGeometry y="30" width="260" height="70" as="geometry"/>
                 </mxCell>
-                <mxCell id="74" value="- score : double&lt;div&gt;- guest: Adolescent&lt;/div&gt;&lt;div&gt;- host: Adolescent&lt;/div&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" parent="73" vertex="1">
+                <mxCell id="74" value="- score : double&lt;div&gt;# guest: Adolescent&lt;/div&gt;&lt;div&gt;# host: Adolescent&lt;/div&gt;&lt;div&gt;- valeurCriterion : HashMap&amp;lt;String, Double&amp;gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" parent="73" vertex="1">
                     <mxGeometry width="260" height="70" as="geometry">
                         <mxRectangle width="260" height="70" as="alternateBounds"/>
                     </mxGeometry>
@@ -99,7 +99,7 @@
                 <mxCell id="75" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="72" vertex="1">
                     <mxGeometry y="100" width="260" height="70" as="geometry"/>
                 </mxCell>
-                <mxCell id="76" value="+ Pair(double ,Adolescent, Adolescent)&lt;div&gt;+ Pair(Adolescent, Adolescent)&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" parent="75" vertex="1">
+                <mxCell id="76" value="+ Pair(double ,Adolescent, Adolescent)&lt;div&gt;+ Pair(Adolescent, Adolescent)&lt;/div&gt;&lt;div&gt;+ Pair(AdolescentPlus, AdolescentPlus)&lt;/div&gt;&lt;div&gt;+ toStringNoScore() : String&lt;/div&gt;&lt;div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;/div&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" parent="75" vertex="1">
                     <mxGeometry width="260" height="70" as="geometry">
                         <mxRectangle width="260" height="70" as="alternateBounds"/>
                     </mxGeometry>
@@ -110,7 +110,7 @@
                 <mxCell id="78" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="77" vertex="1">
                     <mxGeometry y="30" width="240" height="65" as="geometry"/>
                 </mxCell>
-                <mxCell id="79" value="+ poidsCritères : double[ ][ ]&lt;div&gt;+ countryList : String[ ][ ]&lt;/div&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" parent="78" vertex="1">
+                <mxCell id="79" value="+ poidsCritères : double[ ][ ]&lt;div&gt;&lt;u&gt;+ baseValue : double&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;+ ageDiff : double&lt;/u&gt;&lt;/div&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" parent="78" vertex="1">
                     <mxGeometry width="240" height="65" as="geometry">
                         <mxRectangle width="240" height="65" as="alternateBounds"/>
                     </mxGeometry>
@@ -130,7 +130,7 @@
                     <mxGeometry x="-30" y="102.5" width="40" height="40" as="geometry"/>
                 </mxCell>
                 <mxCell id="88" value="&lt;span style=&quot;color: rgb(63, 63, 63); font-family: Helvetica; font-size: 12px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(251, 251, 251); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; display: inline !important; float: none;&quot;&gt;0...*&lt;/span&gt;" style="text;whiteSpace=wrap;html=1;" parent="1" vertex="1">
-                    <mxGeometry x="-35" y="-130" width="50" height="40" as="geometry"/>
+                    <mxGeometry x="-30" y="-110" width="50" height="40" as="geometry"/>
                 </mxCell>
                 <mxCell id="92" value="ExceptionCritere" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;" parent="1" vertex="1">
                     <mxGeometry x="-640" y="227.5" width="240" height="125" as="geometry"/>
@@ -165,7 +165,7 @@
                 <mxCell id="99" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="98" vertex="1">
                     <mxGeometry y="60" width="515" height="120" as="geometry"/>
                 </mxCell>
-                <mxCell id="100" value="+ Main()&lt;div&gt;+ makeAPairingMatrix(ArrayList&amp;lt;Adolescent, ArrayList&amp;lt;Adolescent&amp;gt;): Pair[ ][&amp;nbsp;&lt;span style=&quot;background-color: transparent;&quot;&gt;]&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;- getTheScoreMatrix(Pair[ ][ ]): double[ ][&amp;nbsp;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;+ removeBFFs(ArrayList&amp;lt;Adolescent&amp;gt;, ArrayList&amp;lt;Adolescent&amp;gt;) : ArrayList&amp;lt;Pair&amp;gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;+ createdPairingList(ArrayList&amp;lt;Adolescent&amp;gt;, ArrayList&amp;lt;Adolescent&amp;gt;): ArrayList&amp;lt;Pair&amp;gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;+ affichageMatrice(double[ ][ ]) : void&lt;/span&gt;&lt;/div&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" parent="99" vertex="1">
+                <mxCell id="100" value="+ Main()&lt;div&gt;+ makeAPairingMatrix(ArrayList&amp;lt;Adolescent, ArrayList&amp;lt;Adolescent&amp;gt;): Pair[ ][&amp;nbsp;&lt;span style=&quot;background-color: transparent;&quot;&gt;]&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;- getTheScoreMatrix(Pair[ ][ ]): double[ ][&amp;nbsp;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;+ removeBFFs(ArrayList&amp;lt;Adolescent&amp;gt;, ArrayList&amp;lt;Adolescent&amp;gt;) : ArrayList&amp;lt;Pair&amp;gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;+ createdPairingList(ArrayList&amp;lt;Adolescent&amp;gt;, ArrayList&amp;lt;Adolescent&amp;gt;): ArrayList&amp;lt;Pair&amp;gt;&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent;&quot;&gt;+ affichageMatrice(double[ ][ ]) : void&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;+ main(String[ ]) : void&lt;/u&gt;&lt;/div&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" parent="99" vertex="1">
                     <mxGeometry width="515" height="120" as="geometry">
                         <mxRectangle width="515" height="120" as="alternateBounds"/>
                     </mxGeometry>
@@ -247,22 +247,22 @@
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="132" value="ImportExport" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;" parent="1" vertex="1">
-                    <mxGeometry x="-800" y="-97" width="300" height="287" as="geometry"/>
+                    <mxGeometry x="-820" y="-110" width="310" height="306" as="geometry"/>
                 </mxCell>
                 <mxCell id="133" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="132" vertex="1">
-                    <mxGeometry y="30" width="300" height="120" as="geometry"/>
+                    <mxGeometry y="30" width="310" height="143" as="geometry"/>
                 </mxCell>
-                <mxCell id="134" value="&lt;u&gt;- PATH: String&lt;/u&gt;&lt;div&gt;- SAVEPATH: String&lt;/div&gt;&lt;div&gt;- IMPORTPATH: String&lt;/div&gt;&lt;div&gt;- COLUMNPRESET: ArrayList&amp;lt;String&amp;gt;&lt;/div&gt;&lt;div&gt;- COLUMNNUMBER: int&lt;/div&gt;&lt;div&gt;+ &lt;u&gt;CSVDELIMITER: String&lt;/u&gt;&lt;/div&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" parent="133" vertex="1">
-                    <mxGeometry width="300" height="120" as="geometry">
-                        <mxRectangle width="300" height="120" as="alternateBounds"/>
+                <mxCell id="134" value="&lt;u&gt;- PATH: String&lt;/u&gt;&lt;div&gt;- SAVEPATH: String&lt;/div&gt;&lt;div&gt;- IMPORTPATH: String&lt;/div&gt;&lt;div&gt;- COLUMNPRESET: ArrayList&amp;lt;String&amp;gt;&lt;/div&gt;&lt;div&gt;- COLUMNNUMBER: int&lt;/div&gt;&lt;div&gt;+ &lt;u&gt;CSVDELIMITER: String&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;- NBCOLUMNCSV: int&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;- defaultExists : boolean&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;- defaultValuesFromCSV : HashMap&amp;lt;Criterion, String&amp;gt;&lt;/u&gt;&lt;/div&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" parent="133" vertex="1">
+                    <mxGeometry width="310" height="143" as="geometry">
+                        <mxRectangle width="310" height="143" as="alternateBounds"/>
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="135" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="132" vertex="1">
-                    <mxGeometry y="150" width="300" height="137" as="geometry"/>
+                    <mxGeometry y="173" width="310" height="133" as="geometry"/>
                 </mxCell>
-                <mxCell id="136" value="+ importAdolescents(String): ArrayList&amp;lt;Adolescent&amp;gt;&lt;div&gt;+ exportPairing(Pairing): void&lt;/div&gt;&lt;div&gt;- getHeader(Scanner): String&lt;/div&gt;&lt;div&gt;- headerIdx(String[ ]): int[ ]&lt;/div&gt;&lt;div&gt;- headerIdx(String[ ]): String[ ]&lt;/div&gt;&lt;div&gt;+ logicalCriteria(HashMap&amp;lt;Criterion, String&amp;gt;)&lt;/div&gt;&lt;div&gt;+ logicalCrtierion(Criterion, String): boolean&lt;/div&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" parent="135" vertex="1">
-                    <mxGeometry width="300" height="137" as="geometry">
-                        <mxRectangle width="300" height="137" as="alternateBounds"/>
+                <mxCell id="136" value="+ importAdolescents(String): ArrayList&amp;lt;Adolescent&amp;gt;&lt;div&gt;+ exportPairing(Pairing): void&lt;/div&gt;&lt;div&gt;- getHeader(Scanner): String&lt;/div&gt;&lt;div&gt;- headerIdx(String[ ]): int[ ]&lt;/div&gt;&lt;div&gt;- headerIdx(String[ ]): String[ ]&lt;/div&gt;&lt;div&gt;+ logicalCriteria(HashMap&amp;lt;Criterion, String&amp;gt;)&lt;/div&gt;&lt;div&gt;+ logicalCrtierion(Criterion, String): boolean&lt;/div&gt;&lt;div&gt;&lt;u&gt;+ impotWeightValues() : HashMap&amp;lt;Criterion, String&amp;gt;&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;- importDefaultValues() : HashMap&amp;lt;Criterion, String&amp;gt;&lt;/u&gt;&lt;/div&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" parent="135" vertex="1">
+                    <mxGeometry width="310" height="133" as="geometry">
+                        <mxRectangle width="310" height="133" as="alternateBounds"/>
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="138" value="InvalidStructureException" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;" parent="1" vertex="1">
@@ -285,22 +285,22 @@
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="143" value="Validation" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;" parent="1" vertex="1">
-                    <mxGeometry x="-450" y="-176" width="240" height="132" as="geometry"/>
+                    <mxGeometry x="-490" y="-200" width="280" height="156" as="geometry"/>
                 </mxCell>
                 <mxCell id="144" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="143" vertex="1">
-                    <mxGeometry y="30" width="240" height="70" as="geometry"/>
+                    <mxGeometry y="30" width="280" height="30" as="geometry"/>
                 </mxCell>
-                <mxCell id="145" value="&lt;u&gt;+ NBCOLUMN: int&lt;/u&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" parent="144" vertex="1">
-                    <mxGeometry width="240" height="70" as="geometry">
-                        <mxRectangle width="240" height="70" as="alternateBounds"/>
+                <mxCell id="145" value="" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" parent="144" vertex="1">
+                    <mxGeometry width="280" height="30" as="geometry">
+                        <mxRectangle width="280" height="30" as="alternateBounds"/>
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="146" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="143" vertex="1">
-                    <mxGeometry y="100" width="240" height="32" as="geometry"/>
+                    <mxGeometry y="60" width="280" height="96" as="geometry"/>
                 </mxCell>
-                <mxCell id="147" value="checkFile(String): boolean" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" parent="146" vertex="1">
-                    <mxGeometry width="240" height="32" as="geometry">
-                        <mxRectangle width="240" height="32" as="alternateBounds"/>
+                <mxCell id="147" value="&lt;u&gt;+ checkFile(String, int, ArrayList&amp;lt;String&amp;gt;): boolean&lt;/u&gt;&lt;div&gt;&lt;u&gt;+ checkFile(String, int, ArrayList&amp;lt;String&amp;gt;, int): boolean&lt;/u&gt;&lt;u&gt;&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;+ checkFileCriterionWeight(String, int, ArrayList&amp;lt;String, int) : boolean&lt;/u&gt;&lt;/div&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" parent="146" vertex="1">
+                    <mxGeometry width="280" height="96" as="geometry">
+                        <mxRectangle width="280" height="96" as="alternateBounds"/>
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="148" value="Comparable&lt;Adolescent&gt;" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;" parent="1" vertex="1">
@@ -332,22 +332,22 @@
                     <mxGeometry relative="1" as="geometry"/>
                 </mxCell>
                 <mxCell id="169" value="Historique" style="shape=table;startSize=10;container=1;collapsible=0;childLayout=tableLayout;" parent="1" vertex="1">
-                    <mxGeometry x="-160" y="-450" width="240" height="110" as="geometry"/>
+                    <mxGeometry x="-160" y="-450" width="240" height="160" as="geometry"/>
                 </mxCell>
                 <mxCell id="170" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="169" vertex="1">
-                    <mxGeometry y="10" width="240" height="33" as="geometry"/>
+                    <mxGeometry y="10" width="240" height="71" as="geometry"/>
                 </mxCell>
-                <mxCell id="171" value="- ID : int&lt;div&gt;- &lt;u&gt;PATH&lt;/u&gt; : String&lt;/div&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" parent="170" vertex="1">
-                    <mxGeometry width="240" height="33" as="geometry">
-                        <mxRectangle width="240" height="33" as="alternateBounds"/>
+                <mxCell id="171" value="- ID : int&lt;div&gt;- &lt;u&gt;path&lt;/u&gt;&amp;nbsp;: String&lt;/div&gt;&lt;div&gt;+ historic : HashMap&amp;lt;Integer, ArrayList&amp;lt;Pairing&amp;gt;&amp;gt;&lt;/div&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" parent="170" vertex="1">
+                    <mxGeometry width="240" height="71" as="geometry">
+                        <mxRectangle width="240" height="71" as="alternateBounds"/>
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="172" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" parent="169" vertex="1">
-                    <mxGeometry y="43" width="240" height="67" as="geometry"/>
+                    <mxGeometry y="81" width="240" height="79" as="geometry"/>
                 </mxCell>
                 <mxCell id="173" value="+ Historique()&lt;div&gt;+ saveHistoric : void&lt;/div&gt;&lt;div&gt;+ loadHistoric : Historique&lt;/div&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" parent="172" vertex="1">
-                    <mxGeometry width="240" height="67" as="geometry">
-                        <mxRectangle width="240" height="67" as="alternateBounds"/>
+                    <mxGeometry width="240" height="79" as="geometry">
+                        <mxRectangle width="240" height="79" as="alternateBounds"/>
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="175" value="Serializable" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;" parent="1" vertex="1">
@@ -376,10 +376,48 @@
                     </mxGeometry>
                 </mxCell>
                 <mxCell id="188" value="- historic" style="text;strokeColor=none;align=center;fillColor=none;html=1;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
-                    <mxGeometry x="-100" y="-340" width="60" height="30" as="geometry"/>
+                    <mxGeometry x="-120" y="-292" width="60" height="30" as="geometry"/>
                 </mxCell>
                 <mxCell id="189" value="0..*" style="text;strokeColor=none;align=center;fillColor=none;html=1;verticalAlign=middle;whiteSpace=wrap;rounded=0;" parent="1" vertex="1">
-                    <mxGeometry x="-45" y="-340" width="60" height="30" as="geometry"/>
+                    <mxGeometry x="-50" y="-292" width="60" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="196" value="Hungorithmm" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;" vertex="1" parent="1">
+                    <mxGeometry x="152.5" y="-330" width="410" height="230" as="geometry"/>
+                </mxCell>
+                <mxCell id="197" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="196">
+                    <mxGeometry y="30" width="410" height="150" as="geometry"/>
+                </mxCell>
+                <mxCell id="198" value="&lt;div&gt;- pairMatrix : double[ ][ ]&lt;/div&gt;&lt;div&gt;- coveredCols : ArrayLisr&amp;lt;Integer&amp;gt;&lt;/div&gt;&lt;div&gt;- coveredLines : ArrayList&amp;lt;Integer&amp;gt;&lt;/div&gt;&lt;div&gt;- colsBarrees : ArrayList&amp;lt;Integer&amp;gt;&lt;/div&gt;&lt;div&gt;- lignesBarres : ArrayList&amp;lt;Integer&amp;gt;&lt;/div&gt;&lt;div&gt;- colsMarquees : ArrayList&amp;lt;Integer&amp;gt;&lt;/div&gt;&lt;div&gt;- linesMarquees : ArrayList&amp;lt;Integer&amp;gt;&lt;/div&gt;&lt;div&gt;- nbZeroSelec : int&lt;/div&gt;&lt;div&gt;- zeroMatrix : int[ ][ ]&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="197">
+                    <mxGeometry width="410" height="150" as="geometry">
+                        <mxRectangle width="410" height="150" as="alternateBounds"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="199" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="196">
+                    <mxGeometry y="180" width="410" height="50" as="geometry"/>
+                </mxCell>
+                <mxCell id="200" value="+ Hungorithm(double[ ][ ])&lt;div&gt;+ &lt;u&gt;hungorithm(double[ ][ ]) : ArrayList&amp;lt;Integer&amp;gt;&lt;/u&gt;&lt;/div&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="199">
+                    <mxGeometry width="410" height="50" as="geometry">
+                        <mxRectangle width="410" height="50" as="alternateBounds"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="206" value="PoidsCriteres" style="shape=table;startSize=30;container=1;collapsible=0;childLayout=tableLayout;" vertex="1" parent="1">
+                    <mxGeometry x="155" y="-540" width="310" height="172" as="geometry"/>
+                </mxCell>
+                <mxCell id="207" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="206">
+                    <mxGeometry y="30" width="310" height="97" as="geometry"/>
+                </mxCell>
+                <mxCell id="208" value="&lt;u&gt;- KEYSET: ArrayList&amp;lt;String&amp;gt;&lt;/u&gt;&lt;div&gt;&lt;u&gt;- NBCOLUMNCSV : int&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;- VALIDCOLS : ArrayList&amp;lt;String&amp;gt;&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;- poids : HashMap&amp;lt;String, ArrayList&amp;lt;Integer&amp;gt;&amp;gt;&amp;nbsp;&lt;/u&gt;&lt;/div&gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="207">
+                    <mxGeometry width="310" height="97" as="geometry">
+                        <mxRectangle width="310" height="97" as="alternateBounds"/>
+                    </mxGeometry>
+                </mxCell>
+                <mxCell id="209" value="" style="shape=tableRow;horizontal=0;startSize=0;swimlaneHead=0;swimlaneBody=0;strokeColor=inherit;top=0;left=0;bottom=0;right=0;collapsible=0;dropTarget=0;fillColor=none;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" vertex="1" parent="206">
+                    <mxGeometry y="127" width="310" height="45" as="geometry"/>
+                </mxCell>
+                <mxCell id="210" value="- getPoids() : HashMap&amp;lt;String, ArrayList&amp;lt;Integer&amp;gt;&amp;gt;" style="shape=partialRectangle;html=1;whiteSpace=wrap;connectable=0;strokeColor=inherit;overflow=hidden;fillColor=none;top=0;left=0;bottom=0;right=0;pointerEvents=1;" vertex="1" parent="209">
+                    <mxGeometry width="310" height="45" as="geometry">
+                        <mxRectangle width="310" height="45" as="alternateBounds"/>
+                    </mxGeometry>
                 </mxCell>
             </root>
         </mxGraphModel>
