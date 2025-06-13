@@ -49,9 +49,10 @@ public class ImportExport {
         } catch (FileNotFoundException e) {
             e.printStackTrace();
         }
-        
+        System.out.println("Voila le resultat "+weightValues);
         return weightValues;
     }
+
     private static HashMap<Criterion, String> importDefaultValues() { // importe correctement le csv MAIS ne fais rien du header pour le moment
         File f;
         HashMap<Criterion,String> tmpHashMap = new HashMap<>();
@@ -114,7 +115,7 @@ public class ImportExport {
                 if(this.logicalCriteria(criteria)){//isCoherent => Laisser logicalCriteria sinon on a un problème
                     adolescents.add(new Adolescent(name, foreName, criteria.get(Criterion.GENDER), birthDate, country, criteria));
                 }//Sont passés les adolescents inCohérents !
-                System.out.println(criteria.get(Criterion.GENDER));
+                // System.out.println(criteria.get(Criterion.GENDER));
             }
             scan.close();
 
@@ -269,14 +270,12 @@ public class ImportExport {
         // System.out.println(PATH);
         // System.out.println("D:\\Tri\\BUT Info\\SAE\\SAE POO\\B2\\res\\imports\\guests.csv");
         ImportExport impexp=new ImportExport();
-        System.out.println(ImportExport.defaultExist);
         ArrayList<Adolescent> guestsTest = impexp.importAdolescents("guests.csv"); //TODO Enlever le gender d'Adolescent pour ne garder que le critère ?
-        System.out.println(ImportExport.defaultExist);
 
-        for(Adolescent a: guestsTest){
-            System.out.println(a);
-            System.out.println(a.getCriteria());
-        }
+        // for(Adolescent a: guestsTest){
+        //     System.out.println(a);
+        //     System.out.println(a.getCriteria());
+        // }
         // ArrayList<Adolescent> hostsTest = impexp.importAdolescents("hosts.csv");
         // for(Adolescent a: hostsTest){
         //     System.out.println(a);

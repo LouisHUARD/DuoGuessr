@@ -497,8 +497,8 @@ public class Adolescent implements Comparable<Adolescent>, Serializable{
 
     public double foodCriteria(Adolescent host){
         double fS=0.0;
-        System.out.println("Guest food : "+this.criteria.get(Criterion.GUEST_FOOD_CONSTRAINT));
-        System.out.println("Guest food");
+        // System.out.println("Guest food : "+this.criteria.get(Criterion.GUEST_FOOD_CONSTRAINT));
+        // System.out.println("Guest food");
         List<String> guestFood= Arrays.asList(this.criteria.get(Criterion.GUEST_FOOD_CONSTRAINT).replaceAll(" ", "").split(","));
 
         List<String> hostFood= Arrays.asList(host.criteria.get(Criterion.HOST_FOOD).replaceAll(" ", "").split(","));
@@ -515,8 +515,8 @@ public class Adolescent implements Comparable<Adolescent>, Serializable{
         double hisS=0.0;
         String guestHistory=this.getHistory();
         String hostHistory=host.getHistory();
-        System.out.println("guestHistory = "+guestHistory);
-        System.out.println("hostHistory = "+hostHistory);
+        // System.out.println("guestHistory = "+guestHistory);
+        // System.out.println("hostHistory = "+hostHistory);
 
 
         Adolescent guestLastPaired=this.getLastPaired();

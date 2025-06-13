@@ -7,7 +7,10 @@
 <?import javafx.scene.control.Slider?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
@@ -37,7 +40,7 @@
                         <Font size="15.0" />
                      </font></Label>
                   <Slider fx:id="hobbiesSlider" blockIncrement="1.0" majorTickUnit="5.0" max="5.0" minorTickCount="4" prefHeight="100.0" prefWidth="141.0" showTickMarks="true" value="1.0" />
-                  <Label fx:id="hobbiesLabel" text="Label" />
+                  <Label fx:id="hobbiesLabelSlider" text="Label" />
                </children>
             </HBox>
             <HBox prefHeight="34.0" prefWidth="300.0">
@@ -47,7 +50,7 @@
                         <Font size="15.0" />
                      </font></Label>
                   <Slider fx:id="historySlider" blockIncrement="1.0" majorTickUnit="5.0" max="5.0" minorTickCount="4" prefHeight="100.0" prefWidth="141.0" showTickMarks="true" value="2.0" />
-                  <Label fx:id="historyLabel" text="Label" />
+                  <Label fx:id="historyLabelSlider" text="Label" />
                </children>
             </HBox>
             <HBox prefHeight="34.0" prefWidth="300.0">
@@ -57,7 +60,7 @@
                         <Font size="15.0" />
                      </font></Label>
                   <Slider fx:id="genderSlider" blockIncrement="1.0" majorTickUnit="5.0" max="5.0" minorTickCount="4" prefHeight="100.0" prefWidth="141.0" showTickMarks="true" value="1.0" />
-                  <Label fx:id="genderLabel" text="Label" />
+                  <Label fx:id="genderLabelSlider" text="Label" />
                </children>
             </HBox>
             <HBox prefHeight="34.0" prefWidth="300.0">
@@ -67,7 +70,7 @@
                         <Font size="15.0" />
                      </font></Label>
                   <Slider fx:id="foodSlider" blockIncrement="1.0" majorTickUnit="5.0" max="5.0" minorTickCount="4" prefHeight="100.0" prefWidth="141.0" showTickMarks="true" value="1.0" />
-                  <Label fx:id="foodLabel" text="Label" />
+                  <Label fx:id="foodLabelSlider" text="Label" />
                </children>
             </HBox>
             <HBox prefHeight="34.0" prefWidth="300.0">
@@ -77,7 +80,7 @@
                         <Font size="15.0" />
                      </font></Label>
                   <Slider fx:id="allergiesSlider" blockIncrement="1.0" majorTickUnit="5.0" max="5.0" minorTickCount="4" prefHeight="100.0" prefWidth="141.0" showTickMarks="true" value="4.0" />
-                  <Label fx:id="allergiesLabel" text="Label" />
+                  <Label fx:id="allergiesLabelSlider" text="Label" />
                </children>
                <VBox.margin>
                   <Insets bottom="20.0" />
@@ -151,28 +154,32 @@
                   </Label>
                </children>
             </HBox>
-            <HBox prefHeight="100.0" prefWidth="200.0">
+            <GridPane prefHeight="69.0" prefWidth="301.0">
+              <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints maxHeight="25.963340666034615" minHeight="10.0" prefHeight="25.963340666034615" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="36.94499137796802" minHeight="4.9908694288519975" prefHeight="28.959337704024204" vgrow="SOMETIMES" />
+                <RowConstraints maxHeight="52.927877332904735" minHeight="8.981618600392892" prefHeight="17.969842629933908" vgrow="SOMETIMES" />
+              </rowConstraints>
                <children>
-                  <Label fx:id="criteriaLabel" prefHeight="240.0" prefWidth="280.0" text="Hobbies :  1  Allergies : 4&#10;History : &#9;2  Regime :  3&#10;Gender :  2">
-                     <HBox.margin>
-                        <Insets bottom="10.0" left="20.0" right="10.0" />
-                     </HBox.margin>
-                     <font>
-                        <Font size="20.0" />
-                     </font>
-                  </Label>
+                  <Label fx:id="hobbiesLabel" text="Label" />
+                  <Label fx:id="allergiesLabel" text="Label" GridPane.columnIndex="1" />
+                  <Label fx:id="historyLabel" text="Label" GridPane.rowIndex="1" />
+                  <Label fx:id="foodLabel" text="Label" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label fx:id="genderLabel" text="Label" GridPane.rowIndex="2" />
+                  <Label fx:id="ageLabel" text="Label" GridPane.columnIndex="1" GridPane.rowIndex="2" />
                </children>
-               <VBox.margin>
-                  <Insets top="10.0" />
-               </VBox.margin>
-            </HBox>
+            </GridPane>
             <Button fx:id="homeButton" mnemonicParsing="false" onAction="#pressedButtonHome" prefHeight="40.0" prefWidth="40.0" style="-fx-background-color: #88c9f9;">
                <graphic>
                   <HBox prefHeight="40.0" prefWidth="40.0">
                      <children>
                         <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@/icons/home.png" />
+                              <Image url="@/icons/back.png" />
                            </image>
                            <HBox.margin>
                               <Insets top="2.0" />

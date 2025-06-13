@@ -217,7 +217,6 @@ public class Hungorithm {
 
     public static ArrayList<Integer[]> hungorithm(double[][] pairMatrix) throws MatriceException{
         Hungorithm hg=new Hungorithm(pairMatrix);
-    
         //Initialisation
         hg.initialMatrixReduction();
         //Boucle
@@ -225,41 +224,47 @@ public class Hungorithm {
         hg.goToInitialPosition(); //Reset des listes et du nombre de zéro
         hg.selection0(); //"Encadrement" des 0
             if(hg.nbZeroSelec<hg.pairMatrix.length){
+                System.out.println(hg.nbZeroSelec+", objectif : "+hg.pairMatrix.length);
                 hg.selection0barre(); //Barrer les 0 dans les croix formées par les 0 encadrés
                 hg.stepA(); 
                 while (hg.stepB()&&hg.stepC()) {}
                 hg.barrerLignesEtCols();
                 hg.majMatrixZero();
+                System.out.println(hg.casesNonBarrees);
                 hg.majMatrix(hg.getMinNonBarre());
             }
         }    
+        System.out.println("Final : "+hg.nbZeroSelec+", objectif : "+hg.pairMatrix.length);
+
         return hg.getOptimumCoord();
 
     }
 
 
     //Méthodes outils
-    // private String printMatrix(double[][] matrix){
-    //     StringBuilder sb=new StringBuilder();
-    //     String cell;
-    //     for(int lig=0; lig<matrix.length; lig++){
-    //         for(int col=0; col<matrix[0].length; col++){
-    //             cell="";
-    //             if((matrix[lig][col]>9)||(matrix[lig][col]<-9)){
-    //                 cell="|"+matrix[lig][col]+"|";
-    //             }else{
-    //                 cell="| "+matrix[lig][col]+"|";
-    //             }
-    //             sb.append(cell);
-    //         }
-    //         sb.append("\n");
-    //         for(int cpt=0;cpt<matrix.length*6; cpt++){
-    //             sb.append("-");
-    //         }
-    //         sb.append('\n');
-    //     }
-    //     return sb.toString();
-    // }
+    private String printMatrix(double[][] matrix){
+        if(matrix==null){return "null";}
+        StringBuilder sb=new StringBuilder();
+        String cell;
+        for(int lig=0; lig<matrix.length; lig++){
+            for(int col=0; col<matrix[0].length; col++){
+                cell="";
+                if((matrix[lig][col]>9)||(matrix[lig][col]<-9)){
+                    cell="|"+matrix[lig][col]+"|";
+                }else{
+                    cell="| "+matrix[lig][col]+"|";
+                }
+                sb.append(cell);
+
+            }
+            sb.append("\n");
+            for(int cpt=0;cpt<matrix.length*6; cpt++){
+                sb.append("-");
+            }
+            sb.append('\n');
+        }
+        return sb.toString();
+    }
 
     // private String printMatrix(int[][] matrix){
     //     StringBuilder sb=new StringBuilder();
@@ -282,8 +287,24 @@ public class Hungorithm {
     public static void main(String[] args){
         double[][] pairing=new double[][]{{17,15,9,5,12},{16,16,10,5,10},{12,15,14,11,5},{4,8,14,17,13},{13,9,8,12,17}};
         double[][] pairing2=new double[][]{{70,40,20,55},{65,60,45,90},{30,45,50,75},{25,30,55,40}};
+
+        Main testMain=new Main();
+        ImportExport testIE=new ImportExport();
+
+        ArrayList<Adolescent> guests=testIE.importAdolescents("25guests.csv");
+        System.out.println(guests);
+        ArrayList<Adolescent> hosts=testIE.importAdolescents("25hosts.csv");
+        System.out.println(hosts);
+
+        double[][] pairingTest=testMain.getTheScoreMatrix(testMain.makeAPairingMatrix(guests,hosts));
+        
+
         try{
-            ArrayList<Integer[]> res=Hungorithm.hungorithm(pairing);
+
+            Hungorithm hg=new Hungorithm(pairingTest);
+            System.out.println(hg.printMatrix(pairingTest));
+
+            ArrayList<Integer[]> res=Hungorithm.hungorithm(pairingTest);
             
             for(Integer[] cell : res){
                 System.out.print("Ligne : "+cell[0]);

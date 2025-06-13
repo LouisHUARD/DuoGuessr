@@ -5,9 +5,13 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Scanner;
 
+import extensionPOO.AdolescentPlus;
+import extensionPOO.PairPlus;
 import javafx.animation.PauseTransition;
+import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -56,6 +60,24 @@ public class AppariemmentsController {
     Slider allergiesSlider;
 
     @FXML
+    Label hobbiesLabelSlider;
+
+    @FXML
+    Label historyLabelSlider;
+
+    @FXML
+    Label genderLabelSlider;
+
+    @FXML
+    Label foodLabelSlider;
+
+    @FXML
+    Label allergiesLabelSlider;
+
+    @FXML
+    Label calculLabel;
+
+    @FXML
     Label hobbiesLabel;
 
     @FXML
@@ -71,10 +93,7 @@ public class AppariemmentsController {
     Label allergiesLabel;
 
     @FXML
-    Label criteriaLabel;
-
-    @FXML
-    Label calculLabel;
+    Label ageLabel;
 
     @FXML
     ListView<Pair> pairListView;
@@ -89,6 +108,12 @@ public class AppariemmentsController {
     public void initialize() {
         // Mettre les sliders en valeurs par défauts, adapter criteriaSlider pour que ça corresponde
         // CODE POO
+        hobbiesLabel.setVisible(false);
+        historyLabel.setVisible(false);
+        genderLabel.setVisible(false);
+        foodLabel.setVisible(false);
+        allergiesLabel.setVisible(false);
+
         try {
             getSlidersValuesFromFile();
         } catch (IOException e) {
@@ -100,35 +125,60 @@ public class AppariemmentsController {
         hobbiesSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
             writeSlidersValuesToFile();
             updateCriteriaLabel();
+            AdolescentPlus.fetchNewWeights();
         });
 
         historySlider.valueProperty().addListener((observable, oldValue, newValue) -> {
             writeSlidersValuesToFile();
             updateCriteriaLabel();
+            AdolescentPlus.fetchNewWeights();
         });
 
         genderSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
             writeSlidersValuesToFile();
             updateCriteriaLabel();
+            AdolescentPlus.fetchNewWeights();
         });
 
         foodSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
             writeSlidersValuesToFile();
             updateCriteriaLabel();
+            AdolescentPlus.fetchNewWeights();
         });
 
         allergiesSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
             writeSlidersValuesToFile();
             updateCriteriaLabel();
+            AdolescentPlus.fetchNewWeights();
         });
 
         chargementImageView.setVisible(false);
+        pairListView.getSelectionModel().getSelectedItems().addListener(new ChangePairListView());
+    }
+
+    class ChangePairListView implements ListChangeListener<Pair> {
+        public void onChanged(Change<? extends Pair> report) {
+            Pair selected = pairListView.getSelectionModel().getSelectedItem();
+            hobbiesLabel.setVisible(true);
+            historyLabel.setVisible(true);
+            genderLabel.setVisible(true);
+            foodLabel.setVisible(true);
+            allergiesLabel.setVisible(true);
+            System.out.println(selected.getValeurCriterion());            
+            HashMap<String,Double> tmp = selected.getValeurCriterion();
+            hobbiesLabel.setText("HOBBIES : "+tmp.get("HOBBIES").toString());
+            historyLabel.setText("HISTORY  :"+tmp.get("HISTORY").toString());
+            genderLabel.setText("GENDER : "+tmp.get("GENDER").toString());
+            foodLabel.setText("FOOD : "+tmp.get("FOOD").toString());
+            allergiesLabel.setText("ALLERGIES : "+tmp.get("ALLERGIES").toString());
+            ageLabel.setText("AGE : "+tmp.get("AGE").toString());
+        }
     }
 
     private void getSlidersValuesFromFile() throws IOException{
         Scanner scanner = new Scanner(new File(PATH));
         scanner.nextLine();
-        hobbiesSlider.setValue(Double.valueOf(scanner.nextLine().split(";")[1]));
+        hobbiesSlider.setValue(-1 * Double.valueOf(scanner.nextLine().split(";")[1]));
         historySlider.setValue(Double.valueOf(scanner.nextLine().split(";")[1]));
         genderSlider.setValue(Double.valueOf(scanner.nextLine().split(";")[1]));
         foodSlider.setValue(Double.valueOf(scanner.nextLine().split(";")[1]));
@@ -140,7 +190,7 @@ public class AppariemmentsController {
         try {
             FileWriter fw = new FileWriter(new File(PATH));
             String result = "Criterion;Weight\n" +
-                                "HOBBIES;" + (int) hobbiesSlider.getValue() + "\n" +
+                                "HOBBIES;" + (int) (-1) * hobbiesSlider.getValue() + "\n" +
                                 "HISTORY;" + (int) historySlider.getValue() + "\n" +
                                 "GENDER; " + (int) genderSlider.getValue() + "\n" +
                                 "FOOD;" + (int) foodSlider.getValue() + "\n" + 
@@ -159,14 +209,15 @@ public class AppariemmentsController {
         String foodValue = "" + (int) foodSlider.getValue();
         String allergiesValue = "" + (int) allergiesSlider.getValue();
         
-        hobbiesLabel.setText(hobbiesValue);
-        historyLabel.setText(historyValue);
-        genderLabel.setText(genderValue);
-        foodLabel.setText(foodValue);
-        allergiesLabel.setText(allergiesValue);
+        hobbiesLabelSlider.setText(hobbiesValue);
+        historyLabelSlider.setText(historyValue);
+        genderLabelSlider.setText(genderValue);
+        foodLabelSlider.setText(foodValue);
+        allergiesLabelSlider.setText(allergiesValue);
     }
 
-    public void pressedButtonCalcul(ActionEvent event) throws InterruptedException {
+    public void pressedButtonCalcul(ActionEvent event) throws InterruptedException, IOException {
+        getSlidersValuesFromFile();
         pairListView.getItems().clear();
         // Afficher le GIF de chargement le temps du calcul
         chargementImageView.setVisible(true);
@@ -176,12 +227,16 @@ public class AppariemmentsController {
         pause.setOnFinished(e -> chargementImageView.setVisible(false));
         pause.play();
 
-        ArrayList<Adolescent> hostAdolescents = new ArrayList<>(PairingController.hosts);
+        ArrayList<AdolescentPlus> hostAdolescents = new ArrayList<>(PairingController.hosts);
 
-        ArrayList<Adolescent> guestAdolescents = new ArrayList<>(PairingController.guests); // on suppose qu'il sont dedans
+        ArrayList<AdolescentPlus> guestAdolescents = new ArrayList<>(PairingController.guests); // on suppose qu'il sont dedans
 
         Main main = new Main();
-        Pair[][] pairMatrix = main.makeAPairingMatrix(hostAdolescents, guestAdolescents);
+        
+        //ArrayList<PairPlus> predef=PairingController.getPredf();
+        //predef.add(PairPlus.expandPair(main.removeBFFs(guestAdolescents, hostAdolescents))); // convertir les aado+ en ado, convert en observablelist puis ajout de la listview
+
+        Pair[][] pairMatrix = main.makeAPairingMatrixPlus(hostAdolescents, guestAdolescents);
         double[][] scoreMatrix = main.getTheScoreMatrix(pairMatrix);
         
         //Utiliser Hungorithm
@@ -210,8 +265,9 @@ public class AppariemmentsController {
         Pairing pairing = new Pairing(LocalDate.now(), obsList.get(0).getGuest().getBIRTHCOUNTRY(), obsList.get(0).getHost().getBIRTHCOUNTRY(), aryList);
         impexp.exportPairing(pairing);
 
-        //Main.history.historique.get(pairing.getPairingDate().getYear()).add(pairing);
-        //Main.history.historique.saveHistoric();
+
+        // SceneManager.histo.historic.get(pairing.getPairingDate().getYear()).add(pairing);
+        // SceneManager.histo.historic.saveHistoric();
     }
 
     public void pressedButtonHome(ActionEvent event) throws IOException { 
