@@ -74,13 +74,14 @@ public class Main {
     }
 
     public ArrayList<Pair> createPairingList(ArrayList<Adolescent> guests, ArrayList<Adolescent> hosts){
+       
         ArrayList<Pair> pairingList=removeBFFs(guests, hosts);
 
 
         
         Pair[][] pairingMatrix=makeAPairingMatrix(guests, hosts);
         double[][] scoreMatrix=getTheScoreMatrix(pairingMatrix);
-        // ArrayList<Pair> optimalPairs=hungorithm(scoreMatrix);
+        // ArrayList<Integer[]> optimalPairs=hungorithm(scoreMatrix);
 
         // pairingList.addAll(optimalPairs);
         Collections.sort(pairingList);

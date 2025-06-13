@@ -1,13 +1,15 @@
 package mainIHM.controller;
 
 import extensionPOO.AdolescentPlus;
-import javafx.beans.Observable;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.stage.Stage;
 import main.Pair;
 
 public class ListeController {
@@ -51,6 +53,13 @@ public class ListeController {
         if(selected.getForbiddenFromPaired()!=null){
             ListeController.ennemyList.addAll(selected.getForbiddenFromPaired());
         }
+    }
+
+    public void goBack(ActionEvent event){
+        System.out.println("HAHA");
+        Node  source = (Node)  event.getSource(); 
+        Stage stage  = (Stage) source.getScene().getWindow();
+        stage.close();    
     }
 
 

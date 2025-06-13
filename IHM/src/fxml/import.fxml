@@ -11,11 +11,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mainIHM.controller.ImportController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mainIHM.controller.ImportController">
    <children>
       <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="300.0" prefWidth="500.0" style="-fx-background-color: #5C8BAD;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
-            <HBox prefHeight="253.0" prefWidth="500.0">
+            <HBox prefHeight="253.0" prefWidth="500.0" VBox.vgrow="ALWAYS">
                <children>
                   <VBox prefHeight="200.0" prefWidth="250.0">
                      <children>
@@ -27,26 +27,26 @@
                               <Insets left="2.0" top="2.0" />
                            </padding>
                         </Label>
-                        <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: white;">
+                        <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: white;" VBox.vgrow="ALWAYS">
                            <children>
-                              <ListView fx:id="guestListView" onMouseClicked="#setGuestPath" prefHeight="145.0" prefWidth="250.0" style="-fx-border-color: white;" />
-                              <HBox alignment="BOTTOM_RIGHT" prefHeight="44.0" prefWidth="250.0">
+                              <ListView fx:id="guestListView" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" onMouseClicked="#setGuestPath" prefHeight="145.0" prefWidth="250.0" style="-fx-border-color: white;" VBox.vgrow="ALWAYS" />
+                              <HBox alignment="BOTTOM_RIGHT" prefHeight="0.0" prefWidth="250.0" VBox.vgrow="ALWAYS">
                                  <children>
                                     <Button fx:id="parcourirGuest" mnemonicParsing="false" onAction="#onParcourirGuest" style="-fx-background-color: #EFEFEF; -fx-border-color: black;" text="Parcourir">
                                        <HBox.margin>
-                                          <Insets bottom="2.0" right="10.0" />
+                                          <Insets right="10.0" />
                                        </HBox.margin>
                                     </Button>
                                     <Button fx:id="supprGuest" mnemonicParsing="false" onAction="#onSupprGuest" style="-fx-background-color: unset;">
                                        <graphic>
                                           <ImageView fitHeight="17.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true">
                                              <image>
-                                                <Image url="@can.png" />
+                                                <Image url="@/icons/can.png" />
                                              </image>
                                           </ImageView>
                                        </graphic>
                                        <HBox.margin>
-                                          <Insets bottom="2.0" />
+                                          <Insets />
                                        </HBox.margin>
                                     </Button>
                                  </children>
@@ -58,7 +58,7 @@
                         <Insets left="10.0" right="10.0" />
                      </padding>
                   </VBox>
-                  <VBox prefHeight="200.0" prefWidth="251.0">
+                  <VBox maxHeight="1.7976931348623157E308" maxWidth="-Infinity" prefHeight="200.0" prefWidth="251.0" HBox.hgrow="ALWAYS">
                      <children>
                         <Label text="Import HOST" textFill="WHITE">
                            <font>
@@ -68,26 +68,26 @@
                               <Insets left="2.0" top="2.0" />
                            </padding>
                         </Label>
-                        <VBox prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: white;">
+                        <VBox maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="200.0" prefWidth="100.0" style="-fx-background-color: white;" VBox.vgrow="ALWAYS">
                            <children>
-                              <ListView fx:id="hostListView" onMouseClicked="#setHostPath" prefHeight="145.0" prefWidth="250.0" style="-fx-border-color: white;" />
-                              <HBox alignment="BOTTOM_RIGHT" prefHeight="44.0" prefWidth="250.0">
+                              <ListView fx:id="hostListView" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" onMouseClicked="#setHostPath" prefHeight="145.0" prefWidth="229.0" style="-fx-border-color: white;" VBox.vgrow="ALWAYS" />
+                              <HBox alignment="BOTTOM_RIGHT" prefHeight="0.0" prefWidth="134.0" VBox.vgrow="ALWAYS">
                                  <children>
                                     <Button fx:id="parcourirHostButton" mnemonicParsing="false" onAction="#onParcourirHost" style="-fx-background-color: #EFEFEF; -fx-border-color: black;" text="Parcourir">
                                        <HBox.margin>
-                                          <Insets bottom="2.0" right="10.0" />
+                                          <Insets right="10.0" />
                                        </HBox.margin>
                                     </Button>
                                     <Button fx:id="supprHost" mnemonicParsing="false" onAction="#onSupprHost" style="-fx-background-color: unset;">
                                        <graphic>
                                           <ImageView fitHeight="17.0" fitWidth="116.0" pickOnBounds="true" preserveRatio="true">
                                              <image>
-                                                <Image url="@can.png" />
+                                                <Image url="@/icons/can.png" />
                                              </image>
                                           </ImageView>
                                        </graphic>
                                        <HBox.margin>
-                                          <Insets bottom="2.0" />
+                                          <Insets />
                                        </HBox.margin>
                                     </Button>
                                  </children>

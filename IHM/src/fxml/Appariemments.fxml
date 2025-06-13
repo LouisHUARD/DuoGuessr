@@ -172,7 +172,7 @@
                      <children>
                         <ImageView fitHeight="20.0" fitWidth="20.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@/icons/back.png" />
+                              <Image url="@/icons/home.png" />
                            </image>
                            <HBox.margin>
                               <Insets top="2.0" />
