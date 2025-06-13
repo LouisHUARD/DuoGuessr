@@ -11,15 +11,16 @@ public class AdolescentPlus extends Adolescent{
     
     private AdolescentPlus presetPaired;
     private ArrayList<AdolescentPlus> forbiddenFromPaired;
-
-    private static double[][] matrixPoids = 
-    private final String PATHPOIDSCSV = ImportExport.getPath() + "poids.csv";
-    private final String PATHWEIGHTCSV = ImportExport.getPath() + "weight.csv";
+    HashMap<String,Double> valuePerCriterion;
+    //private static double[][] matrixPoids = ImportExportPlus.importPoidsFromCSV();
+    HashMap<String,Double> weightPerCriterion;
 
     public AdolescentPlus(String lastname, String forename, String gender, String BIRTHDATE, String BIRTHCOUNTRY, HashMap<Criterion, String> criteria){
         super(lastname, forename, gender, BIRTHDATE, BIRTHCOUNTRY, criteria);
         this.presetPaired=null;
         this.forbiddenFromPaired=new ArrayList<>();
+        this.valuePerCriterion = new HashMap<>();
+        this.weightPerCriterion =ImportExport.importWeightValues(); 
     }
 
     public void addForbidden(AdolescentPlus ado){
@@ -52,22 +53,45 @@ public class AdolescentPlus extends Adolescent{
         }
         return res;
     }
-
-    public double compatibilityScore(AdolescentPlus host) {
+    
+    public HashMap<String, Double> compatibilityScore(AdolescentPlus host) {
         //double res = super.compatibilityScore(host);
-        File f = new File(PATHPOIDSCSV)
         
+        double res=ToolBox.poidsCritères[0][0];
         
+        double[][] matriceCout=ToolBox.poidsCritères;
+        if((this.isCoherent())&&(host.isCoherent())){ 
+            this.valuePerCriterion.put("GENDER", this.genderCriteria(matriceCout[1],host));            
+            this.valuePerCriterion.put("AGE", this.ageCriteria(matriceCout[2], host));
+            this.valuePerCriterion.put("HOBBIES", this.hobbyCriteria(matriceCout[3], host));
+            this.valuePerCriterion.put("ANIMAL", this.animalCriteria(host));
+            this.valuePerCriterion.put("FOOD", this.foodCriteria(host));
+            this.valuePerCriterion.put("HISTORY", this.historyCriteria(host));
+
+        }else{
+            this.valuePerCriterion.put("GENDER", (ToolBox.poidsCritères[0][1])*100);
+            this.valuePerCriterion.put("AGE", (ToolBox.poidsCritères[0][1])*100);
+            this.valuePerCriterion.put("HOBBIES", (ToolBox.poidsCritères[0][1])*100);
+            this.valuePerCriterion.put("ANIMAL", (ToolBox.poidsCritères[0][1])*100);
+            this.valuePerCriterion.put("FOOD", (ToolBox.poidsCritères[0][1])*100);
+            this.valuePerCriterion.put("HISTORY", (ToolBox.poidsCritères[0][1])*100);
+        }
         
+        for (String s: this.valuePerCriterion.keySet()) {
+            res += this.valuePerCriterion.get(s) * (1 + this.weightPerCriterion.get(s));
+        }
         
-        
-        
-        
+        double scoreFinal=0.0;
+        for(String critere : valuePerCriterion.keySet()){
+            scoreFinal+=valuePerCriterion.get(critere);
+        }
+        valuePerCriterion.put("TOTAL",scoreFinal);
+
         if(this.forbiddenFromPaired.contains(host)){
-            res+=Double.MAX_VALUE;
+            valuePerCriterion.put("TOTAL",1000.0);
         }
 
-        return res;
+        return valuePerCriterion;
     }
 
 }

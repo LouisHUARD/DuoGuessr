@@ -1,18 +1,19 @@
 package extensionPOO;
 
+import java.util.HashMap;
+
 import main.*;
 
 public class PairPlus extends Pair {
-
-    private double hobbyScore;
-    private double allergyScore;
-    private double yearScore;
-    private double genderScore;
-    private double historyScore;
+    
+    HashMap<String,Double> criteriaScore;
 
     //Override CompatibilityScore pour return une hashMap ?
 
-    public PairPlus() {
-        super()
+    public PairPlus(AdolescentPlus guest, AdolescentPlus host) {
+        super(guest, host);// downcast, on perd ce qu'il y a dans l'adolescent
+        
+
+        this.criteriaScore = guest.compatibilityScore(host);
     }
 }

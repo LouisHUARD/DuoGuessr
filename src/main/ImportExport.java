@@ -10,6 +10,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
 
+import javax.print.DocFlavor.INPUT_STREAM;
+
 import main.enums.CSVColumns;
 import main.enums.Criterion;
 import main.exceptions.ExceptionCritere;
@@ -31,7 +33,25 @@ public class ImportExport {
     private static boolean defaultExist = false;
     private static HashMap<Criterion, String> defaultValuesFromCSV= ImportExport.importDefaultValues();
 
+    public static HashMap<String,Double> importWeightValues() {
+        HashMap<String,Double> weightValues = new HashMap<>();
+        try {
+            File f = new File(PATH + "weight.csv");
+            Scanner scanner = new Scanner(f);
+            scanner.nextLine();
+            weightValues.put("HOBBIES", Double.valueOf(scanner.nextLine().split(CSVDELIMITER)[1]));
+            weightValues.put("HISTORY", Double.valueOf(scanner.nextLine().split(CSVDELIMITER)[1]));
+            weightValues.put("GENDER", Double.valueOf(scanner.nextLine().split(CSVDELIMITER)[1]));
+            weightValues.put("FOOD", Double.valueOf(scanner.nextLine().split(CSVDELIMITER)[1]));
+            weightValues.put("ALLERGIES", Double.valueOf(scanner.nextLine().split(CSVDELIMITER)[1]));
 
+            scanner.close();
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
+        
+        return weightValues;
+    }
     private static HashMap<Criterion, String> importDefaultValues() { // importe correctement le csv MAIS ne fais rien du header pour le moment
         File f;
         HashMap<Criterion,String> tmpHashMap = new HashMap<>();

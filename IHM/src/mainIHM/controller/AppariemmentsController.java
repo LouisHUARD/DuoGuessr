@@ -135,7 +135,7 @@ public class AppariemmentsController {
         allergiesSlider.setValue(Double.valueOf(scanner.nextLine().split(";")[1]));
         scanner.close();
     }
-
+// TODO : rajouter un slider
     private void writeSlidersValuesToFile() {
         try {
             FileWriter fw = new FileWriter(new File(PATH));

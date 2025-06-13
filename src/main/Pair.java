@@ -4,8 +4,8 @@ import java.io.Serializable;
 
 public class Pair implements Comparable<Pair>, Serializable{
     private double score;
-    private Adolescent guest;
-    private Adolescent host;
+    protected Adolescent guest;
+    protected Adolescent host;
  
     public Pair(double score, Adolescent guest, Adolescent host){
         this.score=score;

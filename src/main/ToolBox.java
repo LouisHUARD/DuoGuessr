@@ -26,7 +26,8 @@ public class ToolBox {
     public static double[][] poidsCritères = new double[][]{{5.0, 5.0}, {0.0, -1.0}, {18.0, 0.0, -1.0}, {-0.5}, {-1.0}};
 
  
-
+    public static double baseValue=5.0;
+    public static double ageDiff=18.0;
 
 
     /**
