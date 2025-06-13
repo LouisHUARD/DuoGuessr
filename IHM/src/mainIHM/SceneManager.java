@@ -13,7 +13,9 @@ import mainIHM.controller.History;
 
 public class SceneManager {
     
-    public static Historique histo=(new Historique()).loadHistoric();
+    // public static Historique histo=(new Historique()).loadHistoric();
+    public static Historique histo=Historique.loadHistoric();
+
 
     public static Stage primaryStage;
     public static Stage popUpStage;
@@ -29,13 +31,13 @@ public class SceneManager {
     }
     public static HashMap<String, String> allFXMLPaths =new HashMap<>();//Le nom associé au chemin
     static{
-        allFXMLPaths.put("Accueil", "../fxml/accueil.fxml");
-        allFXMLPaths.put("Pairing", "../fxml/pairing.fxml");
+        allFXMLPaths.put("Accueil", "/fxml/accueil.fxml");
+        allFXMLPaths.put("Pairing", "/fxml/pairing.fxml");
         allFXMLPaths.put("History", "null");
-        allFXMLPaths.put("Calcul", "../fxml/Appariemments.fxml");
-        allFXMLPaths.put("Import", "../fxml/import.fxml");
+        allFXMLPaths.put("Calcul", "/fxml/Appariemments.fxml");
+        allFXMLPaths.put("Import", "/fxml/import.fxml");
         allFXMLPaths.put("Aperçu", "null");
-        allFXMLPaths.put("Liste", "../fxml/liste.fxml");
+        allFXMLPaths.put("Liste", "/fxml/liste.fxml");
 
 
     }

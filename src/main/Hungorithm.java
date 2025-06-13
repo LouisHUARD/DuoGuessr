@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 
-import fr.ulille.butinfo.sae202.graphes.*;
+// import fr.ulille.butinfo.sae202.graphes.*;
 import main.exceptions.MatriceException;
 
 public class Hungorithm {
@@ -24,11 +24,11 @@ public class Hungorithm {
 
     private ArrayList<Double> casesNonBarrees;
 
-    private GrapheNonOrienteValue<Adolescent> graphe=new GrapheNonOrienteValue<>();
+    // private GrapheNonOrienteValue<Adolescent> graphe=new GrapheNonOrienteValue<>();
     
 
-    private CalculAffectation c;
-    private Arete a;
+    // private CalculAffectation c;
+    // private Arete a;
 
     private int[][] zeroMatrix; 
     //1 est 0 sélectionné dans la vidéo
@@ -56,9 +56,9 @@ public class Hungorithm {
 
     }
 
-    public static ArrayList<Pair> hungorithmProf(ArrayList<Adolescent> guests, ArrayList<Adolescent> host){
-        //Création du graphe
-    }
+    // public static ArrayList<Pair> hungorithmProf(ArrayList<Adolescent> guests, ArrayList<Adolescent> host){
+    //     //Création du graphe
+    // }
 
 
     private void initialMatrixReduction(){
@@ -376,13 +376,18 @@ public class Hungorithm {
         System.out.println(hosts);
 
         double[][] pairingTest=testMain.getTheScoreMatrix(testMain.makeAPairingMatrix(guests,hosts));
-        
+        double[][] testMatrix = new double[10][10];
+        for (int i = 0; i < 10; i++) {
+            for (int j = 0; j < 10; j++) {
+                testMatrix[i][j] = (i == j) ? 0 : 1; // Identity matrix (optimal assignment on diagonal)
+            }
+        }
 
         try{
 
-            Hungorithm hg=new Hungorithm(pairingTest);
+            Hungorithm hg=new Hungorithm(pairing);
 
-            ArrayList<Integer[]> res=Hungorithm.hungorithm(pairingTest);
+            ArrayList<Integer[]> res=Hungorithm.hungorithm(testMatrix);
             
             for(Integer[] cell : res){
                 System.out.print("Ligne : "+cell[0]);

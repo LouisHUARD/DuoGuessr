@@ -2,6 +2,7 @@ package main;
 
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
@@ -28,7 +29,9 @@ public class Historique implements Serializable{
 
     public void saveHistoric(){
         try(
-            FileOutputStream fos = new FileOutputStream(path+"historique.ser");
+            // FileOutputStream fos = new FileOutputStream(path+"historique.ser");
+            FileOutputStream fos = new FileOutputStream("/res/historique.ser");
+
             ObjectOutputStream oos = new ObjectOutputStream(fos);
             ) 
         {
@@ -40,9 +43,21 @@ public class Historique implements Serializable{
     }
 
     public static Historique loadHistoric(){
+        
+        InputStream is=Historique.class.getResourceAsStream("/res/historique.ser");
+
+        if(is==null){
+            return new Historique();
+        }
+
+        
         try (
-            FileInputStream fis = new FileInputStream(path+"historique.ser");
-            ObjectInputStream ois = new ObjectInputStream(fis);
+            // FileInputStream fos = new FileInputStream(path+"historique.ser");
+
+            // FileInputStream fis = new FileInputStream("/res/historique.ser");
+
+
+            ObjectInputStream ois = new ObjectInputStream(is);
             )
         {
             System.out.println("Historique correctement désérialisé");
@@ -69,29 +84,29 @@ public class Historique implements Serializable{
         return sb.toString();
     }
 
-    public static void main(String[] args) {
-        // Utilisé pour créer l'instance initial de historique.ser
-        Historique histo=new Historique();
+    // public static void main(String[] args) {
+    //     // Utilisé pour créer l'instance initial de historique.ser
+    //     Historique histo=new Historique();
 
-        Pair test=new Pair(160.0,new Adolescent("Bovi", "Jon", "male", "2001-03-03", "FRANCE", null), new Adolescent("Jovi", "Bon", "male", "2001-03-03", "FRANCE", null));
+    //     Pair test=new Pair(160.0,new Adolescent("Bovi", "Jon", "male", "2001-03-03", "FRANCE", null), new Adolescent("Jovi", "Bon", "male", "2001-03-03", "FRANCE", null));
 
-        ArrayList<Pair> testPair=new ArrayList<>();
-        testPair.add(test);
+    //     ArrayList<Pair> testPair=new ArrayList<>();
+    //     testPair.add(test);
 
-        Pairing testPairing=new Pairing(LocalDate.now(), test.guest.getBIRTHCOUNTRY(), test.host.getBIRTHCOUNTRY(), testPair);
+    //     Pairing testPairing=new Pairing(LocalDate.now(), test.guest.getBIRTHCOUNTRY(), test.host.getBIRTHCOUNTRY(), testPair);
 
-        ArrayList<Pairing> listPairings=new ArrayList<>();
-        listPairings.add(testPairing);
+    //     ArrayList<Pairing> listPairings=new ArrayList<>();
+    //     listPairings.add(testPairing);
 
-        histo.getHistoric().put(testPairing.getPairingDate().getYear(), listPairings);
+    //     histo.getHistoric().put(testPairing.getPairingDate().getYear(), listPairings);
 
-        System.out.println(histo.historic.get(LocalDate.now().getYear()));
+    //     System.out.println(histo.historic.get(LocalDate.now().getYear()));
 
 
-        histo.saveHistoric();
+    //     histo.saveHistoric();
 
-        Historique histo2=Historique.loadHistoric();
+    //     Historique histo2=Historique.loadHistoric();
 
-        System.out.println(histo2.historic.get(LocalDate.now().getYear()));
-    }
+    //     System.out.println(histo2.historic.get(LocalDate.now().getYear()));
+    // }
 }
