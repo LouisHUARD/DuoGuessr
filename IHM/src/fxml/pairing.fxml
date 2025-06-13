@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mainIHM.controller.PairingController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="mainIHM.controller.PairingController">
    <children>
       <HBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: linear-gradient(to top, #3E6887,#3E6887, #5698C8);" AnchorPane.bottomAnchor="-0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <children>
@@ -33,7 +33,7 @@
                               </ImageView>
                            </graphic>
                         </Button>
-                        <Button fx:id="undoG" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" onAction="#undoDeleteGuest" prefHeight="8.0" prefWidth="35.0" style="-fx-background-color: #88c9f9;" text="⮎" textFill="WHITE">
+                        <Button fx:id="undoG" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" onAction="#undoDeleteGuest" prefHeight="35.0" prefWidth="68.0" style="-fx-background-color: #88c9f9;" text="⮎" textFill="WHITE">
                            <font>
                               <Font size="16.0" />
                            </font></Button>
@@ -72,7 +72,7 @@
                                           <Insets />
                                        </VBox.margin>
                                     </ListView>
-                                    <TextField fx:id="rechercheGuest" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" promptText="🔍" styleClass="recherche" text="🔍 " />
+                                    <TextField fx:id="rechercheGuest" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" promptText="🔍" styleClass="recherche" />
                                  </children>
                               </VBox>
                            </children>
@@ -94,7 +94,7 @@
                                           <Insets />
                                        </VBox.margin>
                                     </ListView>
-                                    <TextField fx:id="rechercheHost" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" promptText="🔍" text="🔍 " />
+                                    <TextField fx:id="rechercheHost" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" promptText="🔍" />
                                  </children>
                               </VBox>
                            </children>
@@ -164,7 +164,7 @@
                               <Insets />
                            </HBox.margin>
                         </Button>
-                        <Button fx:id="undoH" mnemonicParsing="false" onAction="#undoDeleteHost" prefHeight="8.0" prefWidth="35.0" style="-fx-background-color: #88c9f9;" text="⮎" textFill="WHITE">
+                        <Button fx:id="undoH" mnemonicParsing="false" onAction="#undoDeleteHost" prefHeight="35.0" prefWidth="89.0" style="-fx-background-color: #88c9f9;" text="⮎" textFill="WHITE">
                            <font>
                               <Font size="16.0" />
                            </font>

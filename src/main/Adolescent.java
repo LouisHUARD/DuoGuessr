@@ -41,7 +41,7 @@ public class Adolescent implements Comparable<Adolescent>, Serializable{
      * La date de naissance de l'adolescent.
      */
     private final String BIRTHDATE;
-    private final DateTimeFormatter dtf = DateTimeFormatter.ISO_LOCAL_DATE;
+    private final transient DateTimeFormatter dtf = DateTimeFormatter.ISO_LOCAL_DATE;
 
     /**
      * Le pays de naissance de l'adolescent.

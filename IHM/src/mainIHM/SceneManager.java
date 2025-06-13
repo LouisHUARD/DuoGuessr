@@ -8,9 +8,12 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import main.Historique;
+import mainIHM.controller.History;
 
 public class SceneManager {
     
+    public static Historique histo=(new Historique()).loadHistoric();
 
     public static Stage primaryStage;
     public static Stage popUpStage;
@@ -19,7 +22,10 @@ public class SceneManager {
 
     public static HashMap<String, Scene> allScenes =new HashMap<>(); //Le string est le nom, associé à la scene
     static{
-        allScenes.put("History", currentScene);
+        if(primaryStage == null){ //Création d'un stage principal
+            primaryStage=new Stage();
+        }
+        allScenes.put("History", History.getScene(primaryStage));
     }
     public static HashMap<String, String> allFXMLPaths =new HashMap<>();//Le nom associé au chemin
     static{
@@ -145,6 +151,8 @@ public class SceneManager {
     public static Scene getScene(String nom){
         return allScenes.get(nom);
     }
-
+    public static Historique getHisto(){
+        return SceneManager.histo;
+    }
 
 }

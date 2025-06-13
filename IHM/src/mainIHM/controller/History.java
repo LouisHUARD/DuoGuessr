@@ -1,7 +1,6 @@
-package mainIHM;
+package mainIHM.controller;
 
-import java.util.ArrayList;
-
+import extensionPOO.Voyage;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
@@ -9,6 +8,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
+import javafx.scene.control.ListView;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
@@ -17,49 +17,14 @@ import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
-import main.Historique;
 import main.Pairing;
 import mainIHM.SceneManager;
-import mainIHM.controller.History.Voyage;
 
 public class History {
 
 
 
-public class Voyage {
 
-    public String fileName;
-    public int nbLigne;
-    public Pairing p;
-    Historique histo = SceneManager.getHisto();
-
-
-    public Voyage(String fileName, int nbLigne, Pairing p){
-        this.fileName=fileName;
-        this.nbLigne=nbLigne;
-        this.p=p;
-    }
-
-    public Voyage(Pairing p){
-        this(p.getFileName(), p.getNbLigne(), p);
-    }
-    
-
-    public static ArrayList<Voyage> getVoyages(Historique histo){
-        ArrayList<Pairing> allPairings=new ArrayList<>();
-        for(Integer annee: histo.getHistoric().keySet()){
-            allPairings.addAll(histo.getHistoric().get(annee));
-        }
-        ArrayList<Voyage> allVoyages=new ArrayList<>();
-
-        for(Pairing p: allPairings){
-            allVoyages.add(new Voyage(p));
-        }
-        return allVoyages;
-
-    }
-
-}
 
     public static Scene getScene(Stage primaryStage) {
         boolean aDroite = true; 
@@ -73,6 +38,9 @@ public class Voyage {
         Button homeButton = new Button();
         homeButton.setGraphic(homeView);
         homeButton.setStyle("-fx-background-color:lightblue;");
+        homeButton.setOnAction(e->{
+            SceneManager.switchScene("Accueil");
+        });
 
         Region topBarSpacer = new Region();
         HBox.setHgrow(topBarSpacer, Priority.ALWAYS);
@@ -151,6 +119,18 @@ public class Voyage {
                 Voyage item = getItem();
                 if (item != null) {
                     if(notifierSur())
+
+                    for(Integer year: SceneManager.histo.historic.keySet()){
+                        for(Pairing p : SceneManager.histo.historic.get(year)){
+                            if (item.getP().equals(p)){
+                                SceneManager.histo.historic.get(year).remove(p);
+                                SceneManager.histo.saveHistoric();
+                                break;
+                            }
+                        }
+                    }
+
+
                     getListView().getItems().remove(item);
                     
                 }

@@ -1,17 +1,18 @@
 package mainIHM.controller;
 
-import java.util.Collection;
 import java.util.Collections;
 import java.util.Stack;
+import java.util.function.Predicate;
 
 import extensionPOO.AdolescentPlus;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -85,11 +86,29 @@ public class PairingController {
                 listeGuest.getSelectionModel().getSelectedItems().addListener(new ChangeListAdoGuest());
                 listeHost.getSelectionModel().getSelectedItems().addListener(new ChangeListAdoHost());
                 
-                rechercheGuest.setStyle("-fx-text-inner-color: white;");
+                rechercheGuest.setStyle("-fx-text-inner-color: black;");
 
                 errorLabel.setVisible(false);
                 
+                searchHost();
+                searchGuest();
         }
+
+        public void searchGuest() {
+                FilteredList<AdolescentPlus> filteredGuests = new FilteredList<>(guests, p -> true);
+                listeGuest.setItems(filteredGuests);
+
+                rechercheGuest.textProperty().addListener((observable, oldValue, newValue) -> {
+                        final String lowerCaseFilter = newValue.toLowerCase();
+
+                        filteredGuests.setPredicate(guest -> {
+                        if (newValue == null || newValue.isEmpty()) {
+                                return true;
+                        }
+                return guest.toStringName().toLowerCase().contains(lowerCaseFilter);
+                });
+        });
+}
 
         public static void reloadGuests(){
                 guests.clear();
@@ -230,6 +249,38 @@ public class PairingController {
                 }
                         
         }
+
+        public void searchHost() {
+
+        final FilteredList<AdolescentPlus> filteredHosts = new FilteredList<>(hosts, new Predicate<AdolescentPlus>() {
+        @Override
+                public boolean test(AdolescentPlus ado) {
+                        return true; // autrement, filtre par défaut
+                }
+        });
+
+        listeHost.setItems(filteredHosts);
+
+        rechercheHost.textProperty().addListener(new ChangeListener<String>() {
+                @Override
+                public void changed(ObservableValue<? extends String> observable, String oldValue, String newValue) {
+                final String lowerCaseFilter = newValue.toLowerCase();
+
+                // Redéfinit le prédicat à chaque changement de texte
+                filteredHosts.setPredicate(new Predicate<AdolescentPlus>() {
+                        @Override
+                        public boolean test(AdolescentPlus host) {
+                        if (newValue == null || newValue.isEmpty()) {
+                                return true;
+                        }
+
+                        // Adapte selon la méthode pour afficher le nom
+                        return host.toStringName().toLowerCase().contains(lowerCaseFilter);
+                        }
+                });
+                }
+        });
+}
 
         //Pop-UP
         public void openImport(ActionEvent event){

@@ -218,11 +218,23 @@ public class Hungorithm {
     public static ArrayList<Integer[]> hungorithm(double[][] pairMatrix) throws MatriceException{
         Hungorithm hg=new Hungorithm(pairMatrix);
         //Initialisation
+
+        System.out.println("Matrice avant initialisation : ");
+        System.out.println(hg.printMatrix(hg.pairMatrix));
+
         hg.initialMatrixReduction();
+        
+        System.out.println("Matrice initialisée : ");
+        System.out.println(hg.printMatrix(hg.pairMatrix));
+        
         //Boucle
         while (hg.nbZeroSelec<hg.pairMatrix.length) {//Tant que la matrice n'est pas optimale
+        
         hg.goToInitialPosition(); //Reset des listes et du nombre de zéro
         hg.selection0(); //"Encadrement" des 0
+        
+        System.out.println("Lignes couvertes : "+hg.coveredLines+"\nColonnes couvertes : "+hg.coveredCols);
+        
             if(hg.nbZeroSelec<hg.pairMatrix.length){
                 System.out.println(hg.nbZeroSelec+", objectif : "+hg.pairMatrix.length);
                 hg.selection0barre(); //Barrer les 0 dans les croix formées par les 0 encadrés
@@ -291,9 +303,9 @@ public class Hungorithm {
         Main testMain=new Main();
         ImportExport testIE=new ImportExport();
 
-        ArrayList<Adolescent> guests=testIE.importAdolescents("25guests.csv");
+        ArrayList<Adolescent> guests=testIE.importAdolescents("5guests.csv");
         System.out.println(guests);
-        ArrayList<Adolescent> hosts=testIE.importAdolescents("25hosts.csv");
+        ArrayList<Adolescent> hosts=testIE.importAdolescents("5hosts.csv");
         System.out.println(hosts);
 
         double[][] pairingTest=testMain.getTheScoreMatrix(testMain.makeAPairingMatrix(guests,hosts));
@@ -302,7 +314,6 @@ public class Hungorithm {
         try{
 
             Hungorithm hg=new Hungorithm(pairingTest);
-            System.out.println(hg.printMatrix(pairingTest));
 
             ArrayList<Integer[]> res=Hungorithm.hungorithm(pairingTest);
             

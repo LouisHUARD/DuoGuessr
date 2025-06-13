@@ -48,6 +48,7 @@ public class Main {
         return pairingMatrix;
     }
 
+    //UNIQUEMENT POUR L'IHM
     public Pair[][] makeAPairingMatrixPlus(ArrayList<AdolescentPlus> guestsList, ArrayList<AdolescentPlus> hostsList){
         
         AdolescentPlus[] vide=new AdolescentPlus[0];
@@ -75,29 +76,7 @@ public class Main {
         return pairingMatrix;
     }
 
-    // public PairPlus[][] makeAPairingMatrixPlus(ArrayList<AdolescentPlus> guestsList, ArrayList<AdolescentPlus> hostsList){
-        
-    //     AdolescentPlus[] vide=new AdolescentPlus[0];
-    //     AdolescentPlus[] guests=guestsList.toArray(vide);
-    //     AdolescentPlus[] hosts=hostsList.toArray(vide);
-        
-    //     PairPlus[][] pairingMatrix=new PairPlus[guests.length][hosts.length];
-
-    //     int ligne,colonne;
-
-    //     ligne=0;
-    //     for(AdolescentPlus guest: guests){
-    //         colonne=0;
-    //         for(AdolescentPlus host: hosts){
-    //             pairingMatrix[ligne][colonne]=new PairPlus(guest, host);
-    //             colonne++;
-    //         }
-    //         ligne++;
-    //     }
-
-
-    //     return pairingMatrix;
-    // }
+ 
 
     public double[][] getTheScoreMatrix(Pair[][] pairingMatrix){ // Permet d'avoir une matrice ne contenant que les scores, ce qui pourrait s'avÃ©rer utile Ã  l'exécution de l'algorithme Hongrois.
         double[][] scoreMatrix=new double[pairingMatrix.length][pairingMatrix[0].length];
